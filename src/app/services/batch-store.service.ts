@@ -217,17 +217,22 @@ export class BatchStoreService {
     this.patch(id, { pageMap: map, aiProposal: undefined });
   }
 
-  /** Attaches (or replaces) B. A new B starts empty and needs review again. */
+  /**
+   * Attaches (or replaces) B. A new B starts empty and needs review again, except for what the AI proposed:
+   * a saved proposal and the fields it already wrote in the old B travel to the new one.
+   */
   setB(id: string, file: File): void {
+    const previous = this.find(id);
+    const kept = previous?.bPdf && !previous.aiProposal ? keepAiFields(previous.bPages) : null;
     this.patch(id, {
       bPdf: file,
       bName: file.name,
-      bPages: null,
+      bPages: kept,
       bJson: null,
       links: [],
       dismissed: [],
       fitA: undefined,
-      aiProposal: undefined,
+      aiProposal: previous?.bPdf ? previous.aiProposal : undefined,
       status: 'review',
     });
   }
@@ -608,6 +613,14 @@ function withSafeProposal(item: BatchItem): BatchItem {
 /** A stored page table is untrusted too. */
 function withSafePageMap(item: BatchItem): BatchItem {
   return { ...item, pageMap: sanitizePageMap((item as { pageMap?: unknown }).pageMap) };
+}
+
+/** The fields the AI wrote (marked with `aiId`), page by page; null when there are none. */
+function keepAiFields(pages: PageAnnotations[] | null): PageAnnotations[] | null {
+  const kept = (pages ?? [])
+    .map((page) => ({ ...page, fields: page.fields.filter((field) => !!field.aiId) }))
+    .filter((page) => page.fields.length > 0);
+  return kept.length ? kept : null;
 }
 
 function newId(): string {

@@ -169,8 +169,12 @@ export class WorkspaceAi {
     this.cancelAi();
     const template = this.normalizedTemplateOfA();
     this.aiTemplate = aiTemplateMap(template);
+    const pageCount = this.pdfDoc()?.numPages ?? 1;
     const rows = this.withPagePatterns(
-      saved.rows.filter((row) => this.aiTemplate.has(row.id)),
+      // A proposal kept across a change of B can place fields on pages the new B no longer has.
+      saved.rows.filter(
+        (row) => this.aiTemplate.has(row.id) && (!row.ok || row.newPage <= pageCount),
+      ),
       template,
     );
     if (!rows.length) {

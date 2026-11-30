@@ -755,9 +755,10 @@ export class WorkspaceBatch {
       this.toast.error(this.translationService.translate('app.upload.invalidFormat'));
       return;
     }
-    // A request still running was computed from the old PDF: it must not write into the new one afterwards.
-    // A proposal already written stays: its fields travel with the annotations that are restored below.
-    if (this.ai()?.phase === 'loading') {
+    // A request still running was computed from the old PDF: it is asked again for the new one, so the
+    // proposal is not lost. A proposal already written stays: its fields travel with the restored annotations.
+    const rerunAi = this.ai()?.phase === 'loading';
+    if (rerunAi) {
       this.cancelAi();
     }
     this.flushBatchSave(true);
@@ -766,6 +767,9 @@ export class WorkspaceBatch {
     const updated = this.batch.activeItem();
     if (updated) {
       await this.openBatchPdf(updated, this.store.snapshot());
+      if (rerunAi) {
+        void this.startAi();
+      }
     }
   }
 
