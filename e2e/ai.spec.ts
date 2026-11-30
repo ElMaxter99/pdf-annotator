@@ -888,7 +888,7 @@ test('changing B with an AI proposal open keeps what the AI wrote and «Dar por 
   await expect(page.locator('.annotation')).toHaveCount(FIELDS);
 });
 
-test('changing B while the AI is still working does not leave the old proposal over the new B', async ({
+test('changing B while the AI is still working asks again for the new B and keeps the proposal', async ({
   page,
 }) => {
   await openBatchWithB(page);
@@ -905,7 +905,37 @@ test('changing B while the AI is still working does not leave the old proposal o
     .getByTestId('doc-replace-input')
     .setInputFiles(file('factura-0331-v3.pdf', await shiftedPdf(10, -10), 'application/pdf'));
   await page.getByTestId('doc-replace-yes').click();
-  await page.waitForTimeout(3000); // the delayed answer would arrive now
-  await expect(page.getByTestId('ai-review')).toHaveCount(0);
-  await expect(page.locator('.annotation')).toHaveCount(0);
+  await expect(page.getByTestId('ai-apply')).toBeVisible({ timeout: 30000 });
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+});
+
+test('«Subir B» in the panel keeps what the AI wrote in the old B', async ({ page }) => {
+  await openBatchWithB(page);
+  await openLote(page);
+  await page.getByTestId('put-template-a').click();
+  await page.getByTestId('put-a-ai').click();
+  await page.getByTestId('ai-consent-ok').click();
+  await expect(page.getByTestId('ai-apply')).toBeVisible({ timeout: 30000 });
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+  await page.waitForTimeout(800); // el guardado del lote va con debounce
+  await page.getByRole('button', { name: /Panel/ }).first().click();
+  await page.waitForURL('**/lote');
+  const row = page.getByTestId('panel-item').filter({ hasText: 'factura-0331' });
+  // reabrir y editar un campo no hace perder la marca de la IA
+  await row.getByRole('button', { name: 'Revisar' }).click();
+  await page.waitForURL('**/workspace?lote=*');
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+  await page.locator('.annotation').first().click();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(800);
+  await page.getByRole('button', { name: /Panel/ }).first().click();
+  await page.waitForURL('**/lote');
+  const chooser = page.waitForEvent('filechooser');
+  await row.getByTestId('row-upload-b').click();
+  await (await chooser).setFiles(
+    file('factura-0331-v3.pdf', await shiftedPdf(10, -10), 'application/pdf'),
+  );
+  await row.getByRole('button', { name: 'Revisar' }).click();
+  await page.waitForURL('**/workspace?lote=*');
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
 });

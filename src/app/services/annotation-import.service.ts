@@ -178,6 +178,10 @@ export class AnnotationImportService {
         const fontCandidates = this.fontCatalog.collectFontFamilyCandidates(rawField as Record<string, unknown>);
 
         const flag = (value: unknown) => value === true || value === 'true';
+        // Internal mark of the fields the AI wrote (never in JSON or PDF): it survives a restore of the batch.
+        const rawAiId = (rawField as { aiId?: unknown }).aiId;
+        const aiId =
+          typeof rawAiId === 'string' && /^[\w.:-]{1,80}$/.test(rawAiId) ? rawAiId : undefined;
         const styledField = prepareField({
           ...normalizedField,
           locked: flag((rawField as { locked?: unknown }).locked),
@@ -185,6 +189,7 @@ export class AnnotationImportService {
           fontFamily: this.fontCatalog.resolveImportedFontFamily(...fontCandidates),
           opacity: rawOpacity as number | string | undefined,
           backgroundColor: typeof rawBackground === 'string' ? rawBackground : undefined,
+          ...(aiId ? { aiId } : {}),
         } as PageField);
 
         fields.push(styledField);

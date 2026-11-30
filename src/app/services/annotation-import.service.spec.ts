@@ -36,6 +36,25 @@ describe('AnnotationImportService', () => {
     });
   });
 
+  it('keeps a well-formed internal AI mark and drops a malformed one', () => {
+    const pages = service.normalizeImportedCoordinates(
+      {
+        pages: [
+          {
+            num: 1,
+            fields: [
+              { x: 1, y: 2, mapField: 'a', aiId: '12:p1-f1' },
+              { x: 3, y: 4, mapField: 'b', aiId: '<script>' },
+            ],
+          },
+        ],
+      },
+      identity,
+    );
+    expect(pages?.[0].fields[0].aiId).toBe('12:p1-f1');
+    expect(pages?.[0].fields[1].aiId).toBeUndefined();
+  });
+
   it('returns null when there is no pages collection', () => {
     expect(service.normalizeImportedCoordinates({ foo: 1 }, identity)).toBeNull();
     expect(service.normalizeImportedCoordinates('text', identity)).toBeNull();
