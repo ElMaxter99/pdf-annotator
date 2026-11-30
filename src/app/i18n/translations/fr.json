@@ -411,7 +411,8 @@
       "palette": "Ouvrir la palette de commandes",
       "options": "Ouvrir les Options",
       "dragNoSnap": "Déplacer sans aligner sur les autres annotations",
-      "findJson": "Rechercher dans le JSON (focus dans l'éditeur)"
+      "findJson": "Rechercher dans le JSON (focus dans l'éditeur)",
+      "toggleCoordMarks": "Afficher ou masquer la coordonnée de chaque annotation"
     }
   },
   "toast": {
@@ -2106,7 +2107,9 @@
       "snapOn": "Aligner sur les autres annotations en déplaçant : activer",
       "snapOff": "Aligner sur les autres annotations en déplaçant : désactiver",
       "mapLabelOn": "Afficher le mapField à côté de chaque annotation",
-      "mapLabelOff": "Masquer le mapField des annotations"
+      "mapLabelOff": "Masquer le mapField des annotations",
+      "coordMarksOn": "Afficher la coordonnée de chaque annotation",
+      "coordMarksOff": "Masquer la coordonnée de chaque annotation"
     },
     "group": {
       "batch": "Lot",
@@ -2819,7 +2822,19 @@
     "reset": "Réinitialiser",
     "hidden": "Étiquettes masquées : {{count}} · zoomez",
     "none": "sans mapField",
-    "meta": "{{type}} · page {{page}} · x {{x}} · y {{y}}"
+    "meta": "{{type}} · page {{page}} · x {{x}} · y {{y}}",
+    "marks": {
+      "legend": "Coordonnée ✕",
+      "show": "Marquer la coordonnée (X) de chaque annotation",
+      "help": "Un X, un trait et un numéro au point x, y de chaque annotation, même si son texte est très long. Visible à l’écran uniquement."
+    },
+    "where": {
+      "label": "Dans",
+      "none": "Aucun",
+      "a": "A",
+      "b": "B",
+      "both": "A et B"
+    }
   },
   "search": {
     "total": "{{total}} disponibles",

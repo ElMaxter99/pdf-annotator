@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { MAP_LABEL_WHERE } from '../../../../utils/map-label.utils';
 import type { WorkspacePageComponent } from '../../workspace.page';
 import { TranslationPipe } from '../../../../i18n/translation.pipe';
 import type { AlignMode, DistributeAxis } from '../../../../utils/alignment.utils';
@@ -31,6 +32,7 @@ export class WorkspaceViewerComponent {
   @Input({ required: true }) vm!: WorkspacePageComponent;
 
   readonly originKinds = ['value', 'data', 'sample', 'missing'] as const;
+  readonly mapLabelWhere = MAP_LABEL_WHERE;
 
   readonly alignModes: readonly { id: AlignMode; icon: string }[] = [
     { id: 'left', icon: '⇤' },

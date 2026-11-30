@@ -411,7 +411,8 @@
       "palette": "Abrir a paleta de comandos",
       "options": "Abrir as Opções",
       "dragNoSnap": "Arrastar sem alinhar com outras anotações",
-      "findJson": "Procurar no JSON (com o foco no editor)"
+      "findJson": "Procurar no JSON (com o foco no editor)",
+      "toggleCoordMarks": "Mostrar ou ocultar a coordenada de cada anotação"
     }
   },
   "toast": {
@@ -2106,7 +2107,9 @@
       "snapOn": "Alinhar com outras anotações ao arrastar: ativar",
       "snapOff": "Alinhar com outras anotações ao arrastar: desativar",
       "mapLabelOn": "Mostrar o mapField junto a cada anotação",
-      "mapLabelOff": "Ocultar o mapField das anotações"
+      "mapLabelOff": "Ocultar o mapField das anotações",
+      "coordMarksOn": "Mostrar a coordenada de cada anotação",
+      "coordMarksOff": "Ocultar a coordenada de cada anotação"
     },
     "group": {
       "batch": "Lote",
@@ -2819,7 +2822,19 @@
     "reset": "Repor",
     "hidden": "Etiquetas ocultas: {{count}} · aproxime o zoom",
     "none": "sem mapField",
-    "meta": "{{type}} · página {{page}} · x {{x}} · y {{y}}"
+    "meta": "{{type}} · página {{page}} · x {{x}} · y {{y}}",
+    "marks": {
+      "legend": "Coordenada ✕",
+      "show": "Marcar a coordenada (X) de cada anotação",
+      "help": "Um X, uma linha e um número no ponto x, y de cada anotação, mesmo que o texto seja muito longo. Só no ecrã."
+    },
+    "where": {
+      "label": "Em",
+      "none": "Nenhum",
+      "a": "A",
+      "b": "B",
+      "both": "A e B"
+    }
   },
   "search": {
     "total": "{{total}} disponíveis",

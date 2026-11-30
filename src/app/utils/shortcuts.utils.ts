@@ -35,6 +35,7 @@ export type ShortcutAction =
   | 'firstPage'
   | 'lastPage'
   | 'toggleSidebar'
+  | 'toggleCoordMarks'
   | 'toggleSplitLink';
 
 export interface ShortcutKeyInput {
@@ -186,6 +187,7 @@ function resolvePlainShortcut(
   }
   if (key === '?') return hit('toggleShortcuts');
   if (key === 'b') return hit('toggleSidebar');
+  if (key === 'm') return ctx.hasDocument ? hit('toggleCoordMarks') : null;
   if (key === 'l') return ctx.splitActive ? hit('toggleSplitLink') : null;
 
   if (!ctx.hasDocument) {

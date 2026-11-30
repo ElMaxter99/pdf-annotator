@@ -6,6 +6,7 @@ import {
   type MapLabelPosition,
   type MapLabelScope,
   type MapLabelSettings,
+  type MapLabelWhere,
 } from '../utils/map-label.utils';
 import { LooseJsonError, parseLooseJson } from '../utils/loose-json';
 import {
@@ -114,6 +115,14 @@ export class PreviewSettingsService {
 
   setMapLabelPosition(position: MapLabelPosition): void {
     this.updateMapLabel({ position });
+  }
+
+  setMapLabelMarks(marks: boolean): void {
+    this.updateMapLabel({ marks });
+  }
+
+  setMapLabelWhere(where: MapLabelWhere): void {
+    this.updateMapLabel({ where });
   }
 
   setMapLabelTooltip(tooltip: boolean): void {

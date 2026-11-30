@@ -412,6 +412,21 @@
         (change)="vm.previewSettings.setMapLabelShow($any($event.target).checked)" data-testid="advanced-maplabel" />
       <span>{{ 'mapLabel.show' | t }}</span>
     </label>
+    <label class="maplabel-check">
+      <input type="checkbox" [checked]="vm.previewSettings.mapLabel().marks"
+        (change)="vm.previewSettings.setMapLabelMarks($any($event.target).checked)" data-testid="advanced-coordmarks" />
+      <span>{{ 'mapLabel.marks.show' | t }}</span>
+      <app-info-tip [text]="'mapLabel.marks.help' | t"></app-info-tip>
+    </label>
+    <div class="options__field">
+      <span class="maplabel-panel__label" id="maplabel-where-label">{{ 'mapLabel.where.label' | t }}</span>
+      <div class="options__chips" role="group" aria-labelledby="maplabel-where-label">
+        @for (w of mapLabelWhere; track w) {
+          <button type="button" class="options__chip" [attr.aria-pressed]="vm.previewSettings.mapLabel().where === w"
+            (click)="vm.previewSettings.setMapLabelWhere(w)" [attr.data-testid]="'advanced-where-' + w">{{ 'mapLabel.where.' + w | t }}</button>
+        }
+      </div>
+    </div>
     <fieldset class="maplabel-panel__opts" [disabled]="!vm.previewSettings.mapLabel().show">
       <div class="options__field">
         <span class="maplabel-panel__label" id="maplabel-scope-label">{{ 'mapLabel.scope.label' | t }}</span>

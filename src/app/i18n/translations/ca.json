@@ -411,7 +411,8 @@
       "palette": "Obrir la paleta d'ordres",
       "options": "Obre les Opcions",
       "dragNoSnap": "Arrossegar sense alinear amb altres anotacions",
-      "findJson": "Cerca al JSON (amb el focus a l'editor)"
+      "findJson": "Cerca al JSON (amb el focus a l'editor)",
+      "toggleCoordMarks": "Mostra o amaga la coordenada de cada anotació"
     }
   },
   "toast": {
@@ -2106,7 +2107,9 @@
       "snapOn": "Alinear amb altres anotacions en arrossegar: activar",
       "snapOff": "Alinear amb altres anotacions en arrossegar: desactivar",
       "mapLabelOn": "Mostra el mapField al costat de cada anotació",
-      "mapLabelOff": "Amaga el mapField de les anotacions"
+      "mapLabelOff": "Amaga el mapField de les anotacions",
+      "coordMarksOn": "Mostra la coordenada de cada anotació",
+      "coordMarksOff": "Amaga la coordenada de cada anotació"
     },
     "group": {
       "batch": "Lot",
@@ -2819,7 +2822,19 @@
     "reset": "Restableix",
     "hidden": "Rètols amagats: {{count}} · acosta el zoom",
     "none": "sense mapField",
-    "meta": "{{type}} · pàgina {{page}} · x {{x}} · y {{y}}"
+    "meta": "{{type}} · pàgina {{page}} · x {{x}} · y {{y}}",
+    "marks": {
+      "legend": "Coordenada ✕",
+      "show": "Marca la coordenada (X) de cada anotació",
+      "help": "Una X, una ratlla i un número al punt x, y de cada anotació, encara que el text sigui llarguíssim. Només es veu en pantalla."
+    },
+    "where": {
+      "label": "A",
+      "none": "Cap",
+      "a": "A",
+      "b": "B",
+      "both": "A i B"
+    }
   },
   "search": {
     "total": "{{total}} disponibles",

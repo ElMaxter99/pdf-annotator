@@ -1,5 +1,7 @@
 import { normalizeFieldType } from '../../utils/annotation-fields.utils';
 import {
+  mapSideOn,
+  markColor,
   placeLabels,
   shortenMapField,
   splitMapField,
@@ -33,28 +35,36 @@ const TIP_MAX_HEIGHT = 130;
 export class WorkspaceMapLabel {
   /** Draws the labels of the current page and wires the tooltip. Called after the annotations are drawn. */
   drawMapLabels(this: WorkspacePageComponent, layer: HTMLElement): void {
-    for (const old of Array.from(layer.querySelectorAll('.map-label, .map-label-tick'))) {
+    for (const old of Array.from(
+      layer.querySelectorAll('.map-label, .map-label-tick, .coord-mark'),
+    )) {
       old.remove();
     }
     const cfg = this.previewSettings.mapLabel();
+    const aidsOn = cfg.show || cfg.marks;
+    const sideOn = (el: HTMLElement) =>
+      aidsOn && mapSideOn(cfg.where, el.classList.contains('reference-field'));
     const annotations = Array.from(layer.querySelectorAll<HTMLElement>(LABELLED));
     for (const el of annotations) {
-      if (cfg.show) {
+      if (sideOn(el)) {
         const info = this.mapInfoOf(el);
         el.tabIndex = 0;
         el.setAttribute('aria-label', this.mapFieldAria(el, info?.mapField));
       } else {
         el.removeAttribute('tabindex');
         el.removeAttribute('aria-label');
+        delete el.dataset['markNum'];
       }
     }
     layer.dataset['mapLabelsHidden'] = '0';
     this.updateMapLabelsHidden();
-    if (!cfg.show) {
+    if (!aidsOn) {
       this.hideMapTip();
       return;
     }
     this.wireMapTip(layer);
+    if (cfg.marks) this.drawCoordMarks(layer, annotations.filter(sideOn));
+    if (!cfg.show) return;
 
     const origin = layer.getBoundingClientRect();
     const rectOf = (el: HTMLElement): Rect => {
@@ -65,7 +75,7 @@ export class WorkspaceMapLabel {
     const wanted: { el: HTMLElement; text: string; box: Rect; missing: boolean; fromA: boolean }[] =
       [];
     for (const el of annotations) {
-      if (el.dataset['hidden'] === 'true') continue;
+      if (el.dataset['hidden'] === 'true' || !sideOn(el)) continue;
       const info = this.mapInfoOf(el);
       if (!info) continue;
       if (!wantsMapLabel(normalizeFieldType(info.type), cfg.scope, ctx.mode, info.hasValue)) {
@@ -129,6 +139,43 @@ export class WorkspaceMapLabel {
     });
     layer.dataset['mapLabelsHidden'] = `${hidden}`;
     this.updateMapLabelsHidden();
+  }
+
+  /**
+   * X, vertical rule and number on the exact x, y of each annotation (P-215). Those of B are children of the
+   * annotation, so they follow it while it is dragged; A is read only and gets them in the layer.
+   */
+  drawCoordMarks(this: WorkspacePageComponent, layer: HTMLElement, items: HTMLElement[]): void {
+    const origin = layer.getBoundingClientRect();
+    let n = 0;
+    for (const el of items) {
+      if (el.dataset['hidden'] === 'true') {
+        delete el.dataset['markNum'];
+        continue;
+      }
+      n += 1;
+      el.dataset['markNum'] = `${n}`;
+      const fromA = el.classList.contains('reference-field');
+      const mark = document.createElement('span');
+      mark.className = `coord-mark${fromA ? ' coord-mark--ref' : ''}`;
+      mark.setAttribute('aria-hidden', 'true');
+      mark.style.setProperty('--mark', fromA ? '#64748b' : markColor(n - 1));
+      for (const part of ['rule', 'x', 'num']) {
+        const child = document.createElement('i');
+        child.className = `coord-mark__${part}`;
+        if (part === 'num') child.textContent = `${n}`;
+        mark.appendChild(child);
+      }
+      if (fromA) {
+        const r = el.getBoundingClientRect();
+        mark.style.left = `${r.left - origin.left}px`;
+        // La caja de A mide 1,2 × el cuerpo y empieza una línea sobre y: el ancla (y) está a 1/1,2 de su alto.
+        mark.style.top = `${r.top - origin.top + r.height / 1.2}px`;
+        layer.appendChild(mark);
+      } else {
+        el.appendChild(mark);
+      }
+    }
   }
 
   /** The legend counts the labels hidden in every layer (B, A on top, A in «Dividida»). */
@@ -204,21 +251,30 @@ export class WorkspaceMapLabel {
       target instanceof Element ? (target.closest(LABELLED) as HTMLElement | null) : null;
     layer.addEventListener('pointerover', (evt) => {
       const el = annotationOf(evt.target);
-      if (!el || (evt.buttons ?? 0) !== 0) return;
+      if (!el) return;
+      this.markHot(layer, el);
+      if ((evt.buttons ?? 0) !== 0) return;
       this.scheduleMapTip(el, HOVER_DELAY_MS);
     });
     layer.addEventListener('pointerout', (evt) => {
       const el = annotationOf(evt.target);
       if (!el || el.contains(evt.relatedTarget as Node | null)) return;
+      this.markHot(layer, null);
       this.scheduleMapTipHide(LEAVE_DELAY_MS);
     });
     // En captura: las anotaciones paran la propagación al empezar un arrastre.
     layer.addEventListener('pointerdown', () => this.hideMapTip(), true);
     layer.addEventListener('focusin', (evt) => {
       const el = annotationOf(evt.target);
-      if (el) this.scheduleMapTip(el, 0);
+      if (el) {
+        this.markHot(layer, el);
+        this.scheduleMapTip(el, 0);
+      }
     });
-    layer.addEventListener('focusout', () => this.hideMapTip());
+    layer.addEventListener('focusout', () => {
+      this.markHot(layer, null);
+      this.hideMapTip();
+    });
     // Teclado: Enter selecciona la anotación enfocada; Mayús+Enter la suma o la quita de la selección.
     layer.addEventListener('keydown', (evt) => {
       const el = annotationOf(evt.target);
@@ -246,6 +302,16 @@ export class WorkspaceMapLabel {
       },
       { capture: true, signal: this.mapTipAbort.signal },
     );
+  }
+
+  /** The annotation under the cursor (or focused) stands out; the other marks fade. */
+  markHot(this: WorkspacePageComponent, layer: HTMLElement, el: HTMLElement | null): void {
+    for (const old of Array.from(layer.querySelectorAll('.coord-hot'))) {
+      old.classList.remove('coord-hot');
+    }
+    const hot = !!el && this.previewSettings.mapLabel().marks;
+    layer.classList.toggle('marks-dim', hot);
+    if (hot) el.classList.add('coord-hot');
   }
 
   selectFocusedAnnotation(this: WorkspacePageComponent, el: HTMLElement, extend: boolean): void {
@@ -296,7 +362,8 @@ export class WorkspaceMapLabel {
   showMapTip(this: WorkspacePageComponent, el: HTMLElement): void {
     const cfg = this.previewSettings.mapLabel();
     const info = this.mapInfoOf(el);
-    if (!cfg.show || !cfg.tooltip || !info || !el.isConnected) {
+    const side = mapSideOn(cfg.where, !!info?.fromA);
+    if (!(cfg.show || cfg.marks) || !side || !cfg.tooltip || !info || !el.isConnected) {
       this.mapTip.set(null);
       return;
     }
@@ -310,6 +377,7 @@ export class WorkspaceMapLabel {
       tail: name ? tail : t('mapLabel.none'),
       none: !name,
       meta:
+        (el.dataset['markNum'] ? `${el.dataset['markNum']} · ` : '') +
         (info.fromA ? `${t('mapLabel.fromA')} · ` : '') +
         t('mapLabel.meta', {
           type: t(`annotation.fields.type.options.${normalizeFieldType(info.type)}`),

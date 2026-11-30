@@ -3,6 +3,9 @@ import type { PreviewMode } from './preview-values.utils';
 /** Which annotations get a mini label with their mapField (P-184 a P-186). */
 export type MapLabelScope = 'check' | 'all';
 export type MapLabelPosition = 'auto' | 'right' | 'above';
+/** Where the identification aids (label, tooltip, coordinate marks) are drawn (P-215). */
+export type MapLabelWhere = 'none' | 'a' | 'b' | 'both';
+export const MAP_LABEL_WHERE: readonly MapLabelWhere[] = ['none', 'a', 'b', 'both'];
 
 export interface MapLabelSettings {
   readonly show: boolean;
@@ -12,6 +15,10 @@ export interface MapLabelSettings {
   readonly position: MapLabelPosition;
   /** Full-name tooltip on hover/focus; independent from the label. */
   readonly tooltip: boolean;
+  /** X, vertical rule and number on the exact x, y of every annotation (P-215). */
+  readonly marks: boolean;
+  /** Which sides get the label, the tooltip and the marks. */
+  readonly where: MapLabelWhere;
 }
 
 export const MAP_LABEL_MIN = 8;
@@ -24,6 +31,8 @@ export const DEFAULT_MAP_LABEL_SETTINGS: MapLabelSettings = {
   max: MAP_LABEL_DEFAULT_MAX,
   position: 'auto',
   tooltip: true,
+  marks: false,
+  where: 'both',
 };
 
 export function normalizeMapLabelMax(value: unknown): number | null {
@@ -46,7 +55,30 @@ export function normalizeMapLabelSettings(raw: unknown): MapLabelSettings {
         ? src['position']
         : d.position,
     tooltip: typeof src['tooltip'] === 'boolean' ? src['tooltip'] : d.tooltip,
+    marks: typeof src['marks'] === 'boolean' ? src['marks'] : d.marks,
+    where: MAP_LABEL_WHERE.includes(src['where'] as MapLabelWhere)
+      ? (src['where'] as MapLabelWhere)
+      : d.where,
   };
+}
+
+/** Whether the aids are on for an annotation of B (`fromA` false) or a box of A (`fromA` true). */
+export function mapSideOn(where: MapLabelWhere, fromA: boolean): boolean {
+  return where === 'both' || where === (fromA ? 'a' : 'b');
+}
+
+/** Six hues with different lightness, so neighbouring annotations tell apart without relying on colour only. */
+export const MARK_COLORS: readonly string[] = [
+  '#0b7d72',
+  '#7c3aed',
+  '#d97706',
+  '#2563eb',
+  '#be185d',
+  '#4d7c0f',
+];
+
+export function markColor(index: number): string {
+  return MARK_COLORS[((index % MARK_COLORS.length) + MARK_COLORS.length) % MARK_COLORS.length];
 }
 
 /** Splits a mapField into the common beginning and its last segment (what tells fields apart). */

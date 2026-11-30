@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MAP_LABEL_WHERE } from '../../../../utils/map-label.utils';
 import type { WorkspacePageComponent } from '../../workspace.page';
 import { InfoTipComponent } from '../../../../components/info-tip/info-tip.component';
 import { JsonCodeEditorComponent } from '../../../../components/json-code-editor/json-code-editor.component';
@@ -31,6 +32,7 @@ import { PageThumbnailsComponent } from '../page-thumbnails/page-thumbnails.comp
   ],
 })
 export class WorkspaceSidebarComponent {
+  readonly mapLabelWhere = MAP_LABEL_WHERE;
   @Input({ required: true }) vm!: WorkspacePageComponent;
 
   @ViewChild('pdfFileInput', { static: false }) pdfFileInputRef?: ElementRef<HTMLInputElement>;

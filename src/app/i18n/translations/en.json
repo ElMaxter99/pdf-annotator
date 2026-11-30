@@ -411,7 +411,8 @@
       "palette": "Open the command palette",
       "options": "Open Options",
       "dragNoSnap": "Drag without aligning to other annotations",
-      "findJson": "Find in the JSON (with focus in the editor)"
+      "findJson": "Find in the JSON (with focus in the editor)",
+      "toggleCoordMarks": "Show or hide the coordinate of each annotation"
     }
   },
   "toast": {
@@ -2106,7 +2107,9 @@
       "snapOn": "Align with other annotations while dragging: turn on",
       "snapOff": "Align with other annotations while dragging: turn off",
       "mapLabelOn": "Show the mapField next to each annotation",
-      "mapLabelOff": "Hide the mapField of annotations"
+      "mapLabelOff": "Hide the mapField of annotations",
+      "coordMarksOn": "Show the coordinate of each annotation",
+      "coordMarksOff": "Hide the coordinate of each annotation"
     },
     "group": {
       "batch": "Batch",
@@ -2819,7 +2822,19 @@
     "reset": "Reset",
     "hidden": "Hidden labels: {{count}} · zoom in",
     "none": "no mapField",
-    "meta": "{{type}} · page {{page}} · x {{x}} · y {{y}}"
+    "meta": "{{type}} · page {{page}} · x {{x}} · y {{y}}",
+    "marks": {
+      "legend": "Coordinate ✕",
+      "show": "Mark the coordinate (X) of each annotation",
+      "help": "An X, a rule and a number on the x, y point of each annotation, however long its text is. Screen only."
+    },
+    "where": {
+      "label": "In",
+      "none": "None",
+      "a": "A",
+      "b": "B",
+      "both": "A and B"
+    }
   },
   "search": {
     "total": "{{total}} available",

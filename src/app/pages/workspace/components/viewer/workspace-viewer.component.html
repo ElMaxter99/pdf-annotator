@@ -43,6 +43,19 @@
       <input type="checkbox" [checked]="vm.previewSettings.mapLabel().show" (change)="vm.previewSettings.setMapLabelShow($any($event.target).checked)" data-testid="maplabel-toggle" />
       {{ 'mapLabel.legend' | t }}
     </label>
+    <label class="origin-legend__toggle">
+      <input type="checkbox" [checked]="vm.previewSettings.mapLabel().marks" (change)="vm.previewSettings.setMapLabelMarks($any($event.target).checked)" data-testid="coordmarks-toggle" />
+      {{ 'mapLabel.marks.legend' | t }}
+    </label>
+    @if (vm.previewSettings.mapLabel().show || vm.previewSettings.mapLabel().marks) {
+      <span class="origin-legend__where" role="group" [attr.aria-label]="'mapLabel.where.label' | t">
+        <span class="origin-legend__hint">{{ 'mapLabel.where.label' | t }}</span>
+        @for (w of mapLabelWhere; track w) {
+          <button type="button" class="options__chip" [attr.aria-pressed]="vm.previewSettings.mapLabel().where === w"
+            (click)="vm.previewSettings.setMapLabelWhere(w)" [attr.data-testid]="'maplabel-where-' + w">{{ 'mapLabel.where.' + w | t }}</button>
+        }
+      </span>
+    }
     @if (vm.previewSettings.mapLabel().show && vm.mapLabelsHidden() > 0) {
       <span class="origin-legend__hint" role="status" data-testid="maplabel-hidden">{{ 'mapLabel.hidden' | t: { count: vm.mapLabelsHidden() } }}</span>
     }
