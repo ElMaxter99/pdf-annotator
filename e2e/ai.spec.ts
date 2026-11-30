@@ -921,6 +921,15 @@ test('«Subir B» in the panel keeps what the AI wrote in the old B', async ({ p
   await page.getByRole('button', { name: /Panel/ }).first().click();
   await page.waitForURL('**/lote');
   const row = page.getByTestId('panel-item').filter({ hasText: 'factura-0331' });
+  // reabrir y editar un campo no hace perder la marca de la IA
+  await row.getByRole('button', { name: 'Revisar' }).click();
+  await page.waitForURL('**/workspace?lote=*');
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+  await page.locator('.annotation').first().click();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(800);
+  await page.getByRole('button', { name: /Panel/ }).first().click();
+  await page.waitForURL('**/lote');
   const chooser = page.waitForEvent('filechooser');
   await row.getByTestId('row-upload-b').click();
   await (await chooser).setFiles(

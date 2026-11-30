@@ -1366,7 +1366,14 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
       return;
     }
 
-    this.replaceCoords(normalized, { skipHistory: true });
+    // Fields the AI wrote in a longer B must not stay on pages the new B no longer has.
+    const pageCount = this.pdfDoc()?.numPages ?? 1;
+    const fitted = normalized
+      .map((page) =>
+        page.num > pageCount ? { ...page, fields: page.fields.filter((f) => !f.aiId) } : page,
+      )
+      .filter((page) => page.fields.length > 0);
+    this.replaceCoords(fitted, { skipHistory: true });
     const restoredScale = validRestoredScale(restore.scale);
     if (restoredScale !== null) {
       this.scale.set(restoredScale);
