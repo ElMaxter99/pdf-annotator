@@ -755,6 +755,11 @@ export class WorkspaceBatch {
       this.toast.error(this.translationService.translate('app.upload.invalidFormat'));
       return;
     }
+    // A request still running was computed from the old PDF: it must not write into the new one afterwards.
+    // A proposal already written stays: its fields travel with the annotations that are restored below.
+    if (this.ai()?.phase === 'loading') {
+      this.cancelAi();
+    }
     this.flushBatchSave(true);
     this.batch.replacePdf(item.id, file);
     this.clearSelection();

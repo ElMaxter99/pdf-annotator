@@ -1,13 +1,20 @@
 import { expect, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
-import { EXAMPLE_JSON, EXAMPLE_PDF, stubAnalytics, openLote } from './helpers';
+import { EXAMPLE_JSON, EXAMPLE_PDF, stubAnalytics, openLote, openSidebarTab } from './helpers';
 
 // Needs the local helper with the simulated provider (playwright.config.ts starts it with AI_HELPER_FAKE=1).
 const pdf = readFileSync(EXAMPLE_PDF);
 const json = readFileSync(EXAMPLE_JSON);
 const FIELDS = JSON.parse(json.toString()).pages[0].fields.length as number;
 const file = (name: string, buffer: Buffer, mimeType: string) => ({ name, mimeType, buffer });
+
+async function resizedPdf(width: number, height: number): Promise<Buffer> {
+  const out = await PDFDocument.create();
+  const sheet = out.addPage([width, height]);
+  sheet.drawText('Otra versión', { x: 40, y: height - 60, size: 14, font: await out.embedFont(StandardFonts.Helvetica) });
+  return Buffer.from(await out.save());
+}
 
 async function shiftedPdf(dx: number, dy: number): Promise<Buffer> {
   const source = await PDFDocument.load(pdf);
@@ -839,4 +846,66 @@ test('traslado cortado: al volver aparece el aviso con lo que falta y se puede d
   await expect(page.getByTestId('ai-draft')).toHaveCount(0);
   await page.reload();
   await expect(page.getByTestId('ai-draft')).toHaveCount(0);
+});
+
+test('changing B with an AI proposal open keeps what the AI wrote and «Dar por buena» still works', async ({
+  page,
+}) => {
+  await openBatchWithB(page);
+  await openLote(page);
+  await page.getByTestId('put-template-a').click();
+  await page.getByTestId('put-a-ai').click();
+  await page.getByTestId('ai-consent-ok').click();
+  await expect(page.getByTestId('ai-apply')).toBeVisible({ timeout: 30000 });
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+
+  await openSidebarTab(page, 'Documento');
+  await page
+    .getByTestId('doc-replace-input')
+    .setInputFiles(file('factura-0331-v3.pdf', await resizedPdf(500, 700), 'application/pdf'));
+  await page.getByTestId('doc-replace-yes').click();
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+
+  if (await page.getByTestId('ai-apply').count()) {
+    await page.getByTestId('ai-apply').click();
+  }
+  await expect(page.getByTestId('ai-review')).toHaveCount(0);
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+  await page.waitForTimeout(1500); // el guardado del lote va con debounce
+  await openSidebarTab(page, 'Anotaciones');
+  await expect(page.getByTestId('migration-list').locator('[data-status="missing"]')).toHaveCount(
+    0,
+  );
+  // al volver al panel y reabrir el PDF, B conserva lo que escribió la IA
+  await page.getByRole('button', { name: /Panel/ }).first().click();
+  await page.waitForURL('**/lote');
+  await page
+    .getByTestId('panel-item')
+    .filter({ hasText: 'factura-0331' })
+    .getByRole('button', { name: 'Revisar' })
+    .click();
+  await page.waitForURL('**/workspace?lote=*');
+  await expect(page.locator('.annotation')).toHaveCount(FIELDS);
+});
+
+test('changing B while the AI is still working does not leave the old proposal over the new B', async ({
+  page,
+}) => {
+  await openBatchWithB(page);
+  await page.route('**/propose', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await openLote(page);
+  await page.getByTestId('put-template-a').click();
+  await page.getByTestId('put-a-ai').click();
+  await page.getByTestId('ai-consent-ok').click();
+  await openSidebarTab(page, 'Documento');
+  await page
+    .getByTestId('doc-replace-input')
+    .setInputFiles(file('factura-0331-v3.pdf', await shiftedPdf(10, -10), 'application/pdf'));
+  await page.getByTestId('doc-replace-yes').click();
+  await page.waitForTimeout(3000); // the delayed answer would arrive now
+  await expect(page.getByTestId('ai-review')).toHaveCount(0);
+  await expect(page.locator('.annotation')).toHaveCount(0);
 });
