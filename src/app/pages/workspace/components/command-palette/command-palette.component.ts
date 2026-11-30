@@ -236,6 +236,17 @@ export class CommandPaletteComponent implements OnInit {
       run: () => vm.previewSettings.setMapLabelShow(!mapLabelOn),
     });
 
+    const marksOn = vm.previewSettings.mapLabel().marks;
+    add({
+      id: 'coordmarks',
+      icon: '✕',
+      label: t(marksOn ? 'palette.cmd.coordMarksOff' : 'palette.cmd.coordMarksOn'),
+      keywords: 'coordenada marca x ancla posicion coordinate mark anchor',
+      hint: 'M',
+      disabledReason: !hasPdf ? noPdf : undefined,
+      run: () => vm.previewSettings.setMapLabelMarks(!marksOn),
+    });
+
     const tabs = ['document', 'annotations', 'settings'] as const;
     for (const tab of tabs) {
       add({

@@ -219,6 +219,8 @@ describe('resolveShortcut · sin modificadores', () => {
 
   it('L enlaza las páginas solo con la vista dividida', () => {
     expect(action(key('l'), ctx({ splitActive: true }))).toBe('toggleSplitLink');
+    expect(action(key('m'), ctx({ hasDocument: true }))).toBe('toggleCoordMarks');
+    expect(action(key('m'), ctx({ hasDocument: false }))).toBeNull();
     expect(action(key('l'))).toBeNull();
   });
 

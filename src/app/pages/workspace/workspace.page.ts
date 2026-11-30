@@ -1941,6 +1941,9 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
       case 'lastPage':
         void this.setPageIndex(this.pageTotalShown());
         break;
+      case 'toggleCoordMarks':
+        this.previewSettings.setMapLabelMarks(!this.previewSettings.mapLabel().marks);
+        break;
       case 'toggleSidebar':
         this.toggleSidebarMinimized();
         break;

@@ -1,5 +1,7 @@
 import {
   DEFAULT_MAP_LABEL_SETTINGS,
+  mapSideOn,
+  markColor,
   normalizeMapLabelMax,
   normalizeMapLabelSettings,
   placeLabels,
@@ -35,7 +37,7 @@ describe('map-label.utils', () => {
     expect(normalizeMapLabelSettings(null)).toEqual(DEFAULT_MAP_LABEL_SETTINGS);
     expect(
       normalizeMapLabelSettings({ show: true, scope: 'all', max: 99, position: 'x', tooltip: false }),
-    ).toEqual({ show: true, scope: 'all', max: 18, position: 'auto', tooltip: false });
+    ).toEqual({ show: true, scope: 'all', max: 18, position: 'auto', tooltip: false, marks: false, where: 'both' });
     expect(normalizeMapLabelMax('24')).toBe(24);
     expect(normalizeMapLabelMax(3)).toBeNull();
     expect(normalizeMapLabelMax('')).toBeNull();
@@ -72,5 +74,35 @@ describe('map-label.utils', () => {
     const [p] = placeLabels([{ box, label: { w: 60, h: 12 } }], [box], 'right');
     expect(p.slot).toBe('right');
     expect(p.x).toBe(62);
+  });
+});
+
+describe('coordinate marks (P-215)', () => {
+  it('defaults: marks off, both sides', () => {
+    const d = normalizeMapLabelSettings(null);
+    expect(d.marks).toBeFalse();
+    expect(d.where).toBe('both');
+  });
+
+  it('keeps valid saved values and discards unknown ones', () => {
+    expect(normalizeMapLabelSettings({ marks: true, where: 'a' })).toEqual(
+      jasmine.objectContaining({ marks: true, where: 'a' }),
+    );
+    expect(normalizeMapLabelSettings({ marks: 'yes', where: 'c' })).toEqual(
+      jasmine.objectContaining({ marks: false, where: 'both' }),
+    );
+  });
+
+  it('mapSideOn decides which side is drawn', () => {
+    expect(mapSideOn('both', true)).toBeTrue();
+    expect(mapSideOn('a', true)).toBeTrue();
+    expect(mapSideOn('a', false)).toBeFalse();
+    expect(mapSideOn('b', false)).toBeTrue();
+    expect(mapSideOn('none', false)).toBeFalse();
+  });
+
+  it('markColor cycles through the palette', () => {
+    expect(markColor(0)).toBe(markColor(6));
+    expect(markColor(1)).not.toBe(markColor(0));
   });
 });

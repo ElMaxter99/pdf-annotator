@@ -411,7 +411,8 @@
       "palette": "Befehlspalette öffnen",
       "options": "Optionen öffnen",
       "dragNoSnap": "Ziehen ohne Ausrichtung an anderen Anmerkungen",
-      "findJson": "Im JSON suchen (Fokus im Editor)"
+      "findJson": "Im JSON suchen (Fokus im Editor)",
+      "toggleCoordMarks": "Koordinate jeder Anmerkung ein- oder ausblenden"
     }
   },
   "toast": {
@@ -2106,7 +2107,9 @@
       "snapOn": "Beim Ziehen an anderen Anmerkungen ausrichten: einschalten",
       "snapOff": "Beim Ziehen an anderen Anmerkungen ausrichten: ausschalten",
       "mapLabelOn": "mapField neben jeder Anmerkung anzeigen",
-      "mapLabelOff": "mapField der Anmerkungen ausblenden"
+      "mapLabelOff": "mapField der Anmerkungen ausblenden",
+      "coordMarksOn": "Koordinate jeder Anmerkung anzeigen",
+      "coordMarksOff": "Koordinate jeder Anmerkung ausblenden"
     },
     "group": {
       "batch": "Stapel",
@@ -2819,7 +2822,19 @@
     "reset": "Zurücksetzen",
     "hidden": "Ausgeblendete Etiketten: {{count}} · näher zoomen",
     "none": "ohne mapField",
-    "meta": "{{type}} · Seite {{page}} · x {{x}} · y {{y}}"
+    "meta": "{{type}} · Seite {{page}} · x {{x}} · y {{y}}",
+    "marks": {
+      "legend": "Koordinate ✕",
+      "show": "Koordinate (X) jeder Anmerkung markieren",
+      "help": "Ein X, ein Strich und eine Nummer am Punkt x, y jeder Anmerkung, auch bei sehr langem Text. Nur am Bildschirm."
+    },
+    "where": {
+      "label": "In",
+      "none": "Keine",
+      "a": "A",
+      "b": "B",
+      "both": "A und B"
+    }
   },
   "search": {
     "total": "{{total}} verfügbar",
