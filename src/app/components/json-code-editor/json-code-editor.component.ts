@@ -38,6 +38,49 @@ export function diffRange(
   return { from: start, to: endPrev, insert: next.slice(start, endNext) };
 }
 
+/** Tiempo máximo (ms) que se espera a tener el árbol sintáctico completo antes de calcular un plegado. */
+export const FULL_PARSE_MS = 3000;
+
+/**
+ * El árbol de CodeMirror se analiza por trozos: en un JSON grande, lo que queda fuera de pantalla puede estar sin
+ * analizar y un bloque «sin cerrar» se pliega solo hasta donde llegó el análisis (plegado a medias). Se completa
+ * antes de calcular cualquier plegado.
+ */
+export function ensureFullTree(
+  language: typeof import('@codemirror/language'),
+  state: import('@codemirror/state').EditorState,
+): void {
+  language.ensureSyntaxTree(state, state.doc.length, FULL_PARSE_MS);
+}
+
+/**
+ * Plegados que ya no coinciden con su bloque tras un cambio del texto (el rango se desplaza al editar o al aplicar
+ * otro JSON): se recalculan desde la línea donde empiezan, como hace VS Code, o se quitan si ya no hay bloque.
+ */
+export function staleFoldEffects(
+  language: typeof import('@codemirror/language'),
+  state: import('@codemirror/state').EditorState,
+): import('@codemirror/state').StateEffect<{ from: number; to: number }>[] {
+  const effects: import('@codemirror/state').StateEffect<{ from: number; to: number }>[] = [];
+  const iter = language.foldedRanges(state).iter();
+  if (!iter.value) {
+    return effects;
+  }
+  ensureFullTree(language, state);
+  for (; iter.value; iter.next()) {
+    const line = state.doc.lineAt(iter.from);
+    const expected = language.foldable(state, line.from, line.to);
+    if (expected && expected.from === iter.from && expected.to === iter.to) {
+      continue;
+    }
+    effects.push(language.unfoldEffect.of({ from: iter.from, to: iter.to }));
+    if (expected) {
+      effects.push(language.foldEffect.of(expected));
+    }
+  }
+  return effects;
+}
+
 /** Lo que dura el destello al copiar, en ms (la animación del SCSS dura lo mismo). */
 export const COPY_FLASH_MS = 600;
 
@@ -491,6 +534,26 @@ export class JsonCodeEditorComponent implements AfterViewInit, OnDestroy {
         },
       }),
       foldedLines,
+      language.foldService.of((st) => {
+        ensureFullTree(language, st);
+        return null;
+      }),
+      view.ViewPlugin.fromClass(
+        class {
+          constructor(private readonly v: EditorView) {}
+          update(u: import('@codemirror/view').ViewUpdate) {
+            if (!u.docChanged) {
+              return;
+            }
+            queueMicrotask(() => {
+              const effects = staleFoldEffects(language, this.v.state);
+              if (effects.length) {
+                this.v.dispatch({ effects });
+              }
+            });
+          }
+        },
+      ),
       flashField,
       language.codeFolding({
         placeholderDOM: (v, onclick) => {
@@ -647,6 +710,7 @@ export class JsonCodeEditorComponent implements AfterViewInit, OnDestroy {
       return;
     }
     const { state } = view;
+    ensureFullTree(cm.language, state);
     const effects: import('@codemirror/state').StateEffect<unknown>[] = [];
     for (let n = 2; n <= state.doc.lines; n += 1) {
       const line = state.doc.line(n);
