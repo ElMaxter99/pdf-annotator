@@ -169,7 +169,8 @@ export class WorkspaceMapLabel {
       if (fromA) {
         const r = el.getBoundingClientRect();
         mark.style.left = `${r.left - origin.left}px`;
-        mark.style.top = `${r.bottom - origin.top}px`;
+        // La caja de A mide 1,2 × el cuerpo y empieza una línea sobre y: el ancla (y) está a 1/1,2 de su alto.
+        mark.style.top = `${r.top - origin.top + r.height / 1.2}px`;
         layer.appendChild(mark);
       } else {
         el.appendChild(mark);
