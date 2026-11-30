@@ -1,7 +1,7 @@
 import type { PageAnnotations, PageField } from '../../models/annotation.model';
 import { clampGroupDrag, exceedsDragThreshold } from '../../utils/group-drag.utils';
 import type { OverlayGuide, SnapBounds } from '../../utils/guides.utils';
-import { markOverflow } from './annotation-overflow';
+import { hideOverflowCue, markOverflow } from './annotation-overflow';
 
 type OverlayRect = { left: number; top: number; width: number; height: number };
 
@@ -231,6 +231,7 @@ export class AnnotationDragController {
     drag.dx = dx;
     drag.dy = dy;
 
+    hideOverflowCue(drag.items[0]?.el.parentElement);
     for (const item of drag.items) {
       item.el.style.left = `${item.startLeft + drag.dx}px`;
       item.el.style.top = `${item.startTop + drag.dy}px`;
@@ -331,6 +332,7 @@ export class AnnotationDragController {
 
     el.style.left = `${left}px`;
     el.style.top = `${top}px`;
+    hideOverflowCue(el.parentElement);
     markOverflow(el, pdfCanvas.width, this.host.overflowCue());
 
     if (!this.host.guidesEnabled() && !aligned) {

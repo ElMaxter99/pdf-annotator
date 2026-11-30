@@ -8125,8 +8125,17 @@ button.version-chip:focus-visible {
 
 // Anotaciones largas junto al borde (P-216): solo el anclaje debe quedar en la página; lo que sobresale
 // por la derecha se atenúa y, al arrastrar o seleccionar, sale la raya del borde y un aviso.
-.annotation[data-overflow='true'] {
-  mask-image: linear-gradient(to right, #000 var(--inside), rgba(0, 0, 0, 0.45) var(--inside));
+.annotation[data-overflow='true']::after {
+  // Velo sobre lo que cae fuera de la página (en vez de una máscara, que recortaría la marca de coordenada).
+  content: '';
+  position: absolute;
+  left: var(--inside);
+  top: -1px;
+  bottom: -1px;
+  width: 10000px;
+  background: var(--panel);
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .annotation-overflow-cue {
