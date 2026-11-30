@@ -43,14 +43,38 @@ export const FULL_PARSE_MS = 3000;
 
 /**
  * El árbol de CodeMirror se analiza por trozos: en un JSON grande, lo que queda fuera de pantalla puede estar sin
- * analizar y un bloque «sin cerrar» se pliega solo hasta donde llegó el análisis (plegado a medias). Se completa
- * antes de calcular cualquier plegado.
+ * analizar y un bloque «sin cerrar» se pliega solo hasta donde llegó el análisis (plegado a medias). Se analiza el
+ * documento entero y se calcula el rango con ese árbol (`syntaxTree(state)` puede seguir con el parcial).
  */
-export function ensureFullTree(
+export function fullFoldRange(
   language: typeof import('@codemirror/language'),
   state: import('@codemirror/state').EditorState,
-): void {
-  language.ensureSyntaxTree(state, state.doc.length, FULL_PARSE_MS);
+  lineStart: number,
+  lineEnd: number,
+): { from: number; to: number } | null {
+  const tree =
+    language.ensureSyntaxTree(state, state.doc.length, FULL_PARSE_MS) ?? language.syntaxTree(state);
+  let found: { from: number; to: number } | null = null;
+  tree.iterate({
+    from: lineStart,
+    to: lineEnd,
+    enter: (node) => {
+      if (found) {
+        return false;
+      }
+      if (
+        (node.name === 'Object' || node.name === 'Array') &&
+        node.from >= lineStart &&
+        node.from < lineEnd &&
+        node.to - 1 > lineEnd
+      ) {
+        found = { from: node.from + 1, to: node.to - 1 };
+        return false;
+      }
+      return undefined;
+    },
+  });
+  return found;
 }
 
 /**
@@ -66,7 +90,6 @@ export function staleFoldEffects(
   if (!iter.value) {
     return effects;
   }
-  ensureFullTree(language, state);
   for (; iter.value; iter.next()) {
     const line = state.doc.lineAt(iter.from);
     const expected = language.foldable(state, line.from, line.to);
@@ -534,10 +557,7 @@ export class JsonCodeEditorComponent implements AfterViewInit, OnDestroy {
         },
       }),
       foldedLines,
-      language.foldService.of((st) => {
-        ensureFullTree(language, st);
-        return null;
-      }),
+      language.foldService.of((st, from, to) => fullFoldRange(language, st, from, to)),
       view.ViewPlugin.fromClass(
         class {
           constructor(private readonly v: EditorView) {}
@@ -710,7 +730,6 @@ export class JsonCodeEditorComponent implements AfterViewInit, OnDestroy {
       return;
     }
     const { state } = view;
-    ensureFullTree(cm.language, state);
     const effects: import('@codemirror/state').StateEffect<unknown>[] = [];
     for (let n = 2; n <= state.doc.lines; n += 1) {
       const line = state.doc.line(n);
