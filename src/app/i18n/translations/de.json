@@ -247,6 +247,7 @@
     }
   },
   "annotation": {
+    "overflowCue": "Ragt über die Seite hinaus · der überstehende Teil erscheint nicht im PDF",
     "fields": {
       "text": {
         "label": "Text",

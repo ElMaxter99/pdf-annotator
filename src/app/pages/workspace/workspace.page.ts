@@ -70,6 +70,7 @@ import { TemplatesExportDialogComponent } from './components/templates-export-di
 import { AiReviewComponent } from './components/migration/ai-review.component';
 import { WorkspaceFooterComponent } from './components/footer/workspace-footer.component';
 import { AnnotationDragController } from './annotation-drag.controller';
+import { markOverflow } from './annotation-overflow';
 import { createPageLinkState } from './page-link.state';
 import { WorkspaceJson } from './workspace-json';
 import { WorkspaceView } from './workspace-view';
@@ -535,6 +536,7 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
     setFieldPosition: (pageIndex, fieldIndex, x, y) =>
       this.setFieldPosition(pageIndex, fieldIndex, x, y),
     redrawAllForPage: () => this.redrawAllForPage(),
+    overflowCue: () => this.translationService.translate('annotation.overflowCue'),
   });
 
   @ViewChild(WorkspaceHeaderComponent) private headerComponent?: WorkspaceHeaderComponent;
@@ -2258,6 +2260,16 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
     const left = field.x * scale;
     el.style.left = `${left}px`;
     el.style.width = `${width}px`;
+    const canvasWidth = this.pdfCanvasRef?.nativeElement.width;
+    if (canvasWidth) {
+      markOverflow(
+        el,
+        canvasWidth,
+        el.classList.contains('annotation--selected')
+          ? this.translationService.translate('annotation.overflowCue')
+          : undefined,
+      );
+    }
   }
 
   /** Origin of what a field paints, per field of the current page, for the legend and the chips. */

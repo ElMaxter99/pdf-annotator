@@ -19,7 +19,7 @@ export function exceedsDragThreshold(rawDx: number, rawDy: number): boolean {
 }
 
 /**
- * Limita el desplazamiento del grupo entero para que ningún miembro salga de la página y se
+ * Limita el desplazamiento del grupo entero para que ningún anclaje salga de la página (el texto puede sobresalir) y se
  * conserve la separación entre ellos.
  */
 export function clampGroupDrag(
@@ -33,7 +33,7 @@ export function clampGroupDrag(
     return { dx: rawDx, dy: rawDy };
   }
   const minDx = Math.max(...items.map((i) => -i.startLeft));
-  const maxDx = Math.min(...items.map((i) => canvasWidthPx - i.width - i.startLeft));
+  const maxDx = Math.min(...items.map((i) => canvasWidthPx - i.startLeft));
   const minDy = Math.max(...items.map((i) => -i.fontPx - i.startTop));
   const maxDy = Math.min(...items.map((i) => canvasHeightPx - i.fontPx - i.startTop));
   return {

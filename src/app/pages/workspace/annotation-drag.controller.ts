@@ -1,6 +1,7 @@
 import type { PageAnnotations, PageField } from '../../models/annotation.model';
 import { clampGroupDrag, exceedsDragThreshold } from '../../utils/group-drag.utils';
 import type { OverlayGuide, SnapBounds } from '../../utils/guides.utils';
+import { hideOverflowCue, markOverflow } from './annotation-overflow';
 
 type OverlayRect = { left: number; top: number; width: number; height: number };
 
@@ -46,15 +47,16 @@ export interface AnnotationDragHost {
   /** Commits the new position, in points PDF, of one annotation (goes through the history). */
   setFieldPosition(pageIndex: number, fieldIndex: number, x: number, y: number): void;
   redrawAllForPage(): void;
+  /** Texto del aviso «sale de la página» (traducido). */
+  overflowCue(): string;
 }
 
-/** Horizontal limits of an annotation of `width` px inside a canvas of `canvasWidth` px. */
-export function horizontalBounds(
-  width: number,
-  canvasWidth: number,
-): { minLeft: number; maxLeft: number } {
-  const max = Math.max(canvasWidth - Math.max(width, 0), 0);
-  return { minLeft: 0, maxLeft: max };
+/**
+ * Horizontal limits of the anchor (x of the annotation) inside a canvas of `canvasWidth` px: only the
+ * anchor has to stay on the page, the text may extend past the right edge (P-216).
+ */
+export function horizontalBounds(canvasWidth: number): { minLeft: number; maxLeft: number } {
+  return { minLeft: 0, maxLeft: Math.max(canvasWidth, 0) };
 }
 
 /**
@@ -229,9 +231,11 @@ export class AnnotationDragController {
     drag.dx = dx;
     drag.dy = dy;
 
+    hideOverflowCue(drag.items[0]?.el.parentElement);
     for (const item of drag.items) {
       item.el.style.left = `${item.startLeft + drag.dx}px`;
       item.el.style.top = `${item.startTop + drag.dy}px`;
+      markOverflow(item.el, pdfCanvas.width, this.host.overflowCue());
     }
   };
 
@@ -284,8 +288,7 @@ export class AnnotationDragController {
 
     const minTop = -this.dragInfo.fontSize;
     const maxTop = pdfCanvas.height - this.dragInfo.fontSize;
-    const elementWidth = this.dragInfo.width || el.offsetWidth;
-    const bounds = horizontalBounds(elementWidth, pdfCanvas.width);
+    const bounds = horizontalBounds(pdfCanvas.width);
     const clampedLeft = Math.min(Math.max(tentativeLeft, bounds.minLeft), bounds.maxLeft);
     const clampedTop = Math.min(Math.max(tentativeTop, minTop), maxTop);
 
@@ -329,16 +332,15 @@ export class AnnotationDragController {
 
     el.style.left = `${left}px`;
     el.style.top = `${top}px`;
+    hideOverflowCue(el.parentElement);
+    markOverflow(el, pdfCanvas.width, this.host.overflowCue());
 
     if (!this.host.guidesEnabled() && !aligned) {
       this.host.refreshOverlay(null, []);
       return;
     }
 
-    this.host.refreshOverlay(
-      { left, top, width: el.offsetWidth, height: el.offsetHeight },
-      guides,
-    );
+    this.host.refreshOverlay({ left, top, width: el.offsetWidth, height: el.offsetHeight }, guides);
   };
 
   private handleAnnotationPointerUp = (evt: PointerEvent) => {
@@ -396,7 +398,7 @@ export class AnnotationDragController {
     if (!field || field.locked) {
       return;
     }
-    const bounds = horizontalBounds(widthPx, pdfCanvas.width);
+    const bounds = horizontalBounds(pdfCanvas.width);
     const boundedLeft = Math.min(Math.max(leftPx, bounds.minLeft), bounds.maxLeft);
     const boundedTop = Math.min(Math.max(topPx, -fontSizePx), pdfCanvas.height - fontSizePx);
     const newX = +(boundedLeft / scale).toFixed(2);
