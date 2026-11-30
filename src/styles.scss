@@ -8122,3 +8122,46 @@ button.version-chip:focus-visible {
   font-size: 12px;
   min-height: 0;
 }
+
+// Anotaciones largas junto al borde (P-216): solo el anclaje debe quedar en la página; lo que sobresale
+// por la derecha se atenúa y, al arrastrar o seleccionar, sale la raya del borde y un aviso.
+.annotation[data-overflow='true'] {
+  mask-image: linear-gradient(to right, #000 var(--inside), rgba(0, 0, 0, 0.45) var(--inside));
+}
+
+.annotation-overflow-cue {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  border-right: 2px dashed var(--accent-text);
+  animation: annotation-overflow-cue-in 0.15s ease-out;
+}
+
+.annotation-overflow-cue[hidden] {
+  display: none;
+}
+
+.annotation-overflow-cue__tag {
+  position: absolute;
+  right: 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--warning);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font: 600 11px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+@keyframes annotation-overflow-cue-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annotation-overflow-cue {
+    animation: none;
+  }
+}

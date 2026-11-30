@@ -247,6 +247,7 @@
     }
   },
   "annotation": {
+    "overflowCue": "Esce dalla pagina · ciò che sporge non apparirà nel PDF",
     "fields": {
       "text": {
         "label": "Testo",

@@ -28,15 +28,15 @@ describe('clampGroupDrag', () => {
     expect(clampGroupDrag([item(10, 5)], 600, 800, -50, -50)).toEqual({ dx: -10, dy: -15 });
   });
 
-  it('no deja salir por la derecha ni por abajo', () => {
-    expect(clampGroupDrag([item(540, 780)], 600, 800, 50, 50)).toEqual({ dx: 10, dy: 10 });
+  it('el anclaje no sale por la derecha ni por abajo, pero el texto sí puede', () => {
+    expect(clampGroupDrag([item(540, 780)], 600, 800, 100, 50)).toEqual({ dx: 60, dy: 10 });
   });
 
   it('el miembro más limitado manda sobre todo el grupo', () => {
     const items = [item(10, 100), item(300, 100)];
     expect(clampGroupDrag(items, 600, 800, -100, 0).dx).toBe(-10);
     const right = [item(100, 100), item(540, 100)];
-    expect(clampGroupDrag(right, 600, 800, 100, 0).dx).toBe(10);
+    expect(clampGroupDrag(right, 600, 800, 100, 0).dx).toBe(60);
   });
 
   it('un miembro ya fuera de la página no bloquea el movimiento hacia dentro', () => {

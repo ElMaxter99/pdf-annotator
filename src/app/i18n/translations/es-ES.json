@@ -247,6 +247,7 @@
     }
   },
   "annotation": {
+    "overflowCue": "Sale de la página · lo que sobresale no saldrá en el PDF",
     "fields": {
       "text": {
         "label": "Texto",

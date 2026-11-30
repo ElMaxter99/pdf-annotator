@@ -247,6 +247,7 @@
     }
   },
   "annotation": {
+    "overflowCue": "Extends past the page · the overflow will not appear in the PDF",
     "fields": {
       "text": {
         "label": "Text",

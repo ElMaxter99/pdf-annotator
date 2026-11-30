@@ -6,13 +6,12 @@ import {
 } from './annotation-drag.controller';
 
 describe('horizontalBounds', () => {
-  it('keeps an annotation inside the canvas', () => {
-    expect(horizontalBounds(100, 600)).toEqual({ minLeft: 0, maxLeft: 500 });
+  it('solo limita el anclaje: el texto puede sobresalir por la derecha', () => {
+    expect(horizontalBounds(600)).toEqual({ minLeft: 0, maxLeft: 600 });
   });
 
-  it('never gives a negative maximum when the annotation is wider than the canvas', () => {
-    expect(horizontalBounds(700, 600)).toEqual({ minLeft: 0, maxLeft: 0 });
-    expect(horizontalBounds(-5, 600)).toEqual({ minLeft: 0, maxLeft: 600 });
+  it('nunca da un máximo negativo', () => {
+    expect(horizontalBounds(-5)).toEqual({ minLeft: 0, maxLeft: 0 });
   });
 });
 
@@ -37,6 +36,7 @@ describe('AnnotationDragController', () => {
       moveSelection: noop,
       setFieldPosition: noop,
       redrawAllForPage: noop,
+      overflowCue: () => 'overflow',
     };
   }
   const evt = () =>

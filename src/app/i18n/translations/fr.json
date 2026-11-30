@@ -247,6 +247,7 @@
     }
   },
   "annotation": {
+    "overflowCue": "Dépasse de la page · ce qui dépasse n’apparaîtra pas dans le PDF",
     "fields": {
       "text": {
         "label": "Texte",

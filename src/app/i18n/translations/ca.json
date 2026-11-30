@@ -247,6 +247,7 @@
     }
   },
   "annotation": {
+    "overflowCue": "Surt de la pàgina · el que sobresurt no sortirà al PDF",
     "fields": {
       "text": {
         "label": "Text",
