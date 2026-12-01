@@ -2042,6 +2042,21 @@
       "drag": "Trascinalo per spostarlo",
       "delete": "lo elimina",
       "undo": "annulla"
+    },
+    "transfer": {
+      "title": "Tre passi per trasferire",
+      "step1": {
+        "title": "Porta i campi dell’originale",
+        "text": "In «Trasferisci i campi»: copia così com’è, adatta in base ai testi o con l’IA."
+      },
+      "step2": {
+        "title": "Controlla cosa è cambiato",
+        "text": "Sposta ciò che serve; ogni campo dice se è uguale, spostato o nuovo."
+      },
+      "step3": {
+        "title": "Premi «Fatto»",
+        "text": "Quando hai finito questo PDF, dalla barra."
+      }
     }
   },
   "zoom": {
@@ -2916,6 +2931,8 @@
     },
     "jsonInvalid": "Non sono riuscito a leggere quel JSON di campi.",
     "start": "Avvia il trasferimento",
-    "needBoth": "Servono l’originale e la nuova versione."
+    "needBoth": "Servono l’originale e la nuova versione.",
+    "addVersion": "Aggiungi nuova versione…",
+    "addVersionHint": "Trasforma questo PDF nell’originale e porta i suoi campi sulla nuova versione."
   }
 }

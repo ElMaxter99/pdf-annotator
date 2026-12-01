@@ -2042,6 +2042,21 @@
       "drag": "Arrossega'l per moure'l",
       "delete": "l'esborra",
       "undo": "desfà"
+    },
+    "transfer": {
+      "title": "Tres passos per traslladar",
+      "step1": {
+        "title": "Porta els camps de l’original",
+        "text": "A «Traslladar camps»: copia tal qual, ajusta per textos o amb IA."
+      },
+      "step2": {
+        "title": "Revisa què ha canviat",
+        "text": "Mou el que calgui; cada camp diu si és igual, mogut o nou."
+      },
+      "step3": {
+        "title": "Prem «Fet»",
+        "text": "Quan acabis aquest PDF, des de la barra."
+      }
     }
   },
   "zoom": {
@@ -2916,6 +2931,8 @@
     },
     "jsonInvalid": "No he pogut llegir aquest JSON de camps.",
     "start": "Comença el trasllat",
-    "needBoth": "Falten l’original i la versió nova."
+    "needBoth": "Falten l’original i la versió nova.",
+    "addVersion": "Afegeix versió nova…",
+    "addVersionHint": "Converteix aquest PDF en l’original i trasllada’n els camps a la versió nova."
   }
 }

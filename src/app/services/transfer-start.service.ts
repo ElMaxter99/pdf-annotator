@@ -36,6 +36,11 @@ export class TransferStartService {
       }
       aPages = pages;
     }
+    return this.startWithPages(original, newVersion, aPages);
+  }
+
+  /** Same, with the fields of the original already in memory (the editor of a single PDF turns into the pair one). */
+  async startWithPages(original: File, newVersion: File, aPages: PageAnnotations[]): Promise<boolean> {
     // A new transfer starts from zero, like a new batch.
     this.store.draft.set(null);
     await this.store.clear();

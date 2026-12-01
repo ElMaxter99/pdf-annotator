@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { EXAMPLE_PDF, stubAnalytics } from './helpers';
+import { addAnnotation, EXAMPLE_PDF, openWorkspace, stubAnalytics } from './helpers';
 
 const pdf = readFileSync(EXAMPLE_PDF);
 const file = (name: string) => ({ name, mimeType: 'application/pdf', buffer: pdf });
@@ -37,4 +37,15 @@ test('the transfer page starts with an original and a new version', async ({ pag
   await page.getByTestId('transfer-start').click();
   await page.waitForURL('**/workspace?lote=*');
   await expect(page.getByTestId('back-to-batch')).toBeVisible();
+});
+
+test('«Añadir versión nueva…» turns the open PDF into the original of a pair without starting over', async ({ page }) => {
+  await openWorkspace(page, { tab: 'Documento' });
+  await addAnnotation(page, 0.4, 0.3, 'cliente.nombre');
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByTestId('add-version').click();
+  await (await chooser).setFiles(file('factura-v2.pdf'));
+  await page.waitForURL('**/workspace?lote=*');
+  await expect(page.getByTestId('batch-position')).toHaveText('1 de 1');
+  await expect(page.getByTestId('mode-split')).toBeVisible();
 });

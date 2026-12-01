@@ -58,6 +58,10 @@
     </div>
     <span class="sidebar-upload__hint">{{ 'app.upload.hint' | t }}</span>
   </div>
+  <button type="button" class="btn sidebar-add-version" *ngIf="!vm.batchCtx() && vm.pdfDoc()"
+    (click)="vm.openNewVersionPicker()" [attr.title]="'transfer.addVersionHint' | t" data-testid="add-version">
+    ＋ {{ 'transfer.addVersion' | t }}
+  </button>
   <section class="sidebar-thumbnails" *ngIf="vm.pageThumbnails().length">
     <h2 class="sidebar-thumbnails__title">{{ 'sidebar.thumbnails.title' | t }}</h2>
     <div class="sidebar-thumbnails__list">

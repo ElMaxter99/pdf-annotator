@@ -21,6 +21,7 @@ export class FirstStepsComponent {
 
   private readonly stepsClosed = signal(guideSeen('steps'));
   private readonly hintShown = signal(guideSeen('hint'));
+  private readonly transferClosed = signal(guideSeen('transfer'));
   readonly hintOpen = signal(false);
   private hintTimer: ReturnType<typeof setTimeout> | null = null;
   private seenEmpty = false;
@@ -28,6 +29,11 @@ export class FirstStepsComponent {
   /** Empty editor, a loose PDF (a batch PDF has its own guide in the migration bar) and nobody closed it yet. */
   readonly stepsVisible = computed(
     () => !this.stepsClosed() && !!this.vm.pdfDoc() && !this.vm.batchCtx() && this.vm.annotationCount() === 0,
+  );
+
+  /** The pair editor (original A + new version B) has its own three steps until B has any field (P-235). */
+  readonly transferVisible = computed(
+    () => !this.transferClosed() && !!this.vm.pdfDoc() && !!this.vm.migration() && this.vm.annotationCount() === 0,
   );
 
   constructor() {
@@ -58,6 +64,11 @@ export class FirstStepsComponent {
   closeSteps(): void {
     markGuideSeen('steps');
     this.stepsClosed.set(true);
+  }
+
+  closeTransfer(): void {
+    markGuideSeen('transfer');
+    this.transferClosed.set(true);
   }
 
   closeHint(): void {

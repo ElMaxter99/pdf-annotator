@@ -2042,6 +2042,21 @@
       "drag": "Drag it to move it",
       "delete": "deletes it",
       "undo": "undoes"
+    },
+    "transfer": {
+      "title": "Three steps to move the fields",
+      "step1": {
+        "title": "Bring the original’s fields",
+        "text": "In «Move fields»: copy as is, adjust by text or use AI."
+      },
+      "step2": {
+        "title": "Review what changed",
+        "text": "Move what you need; each field says whether it is the same, moved or new."
+      },
+      "step3": {
+        "title": "Press «Done»",
+        "text": "When you finish this PDF, from the bar."
+      }
     }
   },
   "zoom": {
@@ -2916,6 +2931,8 @@
     },
     "jsonInvalid": "I couldn’t read that fields JSON.",
     "start": "Start the transfer",
-    "needBoth": "The original and the new version are both needed."
+    "needBoth": "The original and the new version are both needed.",
+    "addVersion": "Add new version…",
+    "addVersionHint": "Turns this PDF into the original and moves its fields to the new version."
   }
 }

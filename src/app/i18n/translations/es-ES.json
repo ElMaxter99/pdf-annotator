@@ -2042,6 +2042,21 @@
       "drag": "Arrástralo para moverlo",
       "delete": "lo borra",
       "undo": "deshace"
+    },
+    "transfer": {
+      "title": "Tres pasos para trasladar",
+      "step1": {
+        "title": "Trae los campos del original",
+        "text": "En «Trasladar campos»: copiar tal cual, ajustar por textos o con IA."
+      },
+      "step2": {
+        "title": "Revisa lo que cambió",
+        "text": "Mueve lo que haga falta; cada campo dice si es igual, movido o nuevo."
+      },
+      "step3": {
+        "title": "Pulsa «Listo»",
+        "text": "Cuando termines este PDF, desde la barra."
+      }
     }
   },
   "zoom": {
@@ -2916,6 +2931,8 @@
     },
     "jsonInvalid": "No he podido leer ese JSON de campos.",
     "start": "Empezar el traslado",
-    "needBoth": "Faltan el original y la versión nueva."
+    "needBoth": "Faltan el original y la versión nueva.",
+    "addVersion": "Añadir versión nueva…",
+    "addVersionHint": "Convierte este PDF en el original y traslada sus campos a la versión nueva."
   }
 }
