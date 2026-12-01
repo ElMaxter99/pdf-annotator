@@ -128,7 +128,7 @@
     </div>
   }
   @if (vm.splitActive() && vm.splitBox(); as box) {
-   <div class="split-chips" [style.left.px]="box.left + box.width / 2" [style.top.px]="box.top + box.height - 52">
+   <div class="split-chips" [style.left.px]="box.left + box.width / 2" [style.top.px]="box.top + box.height - 96">
     <button type="button" class="split-link" [class.split-link--off]="!vm.splitLinked()"
       [attr.aria-pressed]="!vm.splitLinked()" aria-keyshortcuts="L" data-testid="split-link"
       [attr.title]="('batch.editor.split.linkTitle' | t) + ' (L)'" (click)="vm.toggleSplitLink()">
