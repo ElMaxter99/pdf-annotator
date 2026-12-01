@@ -1471,6 +1471,25 @@
       "note": "No s'assigna res sense el teu clic. Ho pots desfer durant 10 s.",
       "pairedNotice": "Versions B aparellades: {{count}}",
       "discardedNotice": "Fitxers descartats: {{count}}"
+    },
+    "next": {
+      "label": "Següent pas",
+      "templates": "Falten els camps de {{count}} PDF.",
+      "templatesText": "Enganxa’n el JSON o puja’l perquè cada PDF tingui la seva plantilla.",
+      "versions": "Falta la versió nova de {{count}} PDF.",
+      "versionsText": "Deixa-les anar a «Entrada» per nom o tria quines són.",
+      "ai": "{{count}} PDF estan a punt per traslladar.",
+      "aiText": "Selecciona’ls i fes servir «Trasllada amb IA»; tu revises cada proposta.",
+      "review": "{{count}} PDF esperen la teva revisió.",
+      "reviewText": "Comença pel següent i marca’l «Fet» en acabar.",
+      "done": "Tot a punt!",
+      "doneText": "Descarrega els JSON (i, si vols, els PDF anotats).",
+      "action": {
+        "updateTemplates": "Afegeix els camps…",
+        "addVersions": "Afegeix versions noves…",
+        "reviewNext": "Revisa el següent →",
+        "downloadReady": "Descarrega {{count}} acabats"
+      }
     }
   },
   "preview": {

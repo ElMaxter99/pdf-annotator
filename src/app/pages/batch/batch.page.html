@@ -400,6 +400,18 @@
         <app-ai-batch-panel (reviewFirst)="reviewProposal()" />
         <app-ai-draft-banner (choose)="chooseDraft($event)" />
       }
+      @if (nextStep(); as step) {
+        <section class="batch-next" [class.batch-next--done]="step.id === 'done'" role="status" data-testid="batch-next-step" [attr.data-step]="step.id">
+          <span class="batch-next__tag">{{ 'batch.next.label' | t }}</span>
+          <strong>{{ 'batch.next.' + step.id | t: { count: step.count } }}</strong>
+          <span class="batch-next__text">{{ 'batch.next.' + step.id + 'Text' | t }}</span>
+          @if (step.action) {
+            <button type="button" class="btn btn--primary batch-next__action" (click)="runNextStep(step.action, inputB)" data-testid="batch-next-action">
+              {{ 'batch.next.action.' + step.action | t: { count: step.count } }}
+            </button>
+          }
+        </section>
+      }
       <!-- Entrada · Salida (opción B del panel): todo lo que entra y lo que sale, juntos y con nombre. -->
       <section class="batch-io" [attr.aria-label]="'batch.io.label' | t" data-testid="batch-io">
         <div

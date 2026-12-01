@@ -1471,6 +1471,25 @@
       "note": "Nichts wird ohne deinen Klick zugeordnet. 10 s lang rückgängig zu machen.",
       "pairedNotice": "B-Versionen zugeordnet: {{count}}",
       "discardedNotice": "Dateien verworfen: {{count}}"
+    },
+    "next": {
+      "label": "Nächster Schritt",
+      "templates": "Bei {{count}} PDFs fehlen die Felder.",
+      "templatesText": "Füge ihr JSON ein oder lade es hoch, damit jedes PDF seine Vorlage hat.",
+      "versions": "Bei {{count}} PDFs fehlt die neue Version.",
+      "versionsText": "Lege sie unter «Eingang» nach Namen ab oder wähle aus, welche es sind.",
+      "ai": "{{count}} PDFs sind bereit zur Übertragung.",
+      "aiText": "Wähle sie aus und nutze «Mit KI übertragen»; du prüfst jeden Vorschlag.",
+      "review": "{{count}} PDFs warten auf deine Prüfung.",
+      "reviewText": "Beginne mit dem nächsten und markiere es am Ende als «Fertig».",
+      "done": "Alles fertig!",
+      "doneText": "Lade die JSON-Dateien (und auf Wunsch die annotierten PDFs) herunter.",
+      "action": {
+        "updateTemplates": "Felder hinzufügen…",
+        "addVersions": "Neue Versionen hinzufügen…",
+        "reviewNext": "Nächstes prüfen →",
+        "downloadReady": "{{count}} fertige herunterladen"
+      }
     }
   },
   "preview": {

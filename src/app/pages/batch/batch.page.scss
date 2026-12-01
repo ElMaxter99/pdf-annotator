@@ -1414,3 +1414,44 @@ app-ai-batch-chip {
   display: flex;
   margin-top: 2px;
 }
+
+// «Siguiente paso» (P-234): una frase y un botón sobre Entrada/Salida.
+.batch-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--warning);
+  background: color-mix(in srgb, var(--warning) 10%, var(--panel));
+}
+
+.batch-next--done {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+}
+
+.batch-next__tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--warning-text);
+  background: color-mix(in srgb, var(--warning) 20%, transparent);
+}
+
+.batch-next--done .batch-next__tag {
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.batch-next__text {
+  flex: 1 1 260px;
+  color: var(--muted);
+}
+
+.batch-next__action {
+  margin-left: auto;
+}

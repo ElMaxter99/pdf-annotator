@@ -1471,6 +1471,25 @@
       "note": "Nothing is assigned without your click. You can undo it for 10 s.",
       "pairedNotice": "B versions paired: {{count}}",
       "discardedNotice": "Files discarded: {{count}}"
+    },
+    "next": {
+      "label": "Next step",
+      "templates": "{{count}} PDFs have no fields yet.",
+      "templatesText": "Paste or upload their JSON so each PDF has its template.",
+      "versions": "{{count}} PDFs are missing their new version.",
+      "versionsText": "Drop them under «Input» by name or pick which ones they are.",
+      "ai": "{{count}} PDFs are ready to transfer.",
+      "aiText": "Select them and use «Move with AI»; you review each proposal.",
+      "review": "{{count}} PDFs are waiting for your review.",
+      "reviewText": "Start with the next one and mark it «Done» when finished.",
+      "done": "All done!",
+      "doneText": "Download the JSON files (and the annotated PDFs if you want).",
+      "action": {
+        "updateTemplates": "Add the fields…",
+        "addVersions": "Add new versions…",
+        "reviewNext": "Review the next one →",
+        "downloadReady": "Download {{count}} ready"
+      }
     }
   },
   "preview": {

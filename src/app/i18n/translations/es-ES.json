@@ -1471,6 +1471,25 @@
       "note": "Nada se asigna sin tu clic. Después puedes deshacerlo durante 10 s.",
       "pairedNotice": "Versiones B emparejadas: {{count}}",
       "discardedNotice": "Archivos descartados: {{count}}"
+    },
+    "next": {
+      "label": "Siguiente paso",
+      "templates": "Faltan los campos de {{count}} PDFs.",
+      "templatesText": "Pega su JSON o súbelo para que cada PDF tenga su plantilla.",
+      "versions": "Falta la versión nueva de {{count}} PDFs.",
+      "versionsText": "Suéltalas en «Entrada» por nombre o elige cuáles son.",
+      "ai": "{{count}} PDFs están listos para trasladar.",
+      "aiText": "Selecciónalos y usa «Trasladar con IA»; tú revisas cada propuesta.",
+      "review": "{{count}} PDFs esperan tu revisión.",
+      "reviewText": "Empieza por el siguiente y márcalo «Listo» al terminar.",
+      "done": "¡Todos listos!",
+      "doneText": "Descarga los JSON (y, si quieres, los PDFs anotados).",
+      "action": {
+        "updateTemplates": "Añadir los campos…",
+        "addVersions": "Añadir versiones nuevas…",
+        "reviewNext": "Revisar el siguiente →",
+        "downloadReady": "Descargar {{count}} listos"
+      }
     }
   },
   "preview": {

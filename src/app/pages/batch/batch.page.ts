@@ -92,6 +92,7 @@ import {
   type AiReason,
   type KindFilter,
 } from '../../utils/batch-summary.utils';
+import { nextStepOf, type NextStepAction } from '../../utils/batch-next-step.utils';
 import { planBulk, pruneSelection, rangeBetween } from '../../utils/batch-selection.utils';
 import { createZip } from '../../utils/zip.utils';
 
@@ -348,6 +349,8 @@ export class BatchPageComponent implements OnInit {
     };
   }
   readonly funnel = computed(() => buildFunnel(this.store.items()));
+  /** «Siguiente paso» (P-234): one sentence and one action out of the funnel counts. */
+  readonly nextStep = computed(() => nextStepOf(this.funnel(), this.aiHelper.available));
   readonly filtering = computed(
     () => this.filter() !== 'all' || this.kind() !== 'any' || this.query().trim() !== '',
   );
@@ -1068,6 +1071,23 @@ export class BatchPageComponent implements OnInit {
     const item = this.rows().find((row) => row.item.aiProposal)?.item;
     if (item) {
       await this.open(item);
+    }
+  }
+
+  runNextStep(action: NextStepAction, inputB: HTMLInputElement): void {
+    switch (action) {
+      case 'updateTemplates':
+        this.openTemplateUpdate();
+        break;
+      case 'addVersions':
+        inputB.click();
+        break;
+      case 'reviewNext':
+        void this.reviewNext();
+        break;
+      case 'downloadReady':
+        this.downloadReady();
+        break;
     }
   }
 
