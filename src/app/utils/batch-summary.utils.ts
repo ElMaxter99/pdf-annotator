@@ -58,6 +58,8 @@ export interface BatchFunnel {
   ready: number;
   /** Not «Listo» and not empty: the «Por revisar» filter. */
   pending: number;
+  /** Only A and not «Listo»: the ones still waiting for a new version. */
+  onlyAOpen: number;
 }
 
 export function buildFunnel(items: readonly Source[]): BatchFunnel {
@@ -72,9 +74,13 @@ export function buildFunnel(items: readonly Source[]): BatchFunnel {
     ai: 0,
     ready: 0,
     pending: 0,
+    onlyAOpen: 0,
   };
   for (const item of items) {
     f[kindOf(item)]++;
+    if (kindOf(item) === 'onlyA' && item.status !== 'ready') {
+      f.onlyAOpen++;
+    }
     if (countTemplateFields(item) > 0) {
       f.withA++;
     }

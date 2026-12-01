@@ -19,8 +19,8 @@ export function nextStepOf(funnel: BatchFunnel, aiAvailable: boolean): NextStep 
   if (funnel.none > 0 && funnel.onlyB === 0 && funnel.withA === 0) {
     return { id: 'templates', count: funnel.none, action: 'updateTemplates' };
   }
-  if (funnel.onlyA > 0) {
-    return { id: 'versions', count: funnel.onlyA, action: 'addVersions' };
+  if (funnel.onlyAOpen > 0) {
+    return { id: 'versions', count: funnel.onlyAOpen, action: 'addVersions' };
   }
   if (aiAvailable && funnel.ai > 0) {
     return { id: 'ai', count: funnel.ai, action: null };

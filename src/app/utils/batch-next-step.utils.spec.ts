@@ -12,10 +12,15 @@ const f = (patch: Partial<BatchFunnel>): BatchFunnel => ({
   ai: 0,
   ready: 0,
   pending: 0,
+  onlyAOpen: 0,
   ...patch,
 });
 
 describe('nextStepOf', () => {
+  it('ignores ready PDFs that never had a version B', () => {
+    expect(nextStepOf(f({ onlyA: 12, onlyAOpen: 0, ready: 12 }), false)?.id).toBe('done');
+  });
+
   it('says nothing for an empty batch', () => {
     expect(nextStepOf(f({ total: 0 }), true)).toBeNull();
   });
@@ -25,7 +30,7 @@ describe('nextStepOf', () => {
   });
 
   it('asks for the new versions of the PDFs that only have A', () => {
-    expect(nextStepOf(f({ onlyA: 5, aPlusB: 7, pending: 12 }), true)).toEqual({ id: 'versions', count: 5, action: 'addVersions' });
+    expect(nextStepOf(f({ onlyA: 5, onlyAOpen: 5, aPlusB: 7, pending: 12 }), true)).toEqual({ id: 'versions', count: 5, action: 'addVersions' });
   });
 
   it('points to the AI only when it is available', () => {

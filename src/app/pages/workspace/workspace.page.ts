@@ -1331,7 +1331,10 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
   private async addNewVersion(next: File): Promise<void> {
     const original = this.sessionFile;
     if (original) {
-      await this.transferStart.startWithPages(original, next, this.store.snapshot());
+      // The workspace is already open, so navigating would not reload it: load the new item explicitly.
+      this.flushSessionSave();
+      const item = await this.transferStart.create(original, next, this.store.snapshot());
+      await this.switchBatchItem(item);
     }
   }
 

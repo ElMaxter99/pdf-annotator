@@ -7,6 +7,7 @@ import { ToastService } from './toast.service';
 import { TranslationService } from '../i18n/translation.service';
 import { parseLooseJson } from '../utils/loose-json';
 import { BATCH_ITEM_PARAM, BATCH_OPEN_VIEW, batchItemOpening } from '../utils/batch-open.utils';
+import type { BatchItem } from '../models/batch.model';
 import type { PageAnnotations } from '../models/annotation.model';
 
 const MAX_JSON_BYTES = 5 * 1024 * 1024;
@@ -41,6 +42,15 @@ export class TransferStartService {
 
   /** Same, with the fields of the original already in memory (the editor of a single PDF turns into the pair one). */
   async startWithPages(original: File, newVersion: File, aPages: PageAnnotations[]): Promise<boolean> {
+    const created = await this.create(original, newVersion, aPages);
+    const { file, coords } = batchItemOpening(created);
+    this.pending.setPendingFile(file, coords?.length ? { coords, ...BATCH_OPEN_VIEW } : null);
+    await this.router.navigate(['/workspace'], { queryParams: { [BATCH_ITEM_PARAM]: created.id } });
+    return true;
+  }
+
+  /** Creates and activates the one-PDF batch without navigating: the caller loads it (open editor) or navigates. */
+  async create(original: File, newVersion: File, aPages: PageAnnotations[]): Promise<BatchItem> {
     // A new transfer starts from zero, like a new batch.
     this.store.draft.set(null);
     await this.store.clear();
@@ -48,10 +58,7 @@ export class TransferStartService {
     this.store.setB(item.id, newVersion);
     const created = this.store.find(item.id) ?? item;
     this.store.activate(created.id);
-    const { file, coords } = batchItemOpening(created);
-    this.pending.setPendingFile(file, coords?.length ? { coords, ...BATCH_OPEN_VIEW } : null);
-    await this.router.navigate(['/workspace'], { queryParams: { [BATCH_ITEM_PARAM]: created.id } });
-    return true;
+    return created;
   }
 
   private async readFields(file: File): Promise<PageAnnotations[] | null> {

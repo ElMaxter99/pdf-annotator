@@ -25,6 +25,8 @@ test('two PDFs dropped on the landing ask what they are and «original y versió
   await page.waitForURL('**/workspace?lote=*');
   await expect(page.getByTestId('batch-position')).toHaveText('1 de 1');
   await expect(page.getByTestId('mode-split')).toBeVisible();
+  // B is loaded in the same editor: it starts without the fields of the original (those are the reference).
+  await expect(page.locator('.annotation')).toHaveCount(0);
 });
 
 test('the transfer page starts with an original and a new version', async ({ page }) => {
