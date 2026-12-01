@@ -70,7 +70,7 @@
       <div class="toolbar__group" role="group" [attr.aria-label]="'controls.fileHelpGroup' | t">
         <div class="toolbar__pop">
           <button class="btn btn--ghost" type="button" (click)="toggleMenu('file', $event)" aria-haspopup="menu"
-            [attr.aria-expanded]="fileOpen()" data-testid="file-menu">
+            [attr.aria-expanded]="fileOpen()" [attr.aria-label]="'controls.file' | t" data-testid="file-menu">
             <span class="btn__label">{{ 'controls.file' | t }} ▾</span>
           </button>
           @if (fileOpen()) {
@@ -87,7 +87,7 @@
         </div>
         <div class="toolbar__pop">
           <button class="btn btn--ghost" type="button" (click)="toggleMenu('help', $event)" aria-haspopup="menu"
-            [attr.aria-expanded]="helpOpen()" data-testid="help-menu">
+            [attr.aria-expanded]="helpOpen()" [attr.aria-label]="'controls.help' | t" data-testid="help-menu">
             <span class="btn__label">{{ 'controls.help' | t }} ▾</span>
           </button>
           @if (helpOpen()) {

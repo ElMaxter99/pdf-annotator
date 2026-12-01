@@ -1439,12 +1439,12 @@ app-ai-batch-chip {
   font-size: 12px;
   font-weight: 600;
   color: var(--warning-text);
-  background: color-mix(in srgb, var(--warning) 20%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
 }
 
 .batch-next--done .batch-next__tag {
   color: var(--accent-text);
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .batch-next__text {
