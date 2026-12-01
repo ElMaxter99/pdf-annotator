@@ -401,7 +401,7 @@ test('there is no third step: the panel opens from step 2 with the B strip alway
   await expect(page.getByText('Tengo nuevas versiones (B)')).toHaveCount(0);
   await page.getByTestId('open-panel').click();
   await expect(page.getByTestId('panel-item')).toHaveCount(2);
-  await expect(page.getByTestId('versions-drop')).toContainText('Versiones B');
+  await expect(page.getByTestId('versions-drop')).toContainText('Añadir');
   await expect(page.getByTestId('batch-io')).toContainText('Salida');
 });
 
