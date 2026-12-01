@@ -6,6 +6,7 @@ test('downloads an annotated PDF and the JSON', async ({ page }) => {
   await openWorkspace(page);
   await expect(await exportItem(page, 'pdf')).toBeDisabled();
   await page.keyboard.press('Escape');
+  await expect(page.getByTestId('export-menu')).toBeHidden();
 
   await page.locator('input[type=file][accept="application/json"]').setInputFiles(EXAMPLE_JSON);
   const download = await exportItem(page, 'pdf');
