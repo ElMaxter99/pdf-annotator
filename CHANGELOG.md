@@ -1,11 +1,14 @@
 ## Unreleased
 
-## [v1.21.0](https://github.com/ElMaxter99/pdf-annotator/tree/v.1.21.0) - 2026-11-30
+## [v1.21.0](https://github.com/ElMaxter99/pdf-annotator/tree/v.1.21.0) - 2026-12-01
 ### Added
 - **Marca de coordenada y selector «En» para ver dónde está cada anotación (mesa P-215):** una X, una raya vertical y un número de color en el punto x, y de cada anotación (también con textos larguísimos), en B y en A. Se enciende en Avanzado › Identificar anotaciones, en la leyenda del visor, con el atajo M o desde Ctrl+K. El selector «En» (Ninguno, A, B, A y B) decide dónde se ven la marca, el rótulo y el cuadro con el mapField completo. La anotación bajo el cursor se resalta y las demás marcas se atenúan; las marcas de B acompañan a la anotación al arrastrarla. Solo se ve en pantalla.
-
+### Changed
+- **Anotaciones largas junto al borde (mesa P-216):** al colocar o arrastrar una anotación (sola o en grupo) solo el punto x, y de anclaje tiene que quedar dentro de la página; el texto puede sobresalir por la derecha. Lo que sobresale se ve atenuado y, mientras se arrastra o se selecciona, sale la raya del borde y el aviso «Sale de la página». En el PDF exportado esa parte se recorta en el borde de la hoja.
 ### Fixed
 - **Plegar en el editor del JSON ya no se queda a medias:** en un JSON largo, plegar «pages» (o «Plegar todo») podía ocultar solo una parte del bloque y dejar visibles las últimas líneas, porque el plegado se calculaba con el texto aún sin analizar. Ahora se completa el análisis antes de plegar y los plegados que se desplazan al cambiar el texto (aplicar o importar un JSON, editar) se recalculan desde su línea, como en VS Code.
+- **Cambiar B con la IA trabajando:** si se reemplaza la versión B mientras la IA aún calcula la propuesta, la respuesta (calculada con el B anterior) ya no se escribe sobre el B nuevo.
+- **Cambiar B con una propuesta de la IA sin confirmar:** la propuesta ya no se pierde. «Subir B» en el panel del lote conserva los campos que la IA escribió y la propuesta guardada, y reemplazar B en el editor mientras la IA aún calcula vuelve a pedirla con el B nuevo.
 
 ## [v1.20.2](https://github.com/ElMaxter99/pdf-annotator/tree/v.1.20.2) - 2026-11-26
 ### Added
