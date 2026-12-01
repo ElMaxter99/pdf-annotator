@@ -1455,3 +1455,14 @@ app-ai-batch-chip {
 .batch-next__action {
   margin-left: auto;
 }
+
+// «Añadir ▾» de la franja Entrada (P-234).
+.batch-add {
+  position: relative;
+  display: inline-flex;
+}
+
+.batch-add__menu {
+  right: auto;
+  left: 0;
+}

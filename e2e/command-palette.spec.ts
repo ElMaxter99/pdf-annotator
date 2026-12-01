@@ -15,8 +15,8 @@ test('Ctrl+K opens the palette, Esc closes it', async ({ page }) => {
   await expect(page.getByTestId('command-palette')).toHaveCount(0);
 });
 
-test('the ⋯ menu has a button that opens it', async ({ page }) => {
-  await page.getByTestId('more-options').click();
+test('the «Ayuda» menu has a button that opens it', async ({ page }) => {
+  await page.getByTestId('help-menu').click();
   await page.getByTestId('palette-open').click();
   await expect(page.getByTestId('command-palette')).toBeVisible();
 });

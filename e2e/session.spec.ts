@@ -63,7 +63,7 @@ test('clearing every annotation removes the saved session', async ({ page }) => 
   await openWorkspace(page);
   await addAnnotation(page, 0.3, 0.3, 'temporal');
   await page.waitForTimeout(1200);
-  await page.getByTestId('more-options').click();
+  await page.getByTestId('file-menu').click();
   await page.getByTestId('clear-open').click();
   await page.getByTestId('clear-confirm').click();
   await page.waitForTimeout(1200);

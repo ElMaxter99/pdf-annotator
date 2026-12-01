@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { EXAMPLE_JSON, EXAMPLE_PDF, stubAnalytics } from './helpers';
+import { EXAMPLE_JSON, EXAMPLE_PDF, stubAnalytics, addMenuItem } from './helpers';
 
 const pdf = readFileSync(EXAMPLE_PDF);
 const json = readFileSync(EXAMPLE_JSON);
@@ -78,7 +78,7 @@ test('a filter from the palette changes the panel', async ({ page }) => {
 
 test('Ctrl+K does nothing while the template-update dialog is open', async ({ page }) => {
   await openPanel(page);
-  await page.getByTestId('update-templates').click();
+  await (await addMenuItem(page, 'update-templates')).click();
   await page.keyboard.press('Control+k');
   await expect(page.getByTestId('command-palette')).toHaveCount(0);
 });

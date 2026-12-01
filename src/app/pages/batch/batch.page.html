@@ -58,7 +58,7 @@
           (click)="moreOpen.set(!moreOpen())"
           data-testid="batch-more"
         >
-          ⋯
+          {{ 'batch.moreShort' | t }} ▾
         </button>
         @if (moreOpen()) {
           <div class="batch-more__menu" role="menu" data-testid="batch-more-menu">
@@ -425,9 +425,18 @@
           <h2 class="batch-io__title">{{ 'batch.io.in' | t }}</h2>
           <p class="batch-io__drop"><span aria-hidden="true">⇣</span>{{ ' ' }}<strong>{{ 'batch.io.dropTitle' | t }}</strong>{{ ' ' }}<span>{{ 'batch.io.dropText' | t }}</span></p>
           <div class="batch-io__row">
-            <button type="button" class="btn" (click)="openAddA()" data-testid="add-a-open">+ {{ 'batch.io.addA' | t }}</button>
-            <button type="button" class="btn" (click)="inputB.click()" data-testid="upload-versions">+ {{ 'batch.io.addB' | t }}</button>
-            <button type="button" class="btn" (click)="openTemplateUpdate()" [disabled]="total() === 0" data-testid="update-templates">↻ {{ 'batch.upd.open' | t }}</button>
+            <span class="batch-add" (keydown.escape)="addOpen.set(false)">
+              <button type="button" class="btn" aria-haspopup="menu" [attr.aria-expanded]="addOpen()" (click)="addOpen.set(!addOpen())" data-testid="add-menu">
+                + {{ 'batch.io.add' | t }} ▾
+              </button>
+              @if (addOpen()) {
+                <div class="batch-more__menu batch-add__menu" role="menu" data-testid="add-menu-list">
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openAddA()" data-testid="add-a-open">{{ 'batch.io.addA' | t }}</button>
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); inputB.click()" data-testid="upload-versions">{{ 'batch.io.addB' | t }}</button>
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openTemplateUpdate()" [disabled]="total() === 0" data-testid="update-templates">{{ 'batch.upd.open' | t }}</button>
+                </div>
+              }
+            </span>
           </div>
           @if (unpairedB().length > 0) {
             <p class="batch-io__warn" role="status" data-testid="unpaired-b">

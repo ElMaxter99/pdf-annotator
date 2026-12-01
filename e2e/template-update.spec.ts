@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { EXAMPLE_JSON, EXAMPLE_PDF, stubAnalytics } from './helpers';
+import { EXAMPLE_JSON, EXAMPLE_PDF, stubAnalytics, addMenuItem } from './helpers';
 
 const pdf = readFileSync(EXAMPLE_PDF);
 const json = readFileSync(EXAMPLE_JSON);
@@ -37,7 +37,7 @@ test('«Actualizar plantillas» pega un fichero largo, enseña los cambios y se 
   page,
 }) => {
   await openPanel(page);
-  await page.getByTestId('update-templates').click();
+  await (await addMenuItem(page, 'update-templates')).click();
   const dialog = page.getByTestId('tpl-update');
   await dialog.getByTestId('tpl-tab-paste').click();
   await dialog.getByTestId('tpl-paste').fill(longFile());
@@ -66,7 +66,7 @@ test('«Actualizar plantillas» pega un fichero largo, enseña los cambios y se 
   await expect(page.getByTestId('templates-undo')).toHaveCount(0);
 
   // After undoing, a second run finds the same two changes again.
-  await page.getByTestId('update-templates').click();
+  await (await addMenuItem(page, 'update-templates')).click();
   await page.getByTestId('tpl-tab-paste').click();
   await page.getByTestId('tpl-paste').fill(longFile());
   await page.getByTestId('tpl-match').click();
@@ -77,7 +77,7 @@ test('«Actualizar plantillas» con JSON por PDF empareja por nombre de archivo 
   page,
 }) => {
   await openPanel(page);
-  await page.getByTestId('update-templates').click();
+  await (await addMenuItem(page, 'update-templates')).click();
   const dialog = page.getByTestId('tpl-update');
   await dialog
     .getByTestId('tpl-input')
@@ -89,7 +89,7 @@ test('«Actualizar plantillas» con JSON por PDF empareja por nombre de archivo 
 
 test('«Actualizar plantillas» señala un JSON roto con su línea', async ({ page }) => {
   await openPanel(page);
-  await page.getByTestId('update-templates').click();
+  await (await addMenuItem(page, 'update-templates')).click();
   const dialog = page.getByTestId('tpl-update');
   await dialog.getByTestId('tpl-tab-paste').click();
   await dialog.getByTestId('tpl-paste').fill('{ "pdfName": "a.pdf",\n "pages": [ { "num": 1,, } ] }');
@@ -101,7 +101,7 @@ test('«Actualizar plantillas» explica por qué un documento no sirve (sin camp
   page,
 }) => {
   await openPanel(page);
-  await page.getByTestId('update-templates').click();
+  await (await addMenuItem(page, 'update-templates')).click();
   const dialog = page.getByTestId('tpl-update');
   await dialog.getByTestId('tpl-tab-paste').click();
   await dialog

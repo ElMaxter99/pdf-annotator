@@ -54,6 +54,21 @@ export class LandingPageComponent {
   // With a project open the batch belongs to the project (it has its own «Continuar en…» card).
   readonly batchCount = computed(() => (this.projectStore.active() ? 0 : this.batchStore.items().length));
   readonly savedSession = signal<SavedSessionSummary | null>(null);
+  /** «Continuar» (P-229): one card, the most relevant, and «Ver otros» for the rest. */
+  readonly showOtherResumes = signal(false);
+  readonly resumeKinds = computed<Array<'session' | 'project' | 'batch'>>(() => {
+    const timed: Array<{ kind: 'session' | 'batch'; at: number }> = [];
+    const session = this.savedSession();
+    if (session) {
+      timed.push({ kind: 'session', at: session.savedAt });
+    }
+    if (this.batchCount() > 0) {
+      timed.push({ kind: 'batch', at: Math.max(0, ...this.batchStore.items().map((item) => item.updatedAt)) });
+    }
+    timed.sort((a, b) => b.at - a.at);
+    // On the desktop a project is the main way back in; the newest session or batch follows it.
+    return [...(this.lastProject() ? (['project'] as const) : []), ...timed.map((entry) => entry.kind)];
+  });
 
   readonly appName = APP_NAME;
   readonly version = APP_VERSION;

@@ -5,7 +5,7 @@ const undoBtn = (page: Page) => page.getByRole('button', { name: /Deshacer/ });
 const redoBtn = (page: Page) => page.getByRole('button', { name: /Rehacer/ });
 const clearBtn = (page: Page) => page.getByTestId('clear-open');
 const openClear = async (page: Page) => {
-  await page.getByTestId('more-options').click();
+  await page.getByTestId('file-menu').click();
   await clearBtn(page).click();
 };
 
@@ -14,7 +14,9 @@ test.beforeEach(async ({ page }) => openWorkspace(page));
 test('undo and redo walk through the history and keep JSON and buttons in sync', async ({ page }) => {
   await expect(undoBtn(page)).toBeDisabled();
   await expect(redoBtn(page)).toBeDisabled();
+  await page.getByTestId('file-menu').click();
   await expect(clearBtn(page)).toBeDisabled();
+  await page.keyboard.press('Escape');
 
   await addAnnotation(page, 0.3, 0.3, 'uno');
   await addAnnotation(page, 0.5, 0.5, 'dos');

@@ -22,7 +22,11 @@
       <div class="landing__intro">
         <app-landing-hero></app-landing-hero>
 
-        @if (savedSession(); as saved) {
+        @for (kind of resumeKinds(); track kind; let i = $index) {
+          @if (i === 0 || showOtherResumes()) {
+            @switch (kind) {
+              @case ('session') {
+                @if (savedSession(); as saved) {
           <section class="landing__resume" aria-labelledby="resume-title">
             <div class="landing__resume-text">
               <strong id="resume-title">{{ 'session.title' | t }}</strong>
@@ -34,9 +38,10 @@
               <button type="button" class="btn btn--ghost" (click)="discardSession()">{{ 'session.discard' | t }}</button>
             </div>
           </section>
-        }
-
-        @if (lastProject(); as last) {
+                }
+              }
+              @case ('project') {
+                @if (lastProject(); as last) {
           <section class="landing__resume" data-testid="resume-project">
             <div class="landing__resume-text">
               <strong>{{ 'projects.resume.title' | t: { name: last.name } }}</strong>
@@ -46,9 +51,9 @@
               <button type="button" class="landing__cta" (click)="continueProject()">{{ 'projects.resume.continue' | t }}</button>
             </div>
           </section>
-        }
-
-        @if (batchCount() > 0) {
+                }
+              }
+              @case ('batch') {
           <section class="landing__resume" data-testid="resume-batch">
             <div class="landing__resume-text">
               <strong>{{ 'batch.resume.title' | t }}</strong>
@@ -59,6 +64,14 @@
               <button type="button" class="btn btn--ghost" (click)="discardBatch()">{{ 'batch.resume.discard' | t }}</button>
             </div>
           </section>
+              }
+            }
+          }
+        }
+        @if (resumeKinds().length > 1 && !showOtherResumes()) {
+          <button type="button" class="btn btn--ghost landing__resume-more" (click)="showOtherResumes.set(true)" data-testid="resume-more">
+            {{ 'landing.resumeMore' | t: { count: resumeKinds().length - 1 } }}
+          </button>
         }
 
         <section class="landing__intents" [attr.aria-label]="'landing.intents.label' | t" data-testid="landing-intents">

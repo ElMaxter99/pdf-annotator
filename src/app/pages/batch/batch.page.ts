@@ -169,9 +169,14 @@ export class BatchPageComponent implements OnInit {
   readonly pageMaps = inject(PageMapBatchService);
   readonly projects = inject(ProjectStoreService);
   readonly moreOpen = signal(false);
+  /** «Añadir ▾» of the Entrada strip (P-234): PDFs A, new versions and templates from JSON. */
+  readonly addOpen = signal(false);
 
   @HostListener('document:mousedown', ['$event'])
   closeMoreOnOutside(event: MouseEvent): void {
+    if (this.addOpen() && !(event.target as HTMLElement | null)?.closest('.batch-add')) {
+      this.addOpen.set(false);
+    }
     if (this.moreOpen() && !(event.target as HTMLElement | null)?.closest('.batch-more')) {
       this.moreOpen.set(false);
     }

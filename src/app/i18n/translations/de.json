@@ -109,7 +109,11 @@
     "snapBoth": "In X an {{x}} und in Y an {{y}} ausgerichtet",
     "snapX": "In X an {{name}} ausgerichtet",
     "snapY": "In Y an {{name}} ausgerichtet",
-    "export": "Exportieren"
+    "export": "Exportieren",
+    "file": "Datei",
+    "help": "Hilfe",
+    "changePdf": "PDF wechseln",
+    "fileHelpGroup": "Datei und Hilfe"
   },
   "sidebar": {
     "title": "Anmerkungen (JSON)",
@@ -1454,7 +1458,8 @@
       "unpaired": "B-Versionen ohne Partner: {{count}}",
       "pair": "Zuordnen…",
       "readyOf": "von {{total}} bereit zur Abgabe",
-      "noneReady": "Noch keines ist fertig."
+      "noneReady": "Noch keines ist fertig.",
+      "add": "Hinzufügen"
     },
     "tray": {
       "title": "B-Versionen zuordnen · {{count}}",
@@ -1491,7 +1496,8 @@
         "reviewNext": "Nächstes prüfen →",
         "downloadReady": "{{count}} fertige herunterladen"
       }
-    }
+    },
+    "moreShort": "Mehr"
   },
   "preview": {
     "mode": {
@@ -2907,7 +2913,8 @@
       "version": "Original und neue Version",
       "batch": "Zwei verschiedene Dokumente",
       "swap": "Tauschen"
-    }
+    },
+    "resumeMore": "Weitere anzeigen ({{count}})"
   },
   "transfer": {
     "title": "Auf eine neue Version übertragen",

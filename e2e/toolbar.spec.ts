@@ -33,25 +33,25 @@ for (const width of [1650, 1280, 1100]) {
 }
 
 for (const width of [1920, 1280, 1100]) {
-  test(`at ${width}px shortcuts, theme and language live in the ⋯ menu`, async ({ page }) => {
+  test(`at ${width}px the wheel option, theme and language live in the ⋯ menu`, async ({ page }) => {
     await open(page, width);
-    await expect(page.getByRole('button', { name: 'Atajos de teclado' })).toBeHidden();
+    await expect(page.getByTestId('wheel-paging')).toBeHidden();
     await page.getByTestId('more-options').click();
-    await expect(page.getByRole('button', { name: 'Atajos de teclado' })).toBeVisible();
+    await expect(page.getByTestId('wheel-paging')).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: 'Atajos de teclado' })).toBeHidden();
+    await expect(page.getByTestId('wheel-paging')).toBeHidden();
   });
 }
 
-test('«Limpiar» (in the ⋯ menu) asks before removing the annotations', async ({ page }) => {
+test('«Limpiar» (in the «Archivo» menu) asks before removing the annotations', async ({ page }) => {
   await open(page, 1280);
   await page.locator('input[type=file][accept="application/json"]').setInputFiles('examples/anotaciones-ejemplo.json');
   await expect(page.locator('.annotation')).toHaveCount(10);
-  await page.getByTestId('more-options').click();
+  await page.getByTestId('file-menu').click();
   await page.getByTestId('clear-open').click();
   await page.getByRole('button', { name: 'Cancelar' }).click();
   await expect(page.locator('.annotation')).toHaveCount(10);
-  await page.getByTestId('more-options').click();
+  await page.getByTestId('file-menu').click();
   await page.getByTestId('clear-open').click();
   await page.getByTestId('clear-confirm').click();
   await expect(page.locator('.annotation')).toHaveCount(0);
