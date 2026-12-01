@@ -150,11 +150,11 @@
     },
     "tabs": {
       "label": "Sezioni del pannello",
-      "document": "Documento",
+      "document": "File",
       "annotations": "Annotazioni",
-      "templates": "Modelli",
+      "templates": "Modelli salvati",
       "advanced": "Avanzate",
-      "settings": "Impostazioni"
+      "settings": "Strumenti"
     },
     "empty": {
       "title": "Ancora nessuna annotazione",
@@ -406,7 +406,7 @@
       "centerPane": "Centra un PDF (doppio clic sull’etichetta A o B)",
       "fitPage": "Adatta alla pagina",
       "panCanvas": "Sposta la tela (tieni premuto)",
-      "splitLink": "Collega o scollega A e B (Divisa)",
+      "splitLink": "Collega o scollega A e B (Affiancato)",
       "wheelPage": "Continuare con la rotellina al bordo del foglio: cambia pagina",
       "pageOnlyA": "Muovi solo A (le pagine diventano libere)",
       "palette": "Apri il riquadro dei comandi",
@@ -511,25 +511,25 @@
     },
     "editor": {
       "regionLabel": "Migrazione del PDF corrente",
-      "back": "Pannello",
+      "back": "Torna al lotto",
       "versionA": "A: {{name}}",
       "editingB": "Modifica della versione B",
       "lote": "Lotto",
       "viewLabel": "Come vedere A",
       "view": {
-        "overlay": "Sopra",
+        "overlay": "Sovrapposto",
         "toggle": "Alterna",
-        "split": "Divisa"
+        "split": "Affiancato"
       },
       "holdHint": "Tieni premuto il tasto A per vedere solo A",
       "cancel": "Annulla",
       "putA": {
-        "button": "Applica il modello A",
+        "button": "Porta i campi dell’originale",
         "copy": "Copia i campi di A così come sono",
         "copyText": "Stesse coordinate. La più semplice.",
         "missing": "Solo quelli mancanti in B",
         "missingText": "Non tocca ciò che hai già posizionato.",
-        "adjust": "Copia e adatta in base ai testi",
+        "adjust": "Adatta in base ai testi",
         "adjustText": "Proporrà lo spostamento usando testi di A e B.",
         "confirmTitle": "B ha già dei campi",
         "confirmText": "Sostituirli con quelli di A o aggiungere solo i mancanti? Si può annullare con Ctrl+Z.",
@@ -1575,7 +1575,7 @@
       "retryHint": "Un nuovo tentativo può raddoppiare il costo di quella richiesta. È attivo di default con tutti i fornitori."
     },
     "menu": {
-      "title": "Copia e adatta con l'IA",
+      "title": "Trasferisci con l’IA",
       "new": "Nuovo",
       "text": "Capisce che un campo cambi posto o pagina. Usa il tuo {{provider}}. Pochi secondi per PDF."
     },
@@ -1809,7 +1809,7 @@
       "nothingMarkedHint": "Seleziona almeno un campo da applicare.",
       "review": "Rivedi i campi",
       "reviewCount": "{{count}} da rivedere",
-      "apply": "Mantieni la proposta",
+      "apply": "Applica",
       "more": "Altre azioni",
       "close": "Chiudi la revisione",
       "discard": "Scarta la proposta…",
@@ -1841,7 +1841,7 @@
       "absentInB": "non esiste in B",
       "placed": "Posizionato",
       "validated": "Convalidato",
-      "validate": "Convalida: non esiste",
+      "validate": "Conferma: non esiste più nella nuova",
       "undoValidate": "Annulla",
       "placedByHand": "posizionato a mano in B",
       "validatedAbsent": "convalidato: non esiste in B",
@@ -2094,10 +2094,10 @@
       "zoomActual": "Dimensione reale (100 %)",
       "view": "Vista {{mode}}",
       "tab": "Pannello {{tab}}",
-      "putCopy": "Metti il modello A · copia così com'è",
-      "putMissing": "Metti il modello A · solo quelli mancanti",
-      "putAdjust": "Metti il modello A · adatta in base ai testi",
-      "putAi": "Metti il modello A · adatta con l'IA",
+      "putCopy": "Trasferisci i campi · copia così com'è",
+      "putMissing": "Trasferisci i campi · solo quelli mancanti",
+      "putAdjust": "Trasferisci i campi · adatta in base ai testi",
+      "putAi": "Trasferisci i campi · adatta con l'IA",
       "batchPanel": "Vai al pannello del lotto",
       "batchPrev": "Vai al PDF precedente",
       "batchNext": "Vai al PDF successivo",

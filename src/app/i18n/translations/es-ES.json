@@ -150,11 +150,11 @@
     },
     "tabs": {
       "label": "Secciones del panel",
-      "document": "Documento",
+      "document": "Archivos",
       "annotations": "Anotaciones",
-      "templates": "Plantillas",
+      "templates": "Modelos guardados",
       "advanced": "Avanzado",
-      "settings": "Ajustes"
+      "settings": "Herramientas"
     },
     "empty": {
       "title": "Aún no hay anotaciones",
@@ -406,7 +406,7 @@
       "centerPane": "Centrar un PDF (doble clic en su etiqueta A o B)",
       "fitPage": "Ajustar a la página",
       "panCanvas": "Mover el lienzo (mantener)",
-      "splitLink": "Enlazar o desenlazar A y B (Dividida)",
+      "splitLink": "Enlazar o desenlazar A y B (Lado a lado)",
       "wheelPage": "Seguir con la rueda al borde de la hoja: cambia de página",
       "pageOnlyA": "Mover solo A (las páginas pasan a libres)",
       "palette": "Abrir la paleta de comandos",
@@ -511,25 +511,25 @@
     },
     "editor": {
       "regionLabel": "Migración del PDF actual",
-      "back": "Panel",
+      "back": "Volver al lote",
       "versionA": "A: {{name}}",
       "editingB": "Editando versión B",
       "lote": "Lote",
       "viewLabel": "Cómo ver A",
       "view": {
-        "overlay": "Encima",
+        "overlay": "Superpuesto",
         "toggle": "Alternar",
-        "split": "Dividida"
+        "split": "Lado a lado"
       },
       "holdHint": "Mantén la tecla A para ver solo A",
       "cancel": "Cancelar",
       "putA": {
-        "button": "Poner plantilla A",
+        "button": "Traer los campos del original",
         "copy": "Copiar los campos de A tal cual",
         "copyText": "Mismas coordenadas. Lo más simple.",
         "missing": "Solo los que faltan en B",
         "missingText": "No toca lo que ya has colocado.",
-        "adjust": "Copiar y ajustar por textos",
+        "adjust": "Ajustar por textos",
         "adjustText": "Propondrá el desplazamiento usando textos de A y B.",
         "confirmTitle": "B ya tiene campos",
         "confirmText": "¿Reemplazarlos por los de A o añadir solo los que faltan? Se puede deshacer con Ctrl+Z.",
@@ -1575,7 +1575,7 @@
       "retryHint": "Un reintento puede duplicar el gasto de esa petición. Viene activado con todos los proveedores."
     },
     "menu": {
-      "title": "Copiar y adaptar con IA",
+      "title": "Trasladar con IA",
       "new": "Nuevo",
       "text": "Entiende que un campo cambie de sitio o de página. Usa tu {{provider}}. Tarda unos segundos por PDF."
     },
@@ -1809,7 +1809,7 @@
       "nothingMarkedHint": "Marca al menos un campo para aplicar.",
       "review": "Revisar campos",
       "reviewCount": "{{count}} por revisar",
-      "apply": "Dar por buena",
+      "apply": "Aplicar",
       "more": "Más acciones",
       "close": "Cerrar la revisión",
       "discard": "Descartar la propuesta…",
@@ -1841,7 +1841,7 @@
       "absentInB": "no existe en B",
       "placed": "Colocado",
       "validated": "Validado",
-      "validate": "Validar: no existe",
+      "validate": "Confirmar: ya no existe en la nueva",
       "undoValidate": "Deshacer",
       "placedByHand": "colocado a mano en B",
       "validatedAbsent": "validado: no existe en B",
@@ -2094,10 +2094,10 @@
       "zoomActual": "Tamaño real (100 %)",
       "view": "Vista {{mode}}",
       "tab": "Panel {{tab}}",
-      "putCopy": "Poner plantilla A · copiar tal cual",
-      "putMissing": "Poner plantilla A · solo los que faltan",
-      "putAdjust": "Poner plantilla A · ajustar por textos",
-      "putAi": "Poner plantilla A · adaptar con IA",
+      "putCopy": "Trasladar campos · copiar tal cual",
+      "putMissing": "Trasladar campos · solo los que faltan",
+      "putAdjust": "Trasladar campos · ajustar por textos",
+      "putAi": "Trasladar campos · adaptar con IA",
       "batchPanel": "Ir al panel del lote",
       "batchPrev": "Ir al PDF anterior",
       "batchNext": "Ir al PDF siguiente",

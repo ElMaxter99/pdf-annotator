@@ -20,7 +20,9 @@ export type SidebarTab = 'Documento' | 'Anotaciones' | 'Ajustes' | 'Plantillas' 
 
 export async function openSidebarTab(page: Page, name: SidebarTab) {
   // Plantillas y Avanzado viven ahora en la pestaña «Ajustes».
-  const tab = name === 'Plantillas' || name === 'Avanzado' ? 'Ajustes' : name;
+  const base = name === 'Plantillas' || name === 'Avanzado' ? 'Ajustes' : name;
+  // Las pestañas se llaman «Archivos» y «Herramientas» (P-225); los nombres internos no cambian.
+  const tab = base === 'Documento' ? 'Archivos' : base === 'Ajustes' ? 'Herramientas' : base;
   await page.getByRole('tab', { name: new RegExp(`^\\s*${tab}`) }).click();
 }
 

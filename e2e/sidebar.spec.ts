@@ -3,8 +3,9 @@ import { addAnnotation, EXAMPLE_JSON, jsonEditor, openSidebarTab, openWorkspace 
 
 test.beforeEach(async ({ page }) => openWorkspace(page, { tab: 'Documento' }));
 
+const tabLabels: Record<string, string> = { Documento: 'Archivos', Ajustes: 'Herramientas' };
 const tab = (page: import('@playwright/test').Page, name: string) =>
-  page.getByRole('tab', { name: new RegExp(`^\\s*${name}`) });
+  page.getByRole('tab', { name: new RegExp(`^\\s*${tabLabels[name] ?? name}`) });
 
 test('the sidebar is organised in tabs and shows one section at a time', async ({ page }) => {
   await expect(page.getByRole('tab')).toHaveCount(3);
@@ -99,7 +100,7 @@ test('the sidebar keeps its tabs and the collapse button while the panel scrolls
   await expect(toggle).toBeVisible();
   await page.locator('.sidebar-scroll').evaluate((el) => (el.scrollTop = el.scrollHeight));
   await expect(toggle).toBeInViewport();
-  await expect(page.getByRole('tab', { name: /^\s*Ajustes/ })).toBeInViewport();
+  await expect(page.getByRole('tab', { name: /^\s*Herramientas/ })).toBeInViewport();
   const scrollers = await page.evaluate(
     () =>
       [...document.querySelectorAll('.sidebar')].filter((e) => e.scrollHeight > e.clientHeight + 2).length,
