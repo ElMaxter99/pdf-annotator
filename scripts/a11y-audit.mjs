@@ -206,6 +206,7 @@ const scenarios = [
     run: async (page, audit) => {
       await page.goto(`${BASE}/landing`);
       await page.locator('input[type=file]').setInputFiles([file('a-0001.pdf'), file('a-0002.pdf')]);
+      await page.getByTestId('pair-ask-batch').click();
       await page.waitForURL('**/lote');
       await settle(page);
       await audit('lote · paso 1');

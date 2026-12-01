@@ -108,7 +108,12 @@
     "wheelPaging": "Passar de pàgina amb la roda",
     "snapBoth": "Alineada en X amb {{x}} i en Y amb {{y}}",
     "snapX": "Alineada en X amb {{name}}",
-    "snapY": "Alineada en Y amb {{name}}"
+    "snapY": "Alineada en Y amb {{name}}",
+    "export": "Exporta",
+    "file": "Fitxer",
+    "help": "Ajuda",
+    "changePdf": "Canvia el PDF",
+    "fileHelpGroup": "Fitxer i ajuda"
   },
   "sidebar": {
     "title": "Anotacions (JSON)",
@@ -1453,7 +1458,8 @@
       "unpaired": "Versions B sense parella: {{count}}",
       "pair": "Aparella…",
       "readyOf": "de {{total}} llestos per lliurar",
-      "noneReady": "Encara no n'hi ha cap de llest."
+      "noneReady": "Encara no n'hi ha cap de llest.",
+      "add": "Afegeix"
     },
     "tray": {
       "title": "Aparella versions B · {{count}}",
@@ -1471,7 +1477,27 @@
       "note": "No s'assigna res sense el teu clic. Ho pots desfer durant 10 s.",
       "pairedNotice": "Versions B aparellades: {{count}}",
       "discardedNotice": "Fitxers descartats: {{count}}"
-    }
+    },
+    "next": {
+      "label": "Següent pas",
+      "templates": "Falten els camps de {{count}} PDF.",
+      "templatesText": "Enganxa’n el JSON o puja’l perquè cada PDF tingui la seva plantilla.",
+      "versions": "Falta la versió nova de {{count}} PDF.",
+      "versionsText": "Deixa-les anar a «Entrada» per nom o tria quines són.",
+      "ai": "{{count}} PDF estan a punt per traslladar.",
+      "aiText": "Selecciona’ls i fes servir «Trasllada amb IA»; tu revises cada proposta.",
+      "review": "{{count}} PDF esperen la teva revisió.",
+      "reviewText": "Comença pel següent i marca’l «Fet» en acabar.",
+      "done": "Tot a punt!",
+      "doneText": "Descarrega els JSON (i, si vols, els PDF anotats).",
+      "action": {
+        "updateTemplates": "Afegeix els camps…",
+        "addVersions": "Afegeix versions noves…",
+        "reviewNext": "Revisa el següent →",
+        "downloadReady": "Descarrega {{count}} acabats"
+      }
+    },
+    "moreShort": "Més"
   },
   "preview": {
     "mode": {
@@ -2022,6 +2048,21 @@
       "drag": "Arrossega'l per moure'l",
       "delete": "l'esborra",
       "undo": "desfà"
+    },
+    "transfer": {
+      "title": "Tres passos per traslladar",
+      "step1": {
+        "title": "Porta els camps de l’original",
+        "text": "A «Traslladar camps»: copia tal qual, ajusta per textos o amb IA."
+      },
+      "step2": {
+        "title": "Revisa què ha canviat",
+        "text": "Mou el que calgui; cada camp diu si és igual, mogut o nou."
+      },
+      "step3": {
+        "title": "Prem «Fet»",
+        "text": "Quan acabis aquest PDF, des de la barra."
+      }
     }
   },
   "zoom": {
@@ -2847,5 +2888,58 @@
     "clear": "Esborra la cerca",
     "suggested": "Suggerits",
     "all": "Tots"
+  },
+  "landing": {
+    "intents": {
+      "label": "Què vols fer?",
+      "annotate": {
+        "title": "Anotar un PDF",
+        "text": "Marca on va cada dada i treu el JSON."
+      },
+      "transfer": {
+        "title": "Traslladar a una versió nova",
+        "text": "Porta els camps de l’original a la versió redissenyada."
+      },
+      "many": {
+        "title": "Treballar amb diversos",
+        "text": "Deixa anar 2 o més PDF i porta’ls com un lot."
+      }
+    },
+    "pairAsk": {
+      "title": "Què són aquests dos PDF?",
+      "text": "Tria com vols treballar-hi.",
+      "original": "Original",
+      "newVersion": "Versió nova",
+      "version": "Original i versió nova",
+      "batch": "Dos documents diferents",
+      "swap": "Intercanvia"
+    },
+    "resumeMore": "Veure’n altres ({{count}})"
+  },
+  "transfer": {
+    "title": "Traslladar a una versió nova",
+    "lead": "Puja l’original i la versió nova; l’editor s’obre ja comparant-los.",
+    "back": "Inici",
+    "original": {
+      "title": "Original (A)",
+      "hint": "El PDF que ja té els camps col·locats."
+    },
+    "next": {
+      "title": "Versió nova (B)",
+      "hint": "El PDF redissenyat on aniran els camps."
+    },
+    "pickPdf": "Tria el PDF",
+    "orDrop": "o deixa’l anar aquí",
+    "change": "Canvia",
+    "json": {
+      "title": "Camps de l’original (JSON)",
+      "hint": "Opcional. Si no el tens, podràs portar-los o col·locar-los després.",
+      "pick": "Tria el JSON"
+    },
+    "jsonInvalid": "No he pogut llegir aquest JSON de camps.",
+    "start": "Comença el trasllat",
+    "needBoth": "Falten l’original i la versió nova.",
+    "addVersion": "Afegeix versió nova…",
+    "addVersionHint": "Converteix aquest PDF en l’original i trasllada’n els camps a la versió nova."
   }
 }

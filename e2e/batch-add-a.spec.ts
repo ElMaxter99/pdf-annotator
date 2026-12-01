@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { EXAMPLE_PDF, stubAnalytics } from './helpers';
+import { EXAMPLE_PDF, stubAnalytics, addMenuItem } from './helpers';
 
 const pdf = readFileSync(EXAMPLE_PDF);
 const file = (name: string) => ({ name, mimeType: 'application/pdf', buffer: pdf });
@@ -11,6 +11,7 @@ async function openPanel(page: Page) {
   await page
     .locator('input[type=file]')
     .setInputFiles([file('factura-0331.pdf'), file('factura-0332.pdf')]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page.getByTestId('open-panel').click();
@@ -21,7 +22,7 @@ test('«Añadir PDFs A» crea filas nuevas, omite duplicados y se puede deshacer
   page,
 }) => {
   await openPanel(page);
-  await page.getByTestId('add-a-open').click();
+  await (await addMenuItem(page, 'add-a-open')).click();
   await page
     .getByTestId('add-a-input')
     .setInputFiles([file('anexo-1.pdf'), file('factura-0331.pdf')]);
@@ -55,7 +56,7 @@ test('«Reemplazar A» confirma lo que se descarta y se puede deshacer', async (
 
 test('«Añadir PDFs A» marca como duplicado un PDF repetido en la misma lista', async ({ page }) => {
   await openPanel(page);
-  await page.getByTestId('add-a-open').click();
+  await (await addMenuItem(page, 'add-a-open')).click();
   await page.getByTestId('add-a-input').setInputFiles(file('anexo-1.pdf'));
   await page.getByTestId('add-a-input').setInputFiles(file('anexo-1.pdf'));
   await expect(page.getByTestId('add-a-rows').getByText('Ya está en el lote')).toHaveCount(1);

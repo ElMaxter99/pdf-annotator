@@ -38,6 +38,7 @@ async function openBatchWithB(page: Page, provider: string | null = 'fake') {
       file('factura-0331.pdf', pdf, 'application/pdf'),
       file('factura-0332.pdf', pdf, 'application/pdf'),
     ]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page
@@ -332,6 +333,7 @@ async function openPanelWithPair(page: Page, bPdf?: Buffer) {
       file('factura-0331.pdf', pdf, 'application/pdf'),
       file('factura-0332.pdf', pdf, 'application/pdf'),
     ]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page
@@ -595,6 +597,7 @@ test('en una web pública (no local) no hay rastro de la IA', async ({ page }) =
   await page
     .locator('input[type=file]')
     .setInputFiles([file('a.pdf', pdf, 'application/pdf'), file('b.pdf', pdf, 'application/pdf')]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page.getByTestId('input-templates').setInputFiles(file('a.json', json, 'application/json'));
@@ -753,6 +756,7 @@ test('«Copiar y adaptar con IA»: el número de página repetido en A se propon
       file('parte.pdf', a, 'application/pdf'),
       file('otro.pdf', a, 'application/pdf'),
     ]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page

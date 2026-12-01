@@ -1,0 +1,68 @@
+<div class="app app--landing transfer">
+  <header class="landing-nav">
+    <a class="btn btn--ghost" routerLink="/landing" data-testid="transfer-back">‹ {{ 'transfer.back' | t }}</a>
+  </header>
+  <main class="transfer__main">
+    <h1>{{ 'transfer.title' | t }}</h1>
+    <p class="transfer__lead">{{ 'transfer.lead' | t }}</p>
+
+    <div class="transfer__slots">
+      @for (slot of ['original', 'next']; track slot) {
+        <section
+          class="transfer__slot"
+          [class.transfer__slot--drag]="drag() === slot"
+          [class.transfer__slot--filled]="(slot === 'original' ? original() : next())"
+          (dragover)="onDragOver($any(slot), $event)"
+          (dragleave)="drag.set(null)"
+          (drop)="onDrop($any(slot), $event)"
+          [attr.data-testid]="'transfer-slot-' + slot"
+        >
+          <h2>{{ 'transfer.' + slot + '.title' | t }}</h2>
+          <small>{{ 'transfer.' + slot + '.hint' | t }}</small>
+          @if ((slot === 'original' ? original() : next()); as file) {
+            <p class="transfer__file"><strong>{{ file.name }}</strong></p>
+            <button type="button" class="btn btn--ghost" (click)="clear($any(slot))">{{ 'transfer.change' | t }}</button>
+          } @else {
+            <label class="btn btn--primary transfer__pick">
+              {{ 'transfer.pickPdf' | t }}
+              <input type="file" accept="application/pdf,.pdf" hidden (change)="pick($any(slot), $event)" [attr.data-testid]="'transfer-input-' + slot" />
+            </label>
+            <span class="transfer__or">{{ 'transfer.orDrop' | t }}</span>
+          }
+          @if (invalid() === slot) {
+            <p class="transfer__error" role="alert">{{ 'app.upload.invalidFormat' | t }}</p>
+          }
+        </section>
+      }
+    </div>
+
+    <section class="transfer__json" [class.transfer__slot--drag]="drag() === 'json'"
+      (dragover)="onDragOver('json', $event)" (dragleave)="drag.set(null)" (drop)="onDrop('json', $event)" data-testid="transfer-slot-json">
+      <div>
+        <strong>{{ 'transfer.json.title' | t }}</strong>
+        <small>{{ 'transfer.json.hint' | t }}</small>
+      </div>
+      @if (json(); as file) {
+        <span class="transfer__file">{{ file.name }}</span>
+        <button type="button" class="btn btn--ghost" (click)="clear('json')">{{ 'transfer.change' | t }}</button>
+      } @else {
+        <label class="btn">
+          {{ 'transfer.json.pick' | t }}
+          <input type="file" accept="application/json,.json" hidden (change)="pick('json', $event)" data-testid="transfer-input-json" />
+        </label>
+      }
+      @if (invalid() === 'json') {
+        <p class="transfer__error" role="alert">{{ 'transfer.jsonInvalid' | t }}</p>
+      }
+    </section>
+
+    <div class="transfer__actions">
+      <button type="button" class="btn btn--primary" [disabled]="!canStart()" (click)="start()" data-testid="transfer-start">
+        {{ 'transfer.start' | t }}
+      </button>
+      @if (!canStart() && !busy()) {
+        <small>{{ 'transfer.needBoth' | t }}</small>
+      }
+    </div>
+  </main>
+</div>

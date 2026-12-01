@@ -28,6 +28,7 @@ async function openSplit(page: Page) {
   await page
     .locator('input[type=file]')
     .setInputFiles([file('factura-0331.pdf', pdf, 'application/pdf'), file('factura-0332.pdf', pdf, 'application/pdf')]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page.getByTestId('input-templates').setInputFiles(file('factura-0331.json', template, 'application/json'));

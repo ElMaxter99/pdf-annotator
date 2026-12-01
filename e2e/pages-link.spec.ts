@@ -25,6 +25,7 @@ async function openWithPages(page: Page, pagesA: number, pagesB = 1) {
       file('factura-0331.pdf', await manyPages(pagesA)),
       file('factura-0332.pdf', pdf),
     ]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page

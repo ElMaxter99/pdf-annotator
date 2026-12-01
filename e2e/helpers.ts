@@ -117,3 +117,19 @@ export async function renderedAnnotations(page: Page) {
 export async function openLote(page: Page) {
   await expect(page.getByTestId('mode-split')).toBeVisible();
 }
+
+/** «Exportar ▾» (P-231): abre el menú y devuelve la entrada pedida. */
+export async function exportItem(page: Page, item: 'json' | 'copy' | 'pdf') {
+  const menu = page.getByTestId('export-menu');
+  if (!(await menu.isVisible())) await page.getByTestId('export-open').click();
+  await expect(menu).toBeVisible();
+  return page.getByTestId(`export-${item}`);
+}
+
+/** «Añadir ▾» de la franja Entrada del panel del lote (P-234): abre el menú y devuelve la entrada pedida. */
+export async function addMenuItem(page: Page, testId: 'add-a-open' | 'upload-versions' | 'update-templates') {
+  const list = page.getByTestId('add-menu-list');
+  if (!(await list.isVisible())) await page.getByTestId('add-menu').click();
+  await expect(list).toBeVisible();
+  return page.getByTestId(testId);
+}

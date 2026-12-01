@@ -21,6 +21,28 @@
     </div>
   </section>
 }
+@if (transferVisible()) {
+  <section class="first-steps" role="region" [attr.aria-label]="'firstSteps.transfer.title' | t" data-testid="first-steps-transfer">
+    <header class="first-steps__head">
+      <h2>{{ 'firstSteps.transfer.title' | t }}</h2>
+      <button type="button" class="first-steps__x" (click)="closeTransfer()" [attr.aria-label]="'firstSteps.close' | t" data-testid="first-steps-transfer-close">✕</button>
+    </header>
+    <ol class="first-steps__list">
+      @for (n of [1, 2, 3]; track n) {
+        <li>
+          <span class="first-steps__n" aria-hidden="true">{{ n }}</span>
+          <span>
+            <b>{{ 'firstSteps.transfer.step' + n + '.title' | t }}</b>
+            <small>{{ 'firstSteps.transfer.step' + n + '.text' | t }}</small>
+          </span>
+        </li>
+      }
+    </ol>
+    <div class="first-steps__foot">
+      <button type="button" class="btn btn--small btn--ghost" (click)="closeTransfer()" data-testid="first-steps-transfer-never">{{ 'firstSteps.never' | t }}</button>
+    </div>
+  </section>
+}
 @if (hintOpen()) {
   <aside class="first-hint" role="status" data-testid="first-hint">
     <b>{{ 'firstSteps.hint.title' | t }}</b>

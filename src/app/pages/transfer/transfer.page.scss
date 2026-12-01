@@ -1,0 +1,85 @@
+.transfer__main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.transfer__lead {
+  margin: 0;
+  color: var(--muted);
+}
+
+.transfer__slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.transfer__slot,
+.transfer__json {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in srgb, var(--text) 30%, transparent);
+  background: var(--panel);
+}
+
+.transfer__json {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.transfer__json > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.transfer__slot h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.transfer__slot small,
+.transfer__json small,
+.transfer__or {
+  color: var(--muted);
+}
+
+.transfer__slot--filled {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.transfer__slot--drag {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+}
+
+.transfer__pick {
+  cursor: pointer;
+}
+
+.transfer__file {
+  word-break: break-all;
+}
+
+.transfer__error {
+  margin: 0;
+  color: var(--danger-text);
+}
+
+.transfer__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

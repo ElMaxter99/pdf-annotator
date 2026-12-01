@@ -108,7 +108,12 @@
     "wheelPaging": "Mit dem Rad die Seite wechseln",
     "snapBoth": "In X an {{x}} und in Y an {{y}} ausgerichtet",
     "snapX": "In X an {{name}} ausgerichtet",
-    "snapY": "In Y an {{name}} ausgerichtet"
+    "snapY": "In Y an {{name}} ausgerichtet",
+    "export": "Exportieren",
+    "file": "Datei",
+    "help": "Hilfe",
+    "changePdf": "PDF wechseln",
+    "fileHelpGroup": "Datei und Hilfe"
   },
   "sidebar": {
     "title": "Anmerkungen (JSON)",
@@ -1453,7 +1458,8 @@
       "unpaired": "B-Versionen ohne Partner: {{count}}",
       "pair": "Zuordnen…",
       "readyOf": "von {{total}} bereit zur Abgabe",
-      "noneReady": "Noch keines ist fertig."
+      "noneReady": "Noch keines ist fertig.",
+      "add": "Hinzufügen"
     },
     "tray": {
       "title": "B-Versionen zuordnen · {{count}}",
@@ -1471,7 +1477,27 @@
       "note": "Nichts wird ohne deinen Klick zugeordnet. 10 s lang rückgängig zu machen.",
       "pairedNotice": "B-Versionen zugeordnet: {{count}}",
       "discardedNotice": "Dateien verworfen: {{count}}"
-    }
+    },
+    "next": {
+      "label": "Nächster Schritt",
+      "templates": "Bei {{count}} PDFs fehlen die Felder.",
+      "templatesText": "Füge ihr JSON ein oder lade es hoch, damit jedes PDF seine Vorlage hat.",
+      "versions": "Bei {{count}} PDFs fehlt die neue Version.",
+      "versionsText": "Lege sie unter «Eingang» nach Namen ab oder wähle aus, welche es sind.",
+      "ai": "{{count}} PDFs sind bereit zur Übertragung.",
+      "aiText": "Wähle sie aus und nutze «Mit KI übertragen»; du prüfst jeden Vorschlag.",
+      "review": "{{count}} PDFs warten auf deine Prüfung.",
+      "reviewText": "Beginne mit dem nächsten und markiere es am Ende als «Fertig».",
+      "done": "Alles fertig!",
+      "doneText": "Lade die JSON-Dateien (und auf Wunsch die annotierten PDFs) herunter.",
+      "action": {
+        "updateTemplates": "Felder hinzufügen…",
+        "addVersions": "Neue Versionen hinzufügen…",
+        "reviewNext": "Nächstes prüfen →",
+        "downloadReady": "{{count}} fertige herunterladen"
+      }
+    },
+    "moreShort": "Mehr"
   },
   "preview": {
     "mode": {
@@ -2022,6 +2048,21 @@
       "drag": "Zum Verschieben ziehen",
       "delete": "löscht es",
       "undo": "macht rückgängig"
+    },
+    "transfer": {
+      "title": "Drei Schritte zum Übertragen",
+      "step1": {
+        "title": "Felder des Originals übernehmen",
+        "text": "Unter «Felder übertragen»: unverändert kopieren, nach Texten anpassen oder mit KI."
+      },
+      "step2": {
+        "title": "Prüfen, was sich geändert hat",
+        "text": "Verschiebe, was nötig ist; jedes Feld zeigt, ob es gleich, verschoben oder neu ist."
+      },
+      "step3": {
+        "title": "«Fertig» drücken",
+        "text": "Wenn du dieses PDF abgeschlossen hast, in der Leiste."
+      }
     }
   },
   "zoom": {
@@ -2847,5 +2888,58 @@
     "clear": "Suche löschen",
     "suggested": "Vorgeschlagen",
     "all": "Alle"
+  },
+  "landing": {
+    "intents": {
+      "label": "Was möchtest du tun?",
+      "annotate": {
+        "title": "Ein PDF annotieren",
+        "text": "Markiere, wohin jeder Wert kommt, und erhalte das JSON."
+      },
+      "transfer": {
+        "title": "Auf eine neue Version übertragen",
+        "text": "Übernimm die Felder des Originals in die neu gestaltete Version."
+      },
+      "many": {
+        "title": "Mit mehreren arbeiten",
+        "text": "Lege 2 oder mehr PDFs ab und bearbeite sie als Stapel."
+      }
+    },
+    "pairAsk": {
+      "title": "Was sind diese beiden PDFs?",
+      "text": "Wähle, wie du damit arbeiten willst.",
+      "original": "Original",
+      "newVersion": "Neue Version",
+      "version": "Original und neue Version",
+      "batch": "Zwei verschiedene Dokumente",
+      "swap": "Tauschen"
+    },
+    "resumeMore": "Weitere anzeigen ({{count}})"
+  },
+  "transfer": {
+    "title": "Auf eine neue Version übertragen",
+    "lead": "Lade das Original und die neue Version hoch; der Editor öffnet sich schon im Vergleich.",
+    "back": "Start",
+    "original": {
+      "title": "Original (A)",
+      "hint": "Das PDF, in dem die Felder schon platziert sind."
+    },
+    "next": {
+      "title": "Neue Version (B)",
+      "hint": "Das neu gestaltete PDF, in das die Felder kommen."
+    },
+    "pickPdf": "PDF wählen",
+    "orDrop": "oder hier ablegen",
+    "change": "Ändern",
+    "json": {
+      "title": "Felder des Originals (JSON)",
+      "hint": "Optional. Ohne sie kannst du sie später übernehmen oder platzieren.",
+      "pick": "JSON wählen"
+    },
+    "jsonInvalid": "Dieses Felder-JSON konnte ich nicht lesen.",
+    "start": "Übertragung starten",
+    "needBoth": "Original und neue Version werden beide benötigt.",
+    "addVersion": "Neue Version hinzufügen…",
+    "addVersionHint": "Macht dieses PDF zum Original und überträgt seine Felder auf die neue Version."
   }
 }

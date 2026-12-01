@@ -1,9 +1,10 @@
 /** One-time guides («Tres pasos para empezar», «Primer campo colocado»): remembered on this computer only. */
-export type FirstRunGuide = 'steps' | 'hint';
+export type FirstRunGuide = 'steps' | 'hint' | 'transfer';
 
 const KEYS: Record<FirstRunGuide, string> = {
   steps: 'pdf-annotator.guide.steps',
   hint: 'pdf-annotator.guide.hint',
+  transfer: 'pdf-annotator.guide.transfer',
 };
 
 function store(): Storage | null {

@@ -12,6 +12,7 @@ import { ToastService } from '../../services/toast.service';
 import { PendingFileService } from '../../services/pending-file.service';
 import { BatchStoreService } from '../../services/batch-store.service';
 import { ProjectStoreService } from '../../services/project-store.service';
+import { TransferStartService } from '../../services/transfer-start.service';
 import { isPdfFile } from '../../utils/pdf-file.utils';
 import { LandingDropzoneComponent } from './components/dropzone/landing-dropzone.component';
 import { LandingFooterComponent } from './components/footer/landing-footer.component';
@@ -43,6 +44,9 @@ export class LandingPageComponent {
   private readonly toast = inject(ToastService);
   private readonly sessionStore = inject(SessionStoreService);
   private readonly batchStore = inject(BatchStoreService);
+  private readonly transfer = inject(TransferStartService);
+  /** Two PDFs dropped: asks whether they are original + new version or two documents (P-229). */
+  readonly pairAsk = signal<File[] | null>(null);
   readonly projectStore = inject(ProjectStoreService);
   readonly options = inject(OptionsService);
   /** Último proyecto abierto (solo escritorio): ofrece «Continuar en…». */
@@ -50,6 +54,21 @@ export class LandingPageComponent {
   // With a project open the batch belongs to the project (it has its own «Continuar en…» card).
   readonly batchCount = computed(() => (this.projectStore.active() ? 0 : this.batchStore.items().length));
   readonly savedSession = signal<SavedSessionSummary | null>(null);
+  /** «Continuar» (P-229): one card, the most relevant, and «Ver otros» for the rest. */
+  readonly showOtherResumes = signal(false);
+  readonly resumeKinds = computed<Array<'session' | 'project' | 'batch'>>(() => {
+    const timed: Array<{ kind: 'session' | 'batch'; at: number }> = [];
+    const session = this.savedSession();
+    if (session) {
+      timed.push({ kind: 'session', at: session.savedAt });
+    }
+    if (this.batchCount() > 0) {
+      timed.push({ kind: 'batch', at: Math.max(0, ...this.batchStore.items().map((item) => item.updatedAt)) });
+    }
+    timed.sort((a, b) => b.at - a.at);
+    // On the desktop a project is the main way back in; the newest session or batch follows it.
+    return [...(this.lastProject() ? (['project'] as const) : []), ...timed.map((entry) => entry.kind)];
+  });
 
   readonly appName = APP_NAME;
   readonly version = APP_VERSION;
@@ -218,8 +237,36 @@ export class LandingPageComponent {
       await this.handleFileSelection(pdfs[0]);
       return;
     }
+    if (pdfs.length === 2) {
+      this.pairAsk.set(pdfs);
+      return;
+    }
+    await this.startBatch(pdfs);
+  }
+
+  private async startBatch(pdfs: File[]) {
     this.batchStore.startDraft(pdfs);
     await this.router.navigate(['/lote']);
+  }
+
+  swapPair() {
+    const pair = this.pairAsk();
+    if (pair) {
+      this.pairAsk.set([pair[1], pair[0]]);
+    }
+  }
+
+  async answerPair(kind: 'version' | 'batch' | 'cancel') {
+    const pair = this.pairAsk();
+    this.pairAsk.set(null);
+    if (!pair || kind === 'cancel') {
+      return;
+    }
+    if (kind === 'version') {
+      await this.transfer.start(pair[0], pair[1]);
+    } else {
+      await this.startBatch(pair);
+    }
   }
 
   private async handleFileSelection(file: File) {

@@ -67,14 +67,62 @@
         </div>
       </div>
 
+      <div class="toolbar__group" role="group" [attr.aria-label]="'controls.fileHelpGroup' | t">
+        <div class="toolbar__pop">
+          <button class="btn btn--ghost" type="button" (click)="toggleMenu('file', $event)" aria-haspopup="menu"
+            [attr.aria-expanded]="fileOpen()" [attr.aria-label]="'controls.file' | t" data-testid="file-menu">
+            <span class="btn__label">{{ 'controls.file' | t }} ▾</span>
+          </button>
+          @if (fileOpen()) {
+            <div class="toolbar__menu" role="menu" [attr.aria-label]="'controls.file' | t" data-testid="file-menu-list">
+              @if (!vm.inBatchMode()) {
+                <button type="button" role="menuitem" class="btn btn--ghost" (click)="closeMenus(); vm.openPdfFilePicker()" data-testid="file-change-pdf">{{ 'controls.changePdf' | t }}</button>
+                <button type="button" role="menuitem" class="btn btn--ghost" (click)="closeMenus(); vm.openNewVersionPicker()"
+                  [disabled]="!vm.pdfDoc()" data-testid="file-add-version">{{ 'transfer.addVersion' | t }}</button>
+              }
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="toggleClear($event)" [disabled]="!vm.coords().length"
+                data-testid="clear-open">{{ 'controls.clear' | t }}</button>
+            </div>
+          }
+        </div>
+        <div class="toolbar__pop">
+          <button class="btn btn--ghost" type="button" (click)="toggleMenu('help', $event)" aria-haspopup="menu"
+            [attr.aria-expanded]="helpOpen()" [attr.aria-label]="'controls.help' | t" data-testid="help-menu">
+            <span class="btn__label">{{ 'controls.help' | t }} ▾</span>
+          </button>
+          @if (helpOpen()) {
+            <div class="toolbar__menu" role="menu" [attr.aria-label]="'controls.help' | t" data-testid="help-menu-list">
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="closeMenus(); vm.togglePalette(true)"
+                [attr.aria-keyshortcuts]="'Control+K Meta+K'" data-testid="palette-open">{{ 'palette.open' | t }} (Ctrl+K)</button>
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="closeMenus(); vm.toggleShortcuts()"
+                data-testid="shortcuts-open">{{ 'shortcuts.open' | t }}</button>
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="closeMenus(); vm.toggleAbout(true)"
+                data-testid="about-open">{{ 'about.open' | t }}</button>
+            </div>
+          }
+        </div>
+      </div>
+
       @if (!vm.inBatchMode()) {
       <div class="toolbar__group" role="group" [attr.aria-label]="'controls.exportGroup' | t">
-        <button class="btn btn--icon btn--primary" (click)="vm.downloadAnnotatedPDF()"
-          [attr.aria-label]="'controls.downloadPdf' | t" [attr.title]="'controls.downloadPdf' | t"
-          [disabled]="!vm.coords().length || !vm.pdfDoc()">
-          <span class="btn__icon" aria-hidden="true">⬇</span>
-          <span class="btn__label">{{ 'controls.downloadPdf' | t }}</span>
-        </button>
+        <div class="toolbar__pop">
+          <button class="btn btn--primary" type="button" (click)="toggleExport($event)" aria-haspopup="menu"
+            [attr.aria-expanded]="exportOpen()" [attr.title]="'controls.export' | t" [disabled]="!vm.pdfDoc()"
+            data-testid="export-open">
+            <span class="btn__icon" aria-hidden="true">⬇</span>
+            <span class="btn__label">{{ 'controls.export' | t }} ▾</span>
+          </button>
+          @if (exportOpen()) {
+            <div class="toolbar__menu" role="menu" [attr.aria-label]="'controls.export' | t" data-testid="export-menu">
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="runExport(vm.downloadJSON.bind(vm))"
+                [disabled]="!vm.coords().length" data-testid="export-json">{{ 'controls.downloadJson' | t }}</button>
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="runExport(vm.copyJSON.bind(vm))"
+                [disabled]="!vm.coords().length" data-testid="export-copy">{{ 'controls.copyJson' | t }}</button>
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="runExport(vm.downloadAnnotatedPDF.bind(vm))"
+                [disabled]="!vm.coords().length || !vm.pdfDoc()" data-testid="export-pdf">{{ 'controls.downloadPdf' | t }}</button>
+            </div>
+          }
+        </div>
       </div>
       }
     </div>
@@ -93,33 +141,12 @@
             <span class="btn__label">{{ 'controls.downloadPdf' | t }}</span>
           </button>
         }
-        <button class="btn btn--ghost" type="button" (click)="toggleClear($event)" [disabled]="!vm.coords().length"
-[attr.aria-label]="'controls.clear' | t" data-testid="clear-open">
-<span class="btn__icon" aria-hidden="true">🧹</span>
-<span class="btn__label">{{ 'controls.clear' | t }}</span>
-</button>
-<button class="btn btn--icon btn--ghost" type="button" (click)="vm.togglePalette(true)"
-          [attr.title]="('palette.open' | t) + ' (Ctrl+K)'" [attr.aria-label]="'palette.open' | t"
-          aria-keyshortcuts="Control+K Meta+K" data-testid="palette-open">
-          <span class="btn__icon" aria-hidden="true">⌕</span>
-          <span class="btn__label">{{ 'palette.openShort' | t }}</span>
-        </button>
-        <button class="btn btn--icon btn--ghost" type="button" (click)="vm.toggleShortcuts()"
-          [attr.title]="('shortcuts.open' | t) + ' (?)'" [attr.aria-label]="'shortcuts.open' | t"
-          [attr.aria-keyshortcuts]="'?'">
-          <span class="btn__icon" aria-hidden="true">⌨</span>
-          <span class="btn__label">{{ 'shortcuts.openShort' | t }}</span>
-        </button>
         @if (storage.available) {
           <button class="btn btn--ghost" type="button" (click)="storage.open()" data-testid="storage-open">
             <span class="btn__icon" aria-hidden="true">▤</span>
             <span class="btn__label">{{ 'storage.open' | t }}</span>
           </button>
         }
-        <button class="btn btn--ghost" type="button" (click)="vm.toggleAbout(true)" data-testid="about-open">
-          <span class="btn__icon" aria-hidden="true">ⓘ</span>
-          <span class="btn__label">{{ 'about.open' | t }}</span>
-        </button>
         <button class="btn btn--ghost" type="button" role="switch" [attr.aria-checked]="vm.wheelPaging()"
           (click)="vm.setWheelPaging(!vm.wheelPaging())" data-testid="wheel-paging">
           <span class="btn__icon" aria-hidden="true">{{ vm.wheelPaging() ? '☑' : '☐' }}</span>

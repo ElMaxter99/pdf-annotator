@@ -19,6 +19,7 @@ async function startSteps(page: Page) {
       file('factura-0331.pdf', pdf, 'application/pdf'),
       file('factura-0332.pdf', pdf, 'application/pdf'),
     ]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await expect(page.getByRole('heading', { name: '1 · Subir los PDF' })).toBeVisible();
 }
@@ -400,7 +401,7 @@ test('there is no third step: the panel opens from step 2 with the B strip alway
   await expect(page.getByText('Tengo nuevas versiones (B)')).toHaveCount(0);
   await page.getByTestId('open-panel').click();
   await expect(page.getByTestId('panel-item')).toHaveCount(2);
-  await expect(page.getByTestId('versions-drop')).toContainText('Versiones B');
+  await expect(page.getByTestId('versions-drop')).toContainText('Añadir');
   await expect(page.getByTestId('batch-io')).toContainText('Salida');
 });
 
@@ -636,6 +637,7 @@ test('a new batch starts from zero: the saved one is not added to it', async ({ 
       file('nuevo-a.pdf', pdf, 'application/pdf'),
       file('nuevo-b.pdf', pdf, 'application/pdf'),
     ]);
+  await page.getByTestId('pair-ask-batch').click(); // dos PDFs: «dos documentos distintos»
   await page.waitForURL('**/lote');
   await page.getByTestId('next-templates').click();
   await page.getByTestId('open-panel').click();

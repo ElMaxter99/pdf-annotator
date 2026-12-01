@@ -102,6 +102,7 @@ import { SessionStoreService } from '../../services/session-store.service';
 import { BatchStoreService } from '../../services/batch-store.service';
 import { computeFieldStates, summarizeStates } from '../../utils/migration.utils';
 import { PendingFileService, PendingRestore } from '../../services/pending-file.service';
+import { TransferStartService } from '../../services/transfer-start.service';
 import { AppMetadataService } from '../../services/app-metadata.service';
 import { isPdfFile } from '../../utils/pdf-file.utils';
 import type { BatchItem } from '../../models/batch.model';
@@ -293,6 +294,7 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
   readonly templatesService = inject(AnnotationTemplatesService);
   private readonly metadataService = inject(AppMetadataService);
   private readonly pendingFileService = inject(PendingFileService);
+  private readonly transferStart = inject(TransferStartService);
   readonly pdfExportService = inject(PdfExportService);
   readonly toast = inject(ToastService);
   private readonly sessionStore = inject(SessionStoreService);
@@ -1304,6 +1306,35 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
       await this.loadPdfFile(file);
     } finally {
       input.value = '';
+    }
+  }
+
+  /** «Añadir versión nueva…» (P-231): the PDF open now becomes the original (A) with the fields placed so far. */
+  openNewVersionPicker(): void {
+    if (!this.sessionFile || this.batch.activeItem()) {
+      return;
+    }
+    const input = this.document.createElement('input');
+    input.type = 'file';
+    input.accept = 'application/pdf';
+    input.addEventListener('change', () => {
+      const next = input.files?.[0];
+      if (next && isPdfFile(next)) {
+        void this.addNewVersion(next);
+      } else if (next) {
+        this.toast.error(this.translationService.translate('app.upload.invalidFormat'));
+      }
+    });
+    input.click();
+  }
+
+  private async addNewVersion(next: File): Promise<void> {
+    const original = this.sessionFile;
+    if (original) {
+      // The workspace is already open, so navigating would not reload it: load the new item explicitly.
+      this.flushSessionSave();
+      const item = await this.transferStart.create(original, next, this.store.snapshot());
+      await this.switchBatchItem(item);
     }
   }
 

@@ -40,6 +40,9 @@ export class WorkspaceHeaderComponent {
   readonly options = inject(OptionsService);
   readonly prefsOpen = signal(false);
   readonly clearOpen = signal(false);
+  readonly exportOpen = signal(false);
+  readonly fileOpen = signal(false);
+  readonly helpOpen = signal(false);
   private seenClearRequest = -1;
 
   constructor() {
@@ -57,13 +60,44 @@ export class WorkspaceHeaderComponent {
   togglePrefs(event: Event): void {
     event.stopPropagation();
     this.clearOpen.set(false);
-    this.prefsOpen.update((open) => !open);
+    const open = !this.prefsOpen();
+    this.closeMenus();
+    this.prefsOpen.set(open);
+  }
+
+  toggleExport(event: Event): void {
+    event.stopPropagation();
+    const open = !this.exportOpen();
+    this.closeMenus();
+    this.exportOpen.set(open);
+  }
+
+  /** «Archivo ▾» and «Ayuda ▾» (P-231): what used to hide in the ⋯ menu, grouped by what it does. */
+  toggleMenu(which: 'file' | 'help', event: Event): void {
+    event.stopPropagation();
+    const target = which === 'file' ? this.fileOpen : this.helpOpen;
+    const open = !target();
+    this.closeMenus();
+    target.set(open);
+  }
+
+  closeMenus(): void {
+    this.prefsOpen.set(false);
+    this.clearOpen.set(false);
+    this.exportOpen.set(false);
+    this.fileOpen.set(false);
+    this.helpOpen.set(false);
+  }
+
+  runExport(action: () => unknown): void {
+    this.exportOpen.set(false);
+    void action();
   }
 
   toggleClear(event: Event): void {
     event.stopPropagation();
-    this.prefsOpen.set(false);
-    this.clearOpen.update((open) => !open);
+    this.closeMenus();
+    this.clearOpen.set(true);
   }
 
   confirmClear(): void {
@@ -78,14 +112,12 @@ export class WorkspaceHeaderComponent {
     if (target?.closest('.toolbar__menu, .toolbar__prefs .toolbar__group')) {
       return;
     }
-    this.prefsOpen.set(false);
-    this.clearOpen.set(false);
+    this.closeMenus();
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    this.prefsOpen.set(false);
-    this.clearOpen.set(false);
+    this.closeMenus();
   }
 
   get coordsFileInputElement(): HTMLInputElement | null {

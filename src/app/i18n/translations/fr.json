@@ -108,7 +108,12 @@
     "wheelPaging": "Changer de page avec la molette",
     "snapBoth": "Alignée en X avec {{x}} et en Y avec {{y}}",
     "snapX": "Alignée en X avec {{name}}",
-    "snapY": "Alignée en Y avec {{name}}"
+    "snapY": "Alignée en Y avec {{name}}",
+    "export": "Exporter",
+    "file": "Fichier",
+    "help": "Aide",
+    "changePdf": "Changer de PDF",
+    "fileHelpGroup": "Fichier et aide"
   },
   "sidebar": {
     "title": "Annotations (JSON)",
@@ -1453,7 +1458,8 @@
       "unpaired": "Versions B sans paire : {{count}}",
       "pair": "Associer…",
       "readyOf": "sur {{total}} prêts à livrer",
-      "noneReady": "Aucun n'est encore prêt."
+      "noneReady": "Aucun n'est encore prêt.",
+      "add": "Ajouter"
     },
     "tray": {
       "title": "Associer les versions B · {{count}}",
@@ -1471,7 +1477,27 @@
       "note": "Rien n'est associé sans votre clic. Annulable pendant 10 s.",
       "pairedNotice": "Versions B associées : {{count}}",
       "discardedNotice": "Fichiers écartés : {{count}}"
-    }
+    },
+    "next": {
+      "label": "Étape suivante",
+      "templates": "Il manque les champs de {{count}} PDF.",
+      "templatesText": "Collez ou importez leur JSON pour que chaque PDF ait son modèle.",
+      "versions": "Il manque la nouvelle version de {{count}} PDF.",
+      "versionsText": "Déposez-les dans « Entrée » par nom ou choisissez lesquelles.",
+      "ai": "{{count}} PDF sont prêts à être transférés.",
+      "aiText": "Sélectionnez-les et utilisez « Transférer avec l’IA » ; vous relisez chaque proposition.",
+      "review": "{{count}} PDF attendent votre relecture.",
+      "reviewText": "Commencez par le suivant et marquez-le « Terminé » à la fin.",
+      "done": "Tout est prêt !",
+      "doneText": "Téléchargez les JSON (et, si vous voulez, les PDF annotés).",
+      "action": {
+        "updateTemplates": "Ajouter les champs…",
+        "addVersions": "Ajouter des nouvelles versions…",
+        "reviewNext": "Relire le suivant →",
+        "downloadReady": "Télécharger {{count}} terminés"
+      }
+    },
+    "moreShort": "Plus"
   },
   "preview": {
     "mode": {
@@ -2022,6 +2048,21 @@
       "drag": "Faites-le glisser pour le déplacer",
       "delete": "le supprime",
       "undo": "annule"
+    },
+    "transfer": {
+      "title": "Trois étapes pour transférer",
+      "step1": {
+        "title": "Reprenez les champs de l’original",
+        "text": "Dans « Transférer les champs » : copier tel quel, ajuster d’après les textes ou avec l’IA."
+      },
+      "step2": {
+        "title": "Vérifiez ce qui a changé",
+        "text": "Déplacez ce qu’il faut ; chaque champ indique s’il est identique, déplacé ou nouveau."
+      },
+      "step3": {
+        "title": "Appuyez sur « Terminé »",
+        "text": "Quand vous avez fini ce PDF, depuis la barre."
+      }
     }
   },
   "zoom": {
@@ -2847,5 +2888,58 @@
     "clear": "Effacer la recherche",
     "suggested": "Suggérés",
     "all": "Tous"
+  },
+  "landing": {
+    "intents": {
+      "label": "Que voulez-vous faire ?",
+      "annotate": {
+        "title": "Annoter un PDF",
+        "text": "Marquez où va chaque valeur et obtenez le JSON."
+      },
+      "transfer": {
+        "title": "Transférer vers une nouvelle version",
+        "text": "Reportez les champs de l’original sur sa version redessinée."
+      },
+      "many": {
+        "title": "Travailler avec plusieurs",
+        "text": "Déposez 2 PDF ou plus et traitez-les comme un lot."
+      }
+    },
+    "pairAsk": {
+      "title": "Que sont ces deux PDF ?",
+      "text": "Choisissez comment les traiter.",
+      "original": "Original",
+      "newVersion": "Nouvelle version",
+      "version": "Original et nouvelle version",
+      "batch": "Deux documents distincts",
+      "swap": "Inverser"
+    },
+    "resumeMore": "Voir les autres ({{count}})"
+  },
+  "transfer": {
+    "title": "Transférer vers une nouvelle version",
+    "lead": "Importez l’original et sa nouvelle version ; l’éditeur s’ouvre en les comparant.",
+    "back": "Accueil",
+    "original": {
+      "title": "Original (A)",
+      "hint": "Le PDF qui a déjà ses champs placés."
+    },
+    "next": {
+      "title": "Nouvelle version (B)",
+      "hint": "Le PDF redessiné où iront les champs."
+    },
+    "pickPdf": "Choisir le PDF",
+    "orDrop": "ou déposez-le ici",
+    "change": "Changer",
+    "json": {
+      "title": "Champs de l’original (JSON)",
+      "hint": "Facultatif. Sans lui, vous pourrez les reprendre ou les placer ensuite.",
+      "pick": "Choisir le JSON"
+    },
+    "jsonInvalid": "Je n’ai pas pu lire ce JSON de champs.",
+    "start": "Commencer le transfert",
+    "needBoth": "L’original et la nouvelle version sont nécessaires.",
+    "addVersion": "Ajouter une nouvelle version…",
+    "addVersionHint": "Fait de ce PDF l’original et transfère ses champs vers la nouvelle version."
   }
 }

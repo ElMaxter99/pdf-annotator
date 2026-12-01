@@ -205,6 +205,16 @@ export class CommandPaletteComponent implements OnInit {
       run: () => vm.clearRequest.update((n) => n + 1),
     });
 
+    if (!vm.batchCtx()) {
+      add({
+        id: 'add-version',
+        icon: '＋',
+        label: t('transfer.addVersion'),
+        keywords: 'new version transfer traslado versión nueva',
+        disabledReason: noPdf,
+        run: () => vm.openNewVersionPicker(),
+      });
+    }
     add({ id: 'zoom-in', icon: '＋', label: t('controls.zoomIn'), keywords: 'zoom', shortcut: '+', disabledReason: noPdf, run: () => void vm.zoomIn() });
     add({ id: 'zoom-out', icon: '−', label: t('controls.zoomOut'), keywords: 'zoom', shortcut: '−', disabledReason: noPdf, run: () => void vm.zoomOut() });
     add({ id: 'fit-width', icon: '⤢', label: t('controls.fitWidth'), keywords: 'zoom fit width', shortcut: '0', disabledReason: noPdf, run: () => void vm.fitWidth() });

@@ -108,7 +108,12 @@
     "wheelPaging": "Pasar de página con la rueda",
     "snapBoth": "Alineada en X con {{x}} y en Y con {{y}}",
     "snapX": "Alineada en X con {{name}}",
-    "snapY": "Alineada en Y con {{name}}"
+    "snapY": "Alineada en Y con {{name}}",
+    "export": "Exportar",
+    "file": "Archivo",
+    "help": "Ayuda",
+    "changePdf": "Cambiar PDF",
+    "fileHelpGroup": "Archivo y ayuda"
   },
   "sidebar": {
     "title": "Anotaciones (JSON)",
@@ -1453,7 +1458,8 @@
       "unpaired": "Versiones B sin pareja: {{count}}",
       "pair": "Emparejar…",
       "readyOf": "de {{total}} listos para entregar",
-      "noneReady": "Aún no hay ninguno listo."
+      "noneReady": "Aún no hay ninguno listo.",
+      "add": "Añadir"
     },
     "tray": {
       "title": "Emparejar versiones B · {{count}}",
@@ -1471,7 +1477,27 @@
       "note": "Nada se asigna sin tu clic. Después puedes deshacerlo durante 10 s.",
       "pairedNotice": "Versiones B emparejadas: {{count}}",
       "discardedNotice": "Archivos descartados: {{count}}"
-    }
+    },
+    "next": {
+      "label": "Siguiente paso",
+      "templates": "Faltan los campos de {{count}} PDFs.",
+      "templatesText": "Pega su JSON o súbelo para que cada PDF tenga su plantilla.",
+      "versions": "Falta la versión nueva de {{count}} PDFs.",
+      "versionsText": "Suéltalas en «Entrada» por nombre o elige cuáles son.",
+      "ai": "{{count}} PDFs están listos para trasladar.",
+      "aiText": "Selecciónalos y usa «Trasladar con IA»; tú revisas cada propuesta.",
+      "review": "{{count}} PDFs esperan tu revisión.",
+      "reviewText": "Empieza por el siguiente y márcalo «Listo» al terminar.",
+      "done": "¡Todos listos!",
+      "doneText": "Descarga los JSON (y, si quieres, los PDFs anotados).",
+      "action": {
+        "updateTemplates": "Añadir los campos…",
+        "addVersions": "Añadir versiones nuevas…",
+        "reviewNext": "Revisar el siguiente →",
+        "downloadReady": "Descargar {{count}} listos"
+      }
+    },
+    "moreShort": "Más"
   },
   "preview": {
     "mode": {
@@ -2022,6 +2048,21 @@
       "drag": "Arrástralo para moverlo",
       "delete": "lo borra",
       "undo": "deshace"
+    },
+    "transfer": {
+      "title": "Tres pasos para trasladar",
+      "step1": {
+        "title": "Trae los campos del original",
+        "text": "En «Trasladar campos»: copiar tal cual, ajustar por textos o con IA."
+      },
+      "step2": {
+        "title": "Revisa lo que cambió",
+        "text": "Mueve lo que haga falta; cada campo dice si es igual, movido o nuevo."
+      },
+      "step3": {
+        "title": "Pulsa «Listo»",
+        "text": "Cuando termines este PDF, desde la barra."
+      }
     }
   },
   "zoom": {
@@ -2847,5 +2888,58 @@
     "clear": "Borrar búsqueda",
     "suggested": "Sugeridos",
     "all": "Todos"
+  },
+  "landing": {
+    "intents": {
+      "label": "¿Qué quieres hacer?",
+      "annotate": {
+        "title": "Anotar un PDF",
+        "text": "Marca dónde va cada dato y saca el JSON."
+      },
+      "transfer": {
+        "title": "Trasladar a una versión nueva",
+        "text": "Lleva los campos del original a su versión rediseñada."
+      },
+      "many": {
+        "title": "Trabajar con varios",
+        "text": "Suelta 2 o más PDFs y llévalos como un lote."
+      }
+    },
+    "pairAsk": {
+      "title": "¿Qué son estos dos PDFs?",
+      "text": "Elige cómo quieres trabajar con ellos.",
+      "original": "Original",
+      "newVersion": "Versión nueva",
+      "version": "Original y versión nueva",
+      "batch": "Dos documentos distintos",
+      "swap": "Intercambiar"
+    },
+    "resumeMore": "Ver otros ({{count}})"
+  },
+  "transfer": {
+    "title": "Trasladar a una versión nueva",
+    "lead": "Sube el original y su versión nueva; el editor se abre ya comparándolos.",
+    "back": "Inicio",
+    "original": {
+      "title": "Original (A)",
+      "hint": "El PDF que ya tiene los campos colocados."
+    },
+    "next": {
+      "title": "Versión nueva (B)",
+      "hint": "El PDF rediseñado donde irán los campos."
+    },
+    "pickPdf": "Elegir PDF",
+    "orDrop": "o suéltalo aquí",
+    "change": "Cambiar",
+    "json": {
+      "title": "Campos del original (JSON)",
+      "hint": "Opcional. Si no lo tienes, podrás traerlos o colocarlos después.",
+      "pick": "Elegir JSON"
+    },
+    "jsonInvalid": "No he podido leer ese JSON de campos.",
+    "start": "Empezar el traslado",
+    "needBoth": "Faltan el original y la versión nueva.",
+    "addVersion": "Añadir versión nueva…",
+    "addVersionHint": "Convierte este PDF en el original y traslada sus campos a la versión nueva."
   }
 }

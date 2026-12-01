@@ -58,7 +58,7 @@
           (click)="moreOpen.set(!moreOpen())"
           data-testid="batch-more"
         >
-          ⋯
+          {{ 'batch.moreShort' | t }} ▾
         </button>
         @if (moreOpen()) {
           <div class="batch-more__menu" role="menu" data-testid="batch-more-menu">
@@ -400,6 +400,18 @@
         <app-ai-batch-panel (reviewFirst)="reviewProposal()" />
         <app-ai-draft-banner (choose)="chooseDraft($event)" />
       }
+      @if (nextStep(); as step) {
+        <section class="batch-next" [class.batch-next--done]="step.id === 'done'" role="status" data-testid="batch-next-step" [attr.data-step]="step.id">
+          <span class="batch-next__tag">{{ 'batch.next.label' | t }}</span>
+          <strong>{{ 'batch.next.' + step.id | t: { count: step.count } }}</strong>
+          <span class="batch-next__text">{{ 'batch.next.' + step.id + 'Text' | t }}</span>
+          @if (step.action) {
+            <button type="button" class="btn btn--primary batch-next__action" (click)="runNextStep(step.action, inputB)" data-testid="batch-next-action">
+              {{ 'batch.next.action.' + step.action | t: { count: step.count } }}
+            </button>
+          }
+        </section>
+      }
       <!-- Entrada · Salida (opción B del panel): todo lo que entra y lo que sale, juntos y con nombre. -->
       <section class="batch-io" [attr.aria-label]="'batch.io.label' | t" data-testid="batch-io">
         <div
@@ -413,9 +425,18 @@
           <h2 class="batch-io__title">{{ 'batch.io.in' | t }}</h2>
           <p class="batch-io__drop"><span aria-hidden="true">⇣</span>{{ ' ' }}<strong>{{ 'batch.io.dropTitle' | t }}</strong>{{ ' ' }}<span>{{ 'batch.io.dropText' | t }}</span></p>
           <div class="batch-io__row">
-            <button type="button" class="btn" (click)="openAddA()" data-testid="add-a-open">+ {{ 'batch.io.addA' | t }}</button>
-            <button type="button" class="btn" (click)="inputB.click()" data-testid="upload-versions">+ {{ 'batch.io.addB' | t }}</button>
-            <button type="button" class="btn" (click)="openTemplateUpdate()" [disabled]="total() === 0" data-testid="update-templates">↻ {{ 'batch.upd.open' | t }}</button>
+            <span class="batch-add" (keydown.escape)="addOpen.set(false)">
+              <button type="button" class="btn" aria-haspopup="menu" [attr.aria-expanded]="addOpen()" (click)="addOpen.set(!addOpen())" data-testid="add-menu">
+                + {{ 'batch.io.add' | t }} ▾
+              </button>
+              @if (addOpen()) {
+                <div class="batch-more__menu batch-add__menu" role="menu" data-testid="add-menu-list">
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openAddA()" data-testid="add-a-open">{{ 'batch.io.addA' | t }}</button>
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); inputB.click()" data-testid="upload-versions">{{ 'batch.io.addB' | t }}</button>
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openTemplateUpdate()" [disabled]="total() === 0" data-testid="update-templates">{{ 'batch.upd.open' | t }}</button>
+                </div>
+              }
+            </span>
           </div>
           @if (unpairedB().length > 0) {
             <p class="batch-io__warn" role="status" data-testid="unpaired-b">

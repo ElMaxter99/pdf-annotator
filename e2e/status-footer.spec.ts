@@ -16,7 +16,7 @@ test('the footer shows zoom, a fit button and when the session was saved', async
 
 test('credits live in «Acerca de» instead of the footer', async ({ page }) => {
   await expect(page.locator('.footer')).not.toContainText('Desarrollado por');
-  await page.getByTestId('more-options').click();
+  await page.getByTestId('help-menu').click();
   await page.getByTestId('about-open').click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText('Desarrollado por');
