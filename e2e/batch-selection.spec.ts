@@ -111,6 +111,7 @@ test('the sort menu works with the keyboard and closes with Esc', async ({ page 
   await expect(trigger).toHaveAttribute('data-value', 'name');
   await expect(trigger).toBeFocused();
   await trigger.click();
+  await expect(page.locator('.sort-control__item:focus')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('menu')).toHaveCount(0);
 });
