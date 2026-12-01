@@ -61,6 +61,21 @@
           </section>
         }
 
+        <section class="landing__intents" [attr.aria-label]="'landing.intents.label' | t" data-testid="landing-intents">
+          <button type="button" class="landing__intent" (click)="openPdfFilePicker()" data-testid="intent-annotate">
+            <strong>{{ 'landing.intents.annotate.title' | t }}</strong>
+            <small>{{ 'landing.intents.annotate.text' | t }}</small>
+          </button>
+          <a class="landing__intent landing__intent--star" routerLink="/traslado" data-testid="intent-transfer">
+            <strong>{{ 'landing.intents.transfer.title' | t }}</strong>
+            <small>{{ 'landing.intents.transfer.text' | t }}</small>
+          </a>
+          <button type="button" class="landing__intent" (click)="openPdfFilePicker()" data-testid="intent-many">
+            <strong>{{ 'landing.intents.many.title' | t }}</strong>
+            <small>{{ 'landing.intents.many.text' | t }}</small>
+          </button>
+        </section>
+
         <app-landing-dropzone [fileDropActive]="fileDropActive()" (fileSelected)="onFileSelected($event)"
           (fileUploadKeydown)="onFileUploadKeydown($event)" (fileDragOver)="onFileDragOver($event)"
           (fileDragLeave)="onFileDragLeave($event)" (fileDrop)="onFileDrop($event)"
@@ -116,4 +131,22 @@
 
   <app-landing-footer [appName]="appName" [version]="version" [currentYear]="currentYear"
     [appAuthor]="appAuthor"></app-landing-footer>
+
+  @if (pairAsk(); as pair) {
+    <div class="pair-ask__backdrop" (click)="answerPair('cancel')"></div>
+    <div class="pair-ask" role="dialog" aria-modal="true" aria-labelledby="pair-ask-title" data-testid="pair-ask">
+      <h2 id="pair-ask-title">{{ 'landing.pairAsk.title' | t }}</h2>
+      <p>{{ 'landing.pairAsk.text' | t }}</p>
+      <ul class="pair-ask__files">
+        <li><small>{{ 'landing.pairAsk.original' | t }}</small> <strong>{{ pair[0].name }}</strong></li>
+        <li><small>{{ 'landing.pairAsk.newVersion' | t }}</small> <strong>{{ pair[1].name }}</strong></li>
+      </ul>
+      <div class="pair-ask__actions">
+        <button type="button" class="btn btn--primary" (click)="answerPair('version')" data-testid="pair-ask-version">{{ 'landing.pairAsk.version' | t }}</button>
+        <button type="button" class="btn" (click)="answerPair('batch')" data-testid="pair-ask-batch">{{ 'landing.pairAsk.batch' | t }}</button>
+        <button type="button" class="btn btn--ghost" (click)="swapPair()" data-testid="pair-ask-swap">{{ 'landing.pairAsk.swap' | t }}</button>
+        <button type="button" class="btn btn--ghost" (click)="answerPair('cancel')">{{ 'batch.editor.cancel' | t }}</button>
+      </div>
+    </div>
+  }
 </div>

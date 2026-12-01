@@ -2867,5 +2867,55 @@
     "clear": "Esborra la cerca",
     "suggested": "Suggerits",
     "all": "Tots"
+  },
+  "landing": {
+    "intents": {
+      "label": "Què vols fer?",
+      "annotate": {
+        "title": "Anotar un PDF",
+        "text": "Marca on va cada dada i treu el JSON."
+      },
+      "transfer": {
+        "title": "Traslladar a una versió nova",
+        "text": "Porta els camps de l’original a la versió redissenyada."
+      },
+      "many": {
+        "title": "Treballar amb diversos",
+        "text": "Deixa anar 2 o més PDF i porta’ls com un lot."
+      }
+    },
+    "pairAsk": {
+      "title": "Què són aquests dos PDF?",
+      "text": "Tria com vols treballar-hi.",
+      "original": "Original",
+      "newVersion": "Versió nova",
+      "version": "Original i versió nova",
+      "batch": "Dos documents diferents",
+      "swap": "Intercanvia"
+    }
+  },
+  "transfer": {
+    "title": "Traslladar a una versió nova",
+    "lead": "Puja l’original i la versió nova; l’editor s’obre ja comparant-los.",
+    "back": "Inici",
+    "original": {
+      "title": "Original (A)",
+      "hint": "El PDF que ja té els camps col·locats."
+    },
+    "next": {
+      "title": "Versió nova (B)",
+      "hint": "El PDF redissenyat on aniran els camps."
+    },
+    "pickPdf": "Tria el PDF",
+    "orDrop": "o deixa’l anar aquí",
+    "change": "Canvia",
+    "json": {
+      "title": "Camps de l’original (JSON)",
+      "hint": "Opcional. Si no el tens, podràs portar-los o col·locar-los després.",
+      "pick": "Tria el JSON"
+    },
+    "jsonInvalid": "No he pogut llegir aquest JSON de camps.",
+    "start": "Comença el trasllat",
+    "needBoth": "Falten l’original i la versió nova."
   }
 }

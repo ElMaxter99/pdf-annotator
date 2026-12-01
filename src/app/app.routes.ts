@@ -13,6 +13,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/batch/batch.page').then((m) => m.BatchPageComponent),
   },
   {
+    path: 'traslado',
+    loadComponent: () =>
+      import('./pages/transfer/transfer.page').then((m) => m.TransferPageComponent),
+  },
+  {
     path: 'proyectos',
     loadComponent: () =>
       import('./pages/projects/projects.page').then((m) => m.ProjectsPageComponent),

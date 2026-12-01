@@ -2867,5 +2867,55 @@
     "clear": "Suche löschen",
     "suggested": "Vorgeschlagen",
     "all": "Alle"
+  },
+  "landing": {
+    "intents": {
+      "label": "Was möchtest du tun?",
+      "annotate": {
+        "title": "Ein PDF annotieren",
+        "text": "Markiere, wohin jeder Wert kommt, und erhalte das JSON."
+      },
+      "transfer": {
+        "title": "Auf eine neue Version übertragen",
+        "text": "Übernimm die Felder des Originals in die neu gestaltete Version."
+      },
+      "many": {
+        "title": "Mit mehreren arbeiten",
+        "text": "Lege 2 oder mehr PDFs ab und bearbeite sie als Stapel."
+      }
+    },
+    "pairAsk": {
+      "title": "Was sind diese beiden PDFs?",
+      "text": "Wähle, wie du damit arbeiten willst.",
+      "original": "Original",
+      "newVersion": "Neue Version",
+      "version": "Original und neue Version",
+      "batch": "Zwei verschiedene Dokumente",
+      "swap": "Tauschen"
+    }
+  },
+  "transfer": {
+    "title": "Auf eine neue Version übertragen",
+    "lead": "Lade das Original und die neue Version hoch; der Editor öffnet sich schon im Vergleich.",
+    "back": "Start",
+    "original": {
+      "title": "Original (A)",
+      "hint": "Das PDF, in dem die Felder schon platziert sind."
+    },
+    "next": {
+      "title": "Neue Version (B)",
+      "hint": "Das neu gestaltete PDF, in das die Felder kommen."
+    },
+    "pickPdf": "PDF wählen",
+    "orDrop": "oder hier ablegen",
+    "change": "Ändern",
+    "json": {
+      "title": "Felder des Originals (JSON)",
+      "hint": "Optional. Ohne sie kannst du sie später übernehmen oder platzieren.",
+      "pick": "JSON wählen"
+    },
+    "jsonInvalid": "Dieses Felder-JSON konnte ich nicht lesen.",
+    "start": "Übertragung starten",
+    "needBoth": "Original und neue Version werden beide benötigt."
   }
 }

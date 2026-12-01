@@ -2867,5 +2867,55 @@
     "clear": "Clear search",
     "suggested": "Suggested",
     "all": "All"
+  },
+  "landing": {
+    "intents": {
+      "label": "What do you want to do?",
+      "annotate": {
+        "title": "Annotate a PDF",
+        "text": "Mark where each value goes and get the JSON."
+      },
+      "transfer": {
+        "title": "Move to a new version",
+        "text": "Carry the original’s fields over to its redesigned version."
+      },
+      "many": {
+        "title": "Work with several",
+        "text": "Drop 2 or more PDFs and handle them as a batch."
+      }
+    },
+    "pairAsk": {
+      "title": "What are these two PDFs?",
+      "text": "Choose how you want to work with them.",
+      "original": "Original",
+      "newVersion": "New version",
+      "version": "Original and new version",
+      "batch": "Two different documents",
+      "swap": "Swap"
+    }
+  },
+  "transfer": {
+    "title": "Move to a new version",
+    "lead": "Upload the original and its new version; the editor opens already comparing them.",
+    "back": "Home",
+    "original": {
+      "title": "Original (A)",
+      "hint": "The PDF that already has its fields placed."
+    },
+    "next": {
+      "title": "New version (B)",
+      "hint": "The redesigned PDF where the fields will go."
+    },
+    "pickPdf": "Choose PDF",
+    "orDrop": "or drop it here",
+    "change": "Change",
+    "json": {
+      "title": "Original’s fields (JSON)",
+      "hint": "Optional. If you don’t have it, you can bring or place them later.",
+      "pick": "Choose JSON"
+    },
+    "jsonInvalid": "I couldn’t read that fields JSON.",
+    "start": "Start the transfer",
+    "needBoth": "The original and the new version are both needed."
   }
 }

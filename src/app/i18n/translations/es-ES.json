@@ -2867,5 +2867,55 @@
     "clear": "Borrar búsqueda",
     "suggested": "Sugeridos",
     "all": "Todos"
+  },
+  "landing": {
+    "intents": {
+      "label": "¿Qué quieres hacer?",
+      "annotate": {
+        "title": "Anotar un PDF",
+        "text": "Marca dónde va cada dato y saca el JSON."
+      },
+      "transfer": {
+        "title": "Trasladar a una versión nueva",
+        "text": "Lleva los campos del original a su versión rediseñada."
+      },
+      "many": {
+        "title": "Trabajar con varios",
+        "text": "Suelta 2 o más PDFs y llévalos como un lote."
+      }
+    },
+    "pairAsk": {
+      "title": "¿Qué son estos dos PDFs?",
+      "text": "Elige cómo quieres trabajar con ellos.",
+      "original": "Original",
+      "newVersion": "Versión nueva",
+      "version": "Original y versión nueva",
+      "batch": "Dos documentos distintos",
+      "swap": "Intercambiar"
+    }
+  },
+  "transfer": {
+    "title": "Trasladar a una versión nueva",
+    "lead": "Sube el original y su versión nueva; el editor se abre ya comparándolos.",
+    "back": "Inicio",
+    "original": {
+      "title": "Original (A)",
+      "hint": "El PDF que ya tiene los campos colocados."
+    },
+    "next": {
+      "title": "Versión nueva (B)",
+      "hint": "El PDF rediseñado donde irán los campos."
+    },
+    "pickPdf": "Elegir PDF",
+    "orDrop": "o suéltalo aquí",
+    "change": "Cambiar",
+    "json": {
+      "title": "Campos del original (JSON)",
+      "hint": "Opcional. Si no lo tienes, podrás traerlos o colocarlos después.",
+      "pick": "Elegir JSON"
+    },
+    "jsonInvalid": "No he podido leer ese JSON de campos.",
+    "start": "Empezar el traslado",
+    "needBoth": "Faltan el original y la versión nueva."
   }
 }

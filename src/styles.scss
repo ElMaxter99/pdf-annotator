@@ -8112,3 +8112,94 @@ button.version-chip:focus-visible {
     animation: none;
   }
 }
+
+/* Inicio con tres intenciones y pregunta con dos PDFs (mesa P-229) */
+.landing__intents {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(760px, 100%);
+}
+
+.landing__intent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  background: var(--panel);
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.landing__intent small {
+  color: var(--muted);
+}
+
+.landing__intent:hover,
+.landing__intent:focus-visible,
+.landing__intent--star {
+  border-color: var(--accent);
+}
+
+.pair-ask__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.pair-ask {
+  position: fixed;
+  z-index: 1051;
+  inset: 0;
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.pair-ask h2,
+.pair-ask p {
+  margin: 0;
+}
+
+.pair-ask__files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair-ask__files small {
+  display: inline-block;
+  min-width: 90px;
+  color: var(--muted);
+}
+
+.pair-ask__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .landing__intents {
+    grid-template-columns: 1fr;
+  }
+}

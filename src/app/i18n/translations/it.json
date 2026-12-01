@@ -2867,5 +2867,55 @@
     "clear": "Cancella ricerca",
     "suggested": "Suggeriti",
     "all": "Tutti"
+  },
+  "landing": {
+    "intents": {
+      "label": "Cosa vuoi fare?",
+      "annotate": {
+        "title": "Annotare un PDF",
+        "text": "Segna dove va ogni dato e ottieni il JSON."
+      },
+      "transfer": {
+        "title": "Trasferire a una nuova versione",
+        "text": "Porta i campi dell’originale sulla versione ridisegnata."
+      },
+      "many": {
+        "title": "Lavorare con più file",
+        "text": "Trascina 2 o più PDF e gestiscili come un lotto."
+      }
+    },
+    "pairAsk": {
+      "title": "Cosa sono questi due PDF?",
+      "text": "Scegli come vuoi lavorarci.",
+      "original": "Originale",
+      "newVersion": "Nuova versione",
+      "version": "Originale e nuova versione",
+      "batch": "Due documenti diversi",
+      "swap": "Scambia"
+    }
+  },
+  "transfer": {
+    "title": "Trasferire a una nuova versione",
+    "lead": "Carica l’originale e la nuova versione; l’editor si apre già a confronto.",
+    "back": "Inizio",
+    "original": {
+      "title": "Originale (A)",
+      "hint": "Il PDF che ha già i campi posizionati."
+    },
+    "next": {
+      "title": "Nuova versione (B)",
+      "hint": "Il PDF ridisegnato dove andranno i campi."
+    },
+    "pickPdf": "Scegli il PDF",
+    "orDrop": "o trascinalo qui",
+    "change": "Cambia",
+    "json": {
+      "title": "Campi dell’originale (JSON)",
+      "hint": "Facoltativo. Se non ce l’hai, potrai portarli o posizionarli dopo.",
+      "pick": "Scegli il JSON"
+    },
+    "jsonInvalid": "Non sono riuscito a leggere quel JSON di campi.",
+    "start": "Avvia il trasferimento",
+    "needBoth": "Servono l’originale e la nuova versione."
   }
 }

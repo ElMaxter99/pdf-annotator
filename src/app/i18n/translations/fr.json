@@ -2867,5 +2867,55 @@
     "clear": "Effacer la recherche",
     "suggested": "Suggérés",
     "all": "Tous"
+  },
+  "landing": {
+    "intents": {
+      "label": "Que voulez-vous faire ?",
+      "annotate": {
+        "title": "Annoter un PDF",
+        "text": "Marquez où va chaque valeur et obtenez le JSON."
+      },
+      "transfer": {
+        "title": "Transférer vers une nouvelle version",
+        "text": "Reportez les champs de l’original sur sa version redessinée."
+      },
+      "many": {
+        "title": "Travailler avec plusieurs",
+        "text": "Déposez 2 PDF ou plus et traitez-les comme un lot."
+      }
+    },
+    "pairAsk": {
+      "title": "Que sont ces deux PDF ?",
+      "text": "Choisissez comment les traiter.",
+      "original": "Original",
+      "newVersion": "Nouvelle version",
+      "version": "Original et nouvelle version",
+      "batch": "Deux documents distincts",
+      "swap": "Inverser"
+    }
+  },
+  "transfer": {
+    "title": "Transférer vers une nouvelle version",
+    "lead": "Importez l’original et sa nouvelle version ; l’éditeur s’ouvre en les comparant.",
+    "back": "Accueil",
+    "original": {
+      "title": "Original (A)",
+      "hint": "Le PDF qui a déjà ses champs placés."
+    },
+    "next": {
+      "title": "Nouvelle version (B)",
+      "hint": "Le PDF redessiné où iront les champs."
+    },
+    "pickPdf": "Choisir le PDF",
+    "orDrop": "ou déposez-le ici",
+    "change": "Changer",
+    "json": {
+      "title": "Champs de l’original (JSON)",
+      "hint": "Facultatif. Sans lui, vous pourrez les reprendre ou les placer ensuite.",
+      "pick": "Choisir le JSON"
+    },
+    "jsonInvalid": "Je n’ai pas pu lire ce JSON de champs.",
+    "start": "Commencer le transfert",
+    "needBoth": "L’original et la nouvelle version sont nécessaires."
   }
 }
