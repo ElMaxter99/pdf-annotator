@@ -508,7 +508,7 @@ test('without template A the modes still compare the PDFs; JSON without fields i
   await expect(page.getByTestId('batch-position')).toHaveText('2 de 2');
   await expect(page.locator('.annotation')).toHaveCount(0);
 
-  await page.getByRole('tab', { name: 'Documento' }).click();
+  await page.getByRole('tab', { name: 'Archivos' }).click();
   await page.getByTestId('doc-b-input').setInputFiles(file('x-nuevo.pdf', pdf, 'application/pdf'));
   await expect(page.locator('.migration-bar')).toContainText('Editando versión B');
   await expect(page.getByTestId('no-template-a')).toBeVisible();

@@ -150,11 +150,11 @@
     },
     "tabs": {
       "label": "Panel sections",
-      "document": "Document",
+      "document": "Files",
       "annotations": "Annotations",
-      "templates": "Templates",
+      "templates": "Saved models",
       "advanced": "Advanced",
-      "settings": "Settings"
+      "settings": "Tools"
     },
     "empty": {
       "title": "No annotations yet",
@@ -406,7 +406,7 @@
       "centerPane": "Center a PDF (double-click its A or B tag)",
       "fitPage": "Fit to page",
       "panCanvas": "Move the canvas (hold)",
-      "splitLink": "Link or unlink A and B (Split)",
+      "splitLink": "Link or unlink A and B (Side by side)",
       "wheelPage": "Keep scrolling at the edge of the sheet: changes page",
       "pageOnlyA": "Move only A (the pages become free)",
       "palette": "Open the command palette",
@@ -511,7 +511,7 @@
     },
     "editor": {
       "regionLabel": "Migration of the current PDF",
-      "back": "Panel",
+      "back": "Back to batch",
       "versionA": "A: {{name}}",
       "editingB": "Editing version B",
       "lote": "Batch",
@@ -519,17 +519,17 @@
       "view": {
         "overlay": "Overlay",
         "toggle": "Toggle",
-        "split": "Split"
+        "split": "Side by side"
       },
       "holdHint": "Hold the A key to see only A",
       "cancel": "Cancel",
       "putA": {
-        "button": "Put template A",
+        "button": "Bring the original’s fields",
         "copy": "Copy A’s fields as they are",
         "copyText": "Same coordinates. The simplest option.",
         "missing": "Only those missing in B",
         "missingText": "It does not touch what you have already placed.",
-        "adjust": "Copy and adjust by text",
+        "adjust": "Adjust by text",
         "adjustText": "It will suggest the offset using texts from A and B.",
         "confirmTitle": "B already has fields",
         "confirmText": "Replace them with A’s or add only those missing? You can undo with Ctrl+Z.",
@@ -1575,7 +1575,7 @@
       "retryHint": "A retry can double the cost of that request. It is on by default with every provider."
     },
     "menu": {
-      "title": "Copy and adapt with AI",
+      "title": "Move with AI",
       "new": "New",
       "text": "Understands that a field moves or changes page. Uses your {{provider}}. A few seconds per PDF."
     },
@@ -1809,7 +1809,7 @@
       "nothingMarkedHint": "Tick at least one field to apply.",
       "review": "Review fields",
       "reviewCount": "{{count}} to review",
-      "apply": "Keep proposal",
+      "apply": "Apply",
       "more": "More actions",
       "close": "Close the review",
       "discard": "Discard the proposal…",
@@ -1841,7 +1841,7 @@
       "absentInB": "does not exist in B",
       "placed": "Placed",
       "validated": "Validated",
-      "validate": "Validate: does not exist",
+      "validate": "Confirm: no longer in the new version",
       "undoValidate": "Undo",
       "placedByHand": "placed by hand in B",
       "validatedAbsent": "validated: does not exist in B",
@@ -2094,10 +2094,10 @@
       "zoomActual": "Actual size (100%)",
       "view": "{{mode}} view",
       "tab": "{{tab}} panel",
-      "putCopy": "Put template A · copy as is",
-      "putMissing": "Put template A · only the missing ones",
-      "putAdjust": "Put template A · adjust by texts",
-      "putAi": "Put template A · adapt with AI",
+      "putCopy": "Move fields · copy as is",
+      "putMissing": "Move fields · only the missing ones",
+      "putAdjust": "Move fields · adjust by texts",
+      "putAi": "Move fields · adapt with AI",
       "batchPanel": "Go to the batch panel",
       "batchPrev": "Go to the previous PDF",
       "batchNext": "Go to the next PDF",

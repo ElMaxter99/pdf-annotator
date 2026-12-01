@@ -150,11 +150,11 @@
     },
     "tabs": {
       "label": "Secções do painel",
-      "document": "Documento",
+      "document": "Ficheiros",
       "annotations": "Anotações",
-      "templates": "Modelos",
+      "templates": "Modelos guardados",
       "advanced": "Avançado",
-      "settings": "Definições"
+      "settings": "Ferramentas"
     },
     "empty": {
       "title": "Ainda não há anotações",
@@ -406,7 +406,7 @@
       "centerPane": "Centrar um PDF (duplo clique na etiqueta A ou B)",
       "fitPage": "Ajustar à página",
       "panCanvas": "Mover a tela (manter premido)",
-      "splitLink": "Ligar ou desligar A e B (Dividida)",
+      "splitLink": "Ligar ou desligar A e B (Lado a lado)",
       "wheelPage": "Continuar com a roda na borda da folha: muda de página",
       "pageOnlyA": "Mover só A (as páginas passam a livres)",
       "palette": "Abrir a paleta de comandos",
@@ -511,25 +511,25 @@
     },
     "editor": {
       "regionLabel": "Migração do PDF atual",
-      "back": "Painel",
+      "back": "Voltar ao lote",
       "versionA": "A: {{name}}",
       "editingB": "A editar a versão B",
       "lote": "Lote",
       "viewLabel": "Como ver A",
       "view": {
-        "overlay": "Por cima",
+        "overlay": "Sobreposto",
         "toggle": "Alternar",
-        "split": "Dividida"
+        "split": "Lado a lado"
       },
       "holdHint": "Mantenha a tecla A para ver só A",
       "cancel": "Cancelar",
       "putA": {
-        "button": "Colocar modelo A",
+        "button": "Trazer os campos do original",
         "copy": "Copiar os campos de A tal como estão",
         "copyText": "Mesmas coordenadas. O mais simples.",
         "missing": "Só os que faltam em B",
         "missingText": "Não toca no que já colocou.",
-        "adjust": "Copiar e ajustar pelos textos",
+        "adjust": "Ajustar pelos textos",
         "adjustText": "Proporá o deslocamento usando textos de A e B.",
         "confirmTitle": "B já tem campos",
         "confirmText": "Substituí-los pelos de A ou adicionar só os em falta? Pode desfazer com Ctrl+Z.",
@@ -1575,7 +1575,7 @@
       "retryHint": "Uma nova tentativa pode duplicar o custo desse pedido. Vem ativada com todos os fornecedores."
     },
     "menu": {
-      "title": "Copiar e adaptar com IA",
+      "title": "Transferir com IA",
       "new": "Novo",
       "text": "Percebe que um campo mude de sítio ou de página. Usa o teu {{provider}}. Demora uns segundos por PDF."
     },
@@ -1809,7 +1809,7 @@
       "nothingMarkedHint": "Marque pelo menos um campo para aplicar.",
       "review": "Rever campos",
       "reviewCount": "{{count}} por rever",
-      "apply": "Manter a proposta",
+      "apply": "Aplicar",
       "more": "Mais ações",
       "close": "Fechar a revisão",
       "discard": "Descartar a proposta…",
@@ -1841,7 +1841,7 @@
       "absentInB": "não existe em B",
       "placed": "Colocado",
       "validated": "Validado",
-      "validate": "Validar: não existe",
+      "validate": "Confirmar: já não existe na nova",
       "undoValidate": "Desfazer",
       "placedByHand": "colocado à mão em B",
       "validatedAbsent": "validado: não existe em B",
@@ -2094,10 +2094,10 @@
       "zoomActual": "Tamanho real (100 %)",
       "view": "Vista {{mode}}",
       "tab": "Painel {{tab}}",
-      "putCopy": "Pôr o modelo A · copiar tal e qual",
-      "putMissing": "Pôr o modelo A · só os que faltam",
-      "putAdjust": "Pôr o modelo A · ajustar pelos textos",
-      "putAi": "Pôr o modelo A · adaptar com IA",
+      "putCopy": "Transferir campos · copiar tal e qual",
+      "putMissing": "Transferir campos · só os que faltam",
+      "putAdjust": "Transferir campos · ajustar pelos textos",
+      "putAi": "Transferir campos · adaptar com IA",
       "batchPanel": "Ir para o painel do lote",
       "batchPrev": "Ir para o PDF anterior",
       "batchNext": "Ir para o PDF seguinte",

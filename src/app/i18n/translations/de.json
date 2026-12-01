@@ -150,11 +150,11 @@
     },
     "tabs": {
       "label": "Bereiche des Panels",
-      "document": "Dokument",
+      "document": "Dateien",
       "annotations": "Anmerkungen",
-      "templates": "Vorlagen",
+      "templates": "Gespeicherte Modelle",
       "advanced": "Erweitert",
-      "settings": "Einstellungen"
+      "settings": "Werkzeuge"
     },
     "empty": {
       "title": "Noch keine Anmerkungen",
@@ -406,7 +406,7 @@
       "centerPane": "Ein PDF zentrieren (Doppelklick auf das Etikett A oder B)",
       "fitPage": "An Seite anpassen",
       "panCanvas": "Arbeitsfläche verschieben (halten)",
-      "splitLink": "A und B verknüpfen oder trennen (Geteilt)",
+      "splitLink": "A und B verknüpfen oder trennen (Nebeneinander)",
       "wheelPage": "Am Blattrand weiterscrollen: wechselt die Seite",
       "pageOnlyA": "Nur A bewegen (die Seiten werden frei)",
       "palette": "Befehlspalette öffnen",
@@ -511,25 +511,25 @@
     },
     "editor": {
       "regionLabel": "Migration des aktuellen PDFs",
-      "back": "Panel",
+      "back": "Zurück zum Stapel",
       "versionA": "A: {{name}}",
       "editingB": "Version B wird bearbeitet",
       "lote": "Stapel",
       "viewLabel": "A anzeigen",
       "view": {
-        "overlay": "Darüber",
+        "overlay": "Überlagert",
         "toggle": "Wechseln",
-        "split": "Geteilt"
+        "split": "Nebeneinander"
       },
       "holdHint": "Taste A gedrückt halten, um nur A zu sehen",
       "cancel": "Abbrechen",
       "putA": {
-        "button": "Vorlage A einsetzen",
+        "button": "Felder des Originals übernehmen",
         "copy": "Felder von A unverändert kopieren",
         "copyText": "Gleiche Koordinaten. Am einfachsten.",
         "missing": "Nur die in B fehlenden",
         "missingText": "Berührt nichts, was du schon platziert hast.",
-        "adjust": "Kopieren und nach Texten anpassen",
+        "adjust": "Nach Texten anpassen",
         "adjustText": "Schlägt den Versatz anhand von Texten aus A und B vor.",
         "confirmTitle": "B hat schon Felder",
         "confirmText": "Durch die von A ersetzen oder nur fehlende hinzufügen? Mit Strg+Z rückgängig zu machen.",
@@ -1575,7 +1575,7 @@
       "retryHint": "Ein neuer Versuch kann die Kosten dieser Anfrage verdoppeln. Er ist bei allen Anbietern standardmäßig aktiv."
     },
     "menu": {
-      "title": "Mit KI kopieren und anpassen",
+      "title": "Mit KI übertragen",
       "new": "Neu",
       "text": "Versteht, dass ein Feld den Platz oder die Seite wechselt. Nutzt dein {{provider}}. Einige Sekunden pro PDF."
     },
@@ -1809,7 +1809,7 @@
       "nothingMarkedHint": "Haken Sie mindestens ein Feld zum Anwenden an.",
       "review": "Felder prüfen",
       "reviewCount": "{{count}} zu prüfen",
-      "apply": "Vorschlag behalten",
+      "apply": "Anwenden",
       "more": "Weitere Aktionen",
       "close": "Prüfung schließen",
       "discard": "Vorschlag verwerfen…",
@@ -1841,7 +1841,7 @@
       "absentInB": "existiert in B nicht",
       "placed": "Platziert",
       "validated": "Bestätigt",
-      "validate": "Bestätigen: existiert nicht",
+      "validate": "Bestätigen: gibt es in der neuen nicht mehr",
       "undoValidate": "Rückgängig",
       "placedByHand": "von Hand in B platziert",
       "validatedAbsent": "bestätigt: existiert in B nicht",
@@ -2094,10 +2094,10 @@
       "zoomActual": "Originalgröße (100 %)",
       "view": "Ansicht {{mode}}",
       "tab": "Bereich {{tab}}",
-      "putCopy": "Vorlage A setzen · unverändert kopieren",
-      "putMissing": "Vorlage A setzen · nur die fehlenden",
-      "putAdjust": "Vorlage A setzen · nach Texten ausrichten",
-      "putAi": "Vorlage A setzen · mit KI anpassen",
+      "putCopy": "Felder übertragen · unverändert kopieren",
+      "putMissing": "Felder übertragen · nur die fehlenden",
+      "putAdjust": "Felder übertragen · nach Texten ausrichten",
+      "putAi": "Felder übertragen · mit KI anpassen",
       "batchPanel": "Zur Stapelübersicht",
       "batchPrev": "Zum vorherigen PDF",
       "batchNext": "Zum nächsten PDF",

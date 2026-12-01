@@ -150,11 +150,11 @@
     },
     "tabs": {
       "label": "Sections du panneau",
-      "document": "Document",
+      "document": "Fichiers",
       "annotations": "Annotations",
-      "templates": "Modèles",
+      "templates": "Modèles enregistrés",
       "advanced": "Avancé",
-      "settings": "Réglages"
+      "settings": "Outils"
     },
     "empty": {
       "title": "Pas encore d'annotations",
@@ -406,7 +406,7 @@
       "centerPane": "Centrer un PDF (double-clic sur son étiquette A ou B)",
       "fitPage": "Ajuster à la page",
       "panCanvas": "Déplacer le canevas (maintenir)",
-      "splitLink": "Lier ou dissocier A et B (Divisée)",
+      "splitLink": "Lier ou dissocier A et B (Côte à côte)",
       "wheelPage": "Continuer avec la molette au bord de la feuille : change de page",
       "pageOnlyA": "Déplacer seulement A (les pages deviennent libres)",
       "palette": "Ouvrir la palette de commandes",
@@ -511,7 +511,7 @@
     },
     "editor": {
       "regionLabel": "Migration du PDF actuel",
-      "back": "Panneau",
+      "back": "Retour au lot",
       "versionA": "A : {{name}}",
       "editingB": "Édition de la version B",
       "lote": "Lot",
@@ -519,17 +519,17 @@
       "view": {
         "overlay": "Superposé",
         "toggle": "Alterner",
-        "split": "Divisée"
+        "split": "Côte à côte"
       },
       "holdHint": "Maintenez la touche A pour ne voir que A",
       "cancel": "Annuler",
       "putA": {
-        "button": "Appliquer le modèle A",
+        "button": "Reprendre les champs de l’original",
         "copy": "Copier les champs de A tels quels",
         "copyText": "Mêmes coordonnées. Le plus simple.",
         "missing": "Seulement ceux qui manquent dans B",
         "missingText": "Ne touche pas à ce que vous avez déjà placé.",
-        "adjust": "Copier et ajuster d’après les textes",
+        "adjust": "Ajuster d’après les textes",
         "adjustText": "Proposera le décalage à partir des textes de A et B.",
         "confirmTitle": "B contient déjà des champs",
         "confirmText": "Les remplacer par ceux de A ou n’ajouter que les manquants ? Annulable avec Ctrl+Z.",
@@ -1575,7 +1575,7 @@
       "retryHint": "Une nouvelle tentative peut doubler le coût de cette requête. Elle est activée par défaut avec tous les fournisseurs."
     },
     "menu": {
-      "title": "Copier et adapter avec l'IA",
+      "title": "Transférer avec l’IA",
       "new": "Nouveau",
       "text": "Comprend qu'un champ change de place ou de page. Utilise votre {{provider}}. Quelques secondes par PDF."
     },
@@ -1809,7 +1809,7 @@
       "nothingMarkedHint": "Cochez au moins un champ pour appliquer.",
       "review": "Revoir les champs",
       "reviewCount": "{{count}} à revoir",
-      "apply": "Garder la proposition",
+      "apply": "Appliquer",
       "more": "Plus d'actions",
       "close": "Fermer la révision",
       "discard": "Écarter la proposition…",
@@ -1841,7 +1841,7 @@
       "absentInB": "n'existe pas dans B",
       "placed": "Placé",
       "validated": "Validé",
-      "validate": "Valider : n'existe pas",
+      "validate": "Confirmer : n’existe plus dans la nouvelle",
       "undoValidate": "Annuler",
       "placedByHand": "placé à la main dans B",
       "validatedAbsent": "validé : n'existe pas dans B",
@@ -2094,10 +2094,10 @@
       "zoomActual": "Taille réelle (100 %)",
       "view": "Vue {{mode}}",
       "tab": "Panneau {{tab}}",
-      "putCopy": "Placer le modèle A · copier tel quel",
-      "putMissing": "Placer le modèle A · seulement les manquants",
-      "putAdjust": "Placer le modèle A · ajuster d'après les textes",
-      "putAi": "Placer le modèle A · adapter avec l'IA",
+      "putCopy": "Transférer les champs · copier tel quel",
+      "putMissing": "Transférer les champs · seulement les manquants",
+      "putAdjust": "Transférer les champs · ajuster d'après les textes",
+      "putAi": "Transférer les champs · adapter avec l'IA",
       "batchPanel": "Aller au panneau du lot",
       "batchPrev": "Aller au PDF précédent",
       "batchNext": "Aller au PDF suivant",

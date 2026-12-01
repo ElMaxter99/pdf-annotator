@@ -877,7 +877,7 @@ test('changing B with an AI proposal open keeps what the AI wrote and «Dar por 
     0,
   );
   // al volver al panel y reabrir el PDF, B conserva lo que escribió la IA
-  await page.getByRole('button', { name: /Panel/ }).first().click();
+  await page.getByRole('button', { name: /Volver al lote/ }).first().click();
   await page.waitForURL('**/lote');
   await page
     .getByTestId('panel-item')
@@ -918,7 +918,7 @@ test('«Subir B» in the panel keeps what the AI wrote in the old B', async ({ p
   await expect(page.getByTestId('ai-apply')).toBeVisible({ timeout: 30000 });
   await expect(page.locator('.annotation')).toHaveCount(FIELDS);
   await page.waitForTimeout(800); // el guardado del lote va con debounce
-  await page.getByRole('button', { name: /Panel/ }).first().click();
+  await page.getByRole('button', { name: /Volver al lote/ }).first().click();
   await page.waitForURL('**/lote');
   const row = page.getByTestId('panel-item').filter({ hasText: 'factura-0331' });
   // reabrir y editar un campo no hace perder la marca de la IA
@@ -928,7 +928,7 @@ test('«Subir B» in the panel keeps what the AI wrote in the old B', async ({ p
   await page.locator('.annotation').first().click();
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(800);
-  await page.getByRole('button', { name: /Panel/ }).first().click();
+  await page.getByRole('button', { name: /Volver al lote/ }).first().click();
   await page.waitForURL('**/lote');
   const chooser = page.waitForEvent('filechooser');
   await row.getByTestId('row-upload-b').click();

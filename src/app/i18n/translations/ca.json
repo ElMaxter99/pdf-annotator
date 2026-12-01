@@ -150,11 +150,11 @@
     },
     "tabs": {
       "label": "Seccions del panell",
-      "document": "Document",
+      "document": "Fitxers",
       "annotations": "Anotacions",
-      "templates": "Plantilles",
+      "templates": "Models desats",
       "advanced": "Avançat",
-      "settings": "Ajustaments"
+      "settings": "Eines"
     },
     "empty": {
       "title": "Encara no hi ha anotacions",
@@ -406,7 +406,7 @@
       "centerPane": "Centra un PDF (doble clic a l’etiqueta A o B)",
       "fitPage": "Ajusta a la pàgina",
       "panCanvas": "Mou el llenç (mantén)",
-      "splitLink": "Enllaçar o desenllaçar A i B (Dividida)",
+      "splitLink": "Enllaçar o desenllaçar A i B (Un al costat de l’altre)",
       "wheelPage": "Continuar amb la roda a la vora del full: canvia de pàgina",
       "pageOnlyA": "Moure només A (les pàgines passen a lliures)",
       "palette": "Obrir la paleta d'ordres",
@@ -511,25 +511,25 @@
     },
     "editor": {
       "regionLabel": "Migració del PDF actual",
-      "back": "Tauler",
+      "back": "Torna al lot",
       "versionA": "A: {{name}}",
       "editingB": "Editant la versió B",
       "lote": "Lot",
       "viewLabel": "Com veure A",
       "view": {
-        "overlay": "Al damunt",
+        "overlay": "Superposat",
         "toggle": "Alterna",
-        "split": "Dividida"
+        "split": "Un al costat de l’altre"
       },
       "holdHint": "Mantén la tecla A per veure només A",
       "cancel": "Cancel·la",
       "putA": {
-        "button": "Posa la plantilla A",
+        "button": "Porta els camps de l’original",
         "copy": "Copia els camps d’A tal qual",
         "copyText": "Mateixes coordenades. El més simple.",
         "missing": "Només els que falten a B",
         "missingText": "No toca el que ja has col·locat.",
-        "adjust": "Copia i ajusta per textos",
+        "adjust": "Ajusta per textos",
         "adjustText": "Proposarà el desplaçament amb textos d’A i B.",
         "confirmTitle": "B ja té camps",
         "confirmText": "Vols substituir-los pels d’A o afegir només els que falten? Es pot desfer amb Ctrl+Z.",
@@ -1575,7 +1575,7 @@
       "retryHint": "Un reintent pot duplicar la despesa d'aquella petició. Ve activat amb tots els proveïdors."
     },
     "menu": {
-      "title": "Copiar i adaptar amb IA",
+      "title": "Trasllada amb IA",
       "new": "Nou",
       "text": "Entén que un camp canviï de lloc o de pàgina. Usa el teu {{provider}}. Triga uns segons per PDF."
     },
@@ -1809,7 +1809,7 @@
       "nothingMarkedHint": "Marca almenys un camp per aplicar.",
       "review": "Revisar camps",
       "reviewCount": "{{count}} per revisar",
-      "apply": "Donar per bona",
+      "apply": "Aplica",
       "more": "Més accions",
       "close": "Tancar la revisió",
       "discard": "Descartar la proposta…",
@@ -1841,7 +1841,7 @@
       "absentInB": "no existeix a B",
       "placed": "Col·locat",
       "validated": "Validat",
-      "validate": "Validar: no existeix",
+      "validate": "Confirma: ja no existeix a la nova",
       "undoValidate": "Desfer",
       "placedByHand": "col·locat a mà a B",
       "validatedAbsent": "validat: no existeix a B",
@@ -2094,10 +2094,10 @@
       "zoomActual": "Mida real (100 %)",
       "view": "Vista {{mode}}",
       "tab": "Panell {{tab}}",
-      "putCopy": "Posar la plantilla A · copiar tal qual",
-      "putMissing": "Posar la plantilla A · només els que falten",
-      "putAdjust": "Posar la plantilla A · ajustar per textos",
-      "putAi": "Posar la plantilla A · adaptar amb IA",
+      "putCopy": "Traslladar camps · copiar tal qual",
+      "putMissing": "Traslladar camps · només els que falten",
+      "putAdjust": "Traslladar camps · ajustar per textos",
+      "putAi": "Traslladar camps · adaptar amb IA",
       "batchPanel": "Anar al panell del lot",
       "batchPrev": "Anar al PDF anterior",
       "batchNext": "Anar al PDF següent",
