@@ -40,6 +40,7 @@ export class WorkspaceHeaderComponent {
   readonly options = inject(OptionsService);
   readonly prefsOpen = signal(false);
   readonly clearOpen = signal(false);
+  readonly exportOpen = signal(false);
   private seenClearRequest = -1;
 
   constructor() {
@@ -58,6 +59,18 @@ export class WorkspaceHeaderComponent {
     event.stopPropagation();
     this.clearOpen.set(false);
     this.prefsOpen.update((open) => !open);
+  }
+
+  toggleExport(event: Event): void {
+    event.stopPropagation();
+    this.prefsOpen.set(false);
+    this.clearOpen.set(false);
+    this.exportOpen.update((open) => !open);
+  }
+
+  runExport(action: () => unknown): void {
+    this.exportOpen.set(false);
+    void action();
   }
 
   toggleClear(event: Event): void {
@@ -80,12 +93,14 @@ export class WorkspaceHeaderComponent {
     }
     this.prefsOpen.set(false);
     this.clearOpen.set(false);
+    this.exportOpen.set(false);
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.prefsOpen.set(false);
     this.clearOpen.set(false);
+    this.exportOpen.set(false);
   }
 
   get coordsFileInputElement(): HTMLInputElement | null {

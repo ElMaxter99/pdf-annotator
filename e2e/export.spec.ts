@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { EXAMPLE_JSON, openWorkspace } from './helpers';
+import { EXAMPLE_JSON, exportItem, openWorkspace } from './helpers';
 import { readFileSync } from 'node:fs';
 
 test('downloads an annotated PDF and the JSON', async ({ page }) => {
   await openWorkspace(page);
-  const download = page.getByRole('button', { name: /Descargar PDF/ });
-  await expect(download).toBeDisabled();
+  await expect(await exportItem(page, 'pdf')).toBeDisabled();
+  await page.keyboard.press('Escape');
 
   await page.locator('input[type=file][accept="application/json"]').setInputFiles(EXAMPLE_JSON);
+  const download = await exportItem(page, 'pdf');
   await expect(download).toBeEnabled();
 
   const [pdf] = await Promise.all([page.waitForEvent('download'), download.click()]);
@@ -16,6 +17,6 @@ test('downloads an annotated PDF and the JSON', async ({ page }) => {
   expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
   expect(bytes.length).toBeGreaterThan(readFileSync(EXAMPLE_JSON.replace('anotaciones-ejemplo.json', 'factura-ejemplo.pdf')).length);
 
-  const [json] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Descargar JSON/ }).click()]);
+  const [json] = await Promise.all([page.waitForEvent('download'), (await exportItem(page, 'json')).click()]);
   expect(json.suggestedFilename()).toBe('coords.json');
 });

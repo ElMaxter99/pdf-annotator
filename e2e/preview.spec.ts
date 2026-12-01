@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { applyJsonText, chooseView, openSidebarTab, openWorkspace, renderedAnnotations } from './helpers';
+import { applyJsonText, chooseView, exportItem, openSidebarTab, openWorkspace, renderedAnnotations } from './helpers';
 
 const FIELDS = {
   pages: [
@@ -68,7 +68,7 @@ test('test data resolves each mapField and falls back to the sample', async ({ p
 
 test('exporting with sample values asks what to stamp and can remember the choice', async ({ page }) => {
   const dialog = page.getByTestId('export-samples-dialog');
-  await page.getByRole('button', { name: /Descargar PDF/ }).click();
+  await (await exportItem(page, 'pdf')).click();
   await expect(dialog).toContainText('4 campos pintarían un valor de muestra');
   await expect(dialog.getByRole('radio').first()).toBeChecked();
   await dialog.getByLabel('Recordar mi elección en esta sesión').check();
@@ -76,7 +76,7 @@ test('exporting with sample values asks what to stamp and can remember the choic
   await page.getByTestId('export-samples-continue').click();
   await download;
   const second = page.waitForEvent('download');
-  await page.getByRole('button', { name: /Descargar PDF/ }).click();
+  await (await exportItem(page, 'pdf')).click();
   await second;
   await expect(dialog).toHaveCount(0);
 });
@@ -84,7 +84,7 @@ test('exporting with sample values asks what to stamp and can remember the choic
 test('exporting without sample fields downloads straight away', async ({ page }) => {
   await mode(page, 'Mapeo').click();
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: /Descargar PDF/ }).click();
+  await (await exportItem(page, 'pdf')).click();
   await download;
   await expect(page.getByTestId('export-samples-dialog')).toHaveCount(0);
 });

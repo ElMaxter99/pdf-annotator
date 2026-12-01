@@ -108,7 +108,8 @@
     "wheelPaging": "Pasar de página con la rueda",
     "snapBoth": "Alineada en X con {{x}} y en Y con {{y}}",
     "snapX": "Alineada en X con {{name}}",
-    "snapY": "Alineada en Y con {{name}}"
+    "snapY": "Alineada en Y con {{name}}",
+    "export": "Exportar"
   },
   "sidebar": {
     "title": "Anotaciones (JSON)",

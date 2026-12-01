@@ -108,7 +108,8 @@
     "wheelPaging": "Mit dem Rad die Seite wechseln",
     "snapBoth": "In X an {{x}} und in Y an {{y}} ausgerichtet",
     "snapX": "In X an {{name}} ausgerichtet",
-    "snapY": "In Y an {{name}} ausgerichtet"
+    "snapY": "In Y an {{name}} ausgerichtet",
+    "export": "Exportieren"
   },
   "sidebar": {
     "title": "Anmerkungen (JSON)",

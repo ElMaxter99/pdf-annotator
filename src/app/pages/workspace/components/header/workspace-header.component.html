@@ -69,12 +69,24 @@
 
       @if (!vm.inBatchMode()) {
       <div class="toolbar__group" role="group" [attr.aria-label]="'controls.exportGroup' | t">
-        <button class="btn btn--icon btn--primary" (click)="vm.downloadAnnotatedPDF()"
-          [attr.aria-label]="'controls.downloadPdf' | t" [attr.title]="'controls.downloadPdf' | t"
-          [disabled]="!vm.coords().length || !vm.pdfDoc()">
-          <span class="btn__icon" aria-hidden="true">⬇</span>
-          <span class="btn__label">{{ 'controls.downloadPdf' | t }}</span>
-        </button>
+        <div class="toolbar__pop">
+          <button class="btn btn--primary" type="button" (click)="toggleExport($event)" aria-haspopup="menu"
+            [attr.aria-expanded]="exportOpen()" [attr.title]="'controls.export' | t" [disabled]="!vm.pdfDoc()"
+            data-testid="export-open">
+            <span class="btn__icon" aria-hidden="true">⬇</span>
+            <span class="btn__label">{{ 'controls.export' | t }} ▾</span>
+          </button>
+          @if (exportOpen()) {
+            <div class="toolbar__menu" role="menu" [attr.aria-label]="'controls.export' | t" data-testid="export-menu">
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="runExport(vm.downloadJSON.bind(vm))"
+                [disabled]="!vm.coords().length" data-testid="export-json">{{ 'controls.downloadJson' | t }}</button>
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="runExport(vm.copyJSON.bind(vm))"
+                [disabled]="!vm.coords().length" data-testid="export-copy">{{ 'controls.copyJson' | t }}</button>
+              <button type="button" role="menuitem" class="btn btn--ghost" (click)="runExport(vm.downloadAnnotatedPDF.bind(vm))"
+                [disabled]="!vm.coords().length || !vm.pdfDoc()" data-testid="export-pdf">{{ 'controls.downloadPdf' | t }}</button>
+            </div>
+          }
+        </div>
       </div>
       }
     </div>
