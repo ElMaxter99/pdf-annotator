@@ -32,12 +32,6 @@
     <div class="migration-bar__tools">
 
     @if (vm.migration(); as m) {
-    <div class="lote">
-      <button type="button" class="btn lote__btn" aria-haspopup="menu" [attr.aria-expanded]="loteVisible()" (click)="toggleLote()" data-testid="lote-open">
-        {{ 'batch.editor.lote' | t }} ▾<span class="lote__dot" *ngIf="vm.ai()" aria-hidden="true"></span>
-      </button>
-      <div class="lote__panel" role="group" [attr.aria-label]="'batch.editor.lote' | t" [hidden]="!loteVisible()" data-testid="lote-menu">
-
     <div class="migration-seg" role="group" [attr.aria-label]="'batch.editor.viewLabel' | t" [attr.title]="'batch.editor.holdHint' | t">
       @for (mode of modes; track mode) {
         <button
@@ -180,15 +174,14 @@
         type="button"
         class="btn"
         aria-haspopup="true"
-        [attr.aria-label]="'batch.editor.putA.button' | t"
+        [attr.aria-label]="'batch.editor.transfer.button' | t"
         [attr.title]="'batch.editor.putA.button' | t"
         [attr.aria-expanded]="menuOpen()"
         (click)="toggleMenu()"
         [disabled]="vm.templateFieldsA() === 0"
         data-testid="put-template-a"
       >
-        <span class="migration-put__long">{{ 'batch.editor.putA.button' | t }}</span
-        ><span class="migration-put__short" aria-hidden="true">A</span> ▾
+        {{ 'batch.editor.transfer.button' | t }} ▾
       </button>
       @if (menuOpen()) {
         <div class="migration-menu__panel" role="menu">
@@ -271,8 +264,9 @@
       }
     </div>
 
-      </div>
-    </div>
+    <button type="button" class="btn" (click)="vm.openPageMap()" [disabled]="!vm.comparing()" data-testid="pages-open">
+      {{ 'batch.editor.pageMap.open' | t }}
+    </button>
     @if (vm.closedNoticeList().length > 0) {
     <div class="migration-menu migration-bell">
       <button

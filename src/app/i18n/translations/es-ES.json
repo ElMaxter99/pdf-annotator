@@ -683,6 +683,9 @@
         "cancel": "Cancelar",
         "apply": "Aplicar",
         "noticeMapped": "Páginas emparejadas con la tabla · A {{a}} págs · B {{b}} págs"
+      },
+      "transfer": {
+        "button": "Trasladar campos"
       }
     },
     "panel": {

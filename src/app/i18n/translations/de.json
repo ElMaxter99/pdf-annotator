@@ -683,6 +683,9 @@
         "cancel": "Abbrechen",
         "apply": "Anwenden",
         "noticeMapped": "Seiten mit der Tabelle zugeordnet · A {{a}} Seiten · B {{b}} Seiten"
+      },
+      "transfer": {
+        "button": "Felder übertragen"
       }
     },
     "panel": {
