@@ -683,6 +683,9 @@
         "cancel": "Annulla",
         "apply": "Applica",
         "noticeMapped": "Pagine abbinate con la tabella · A {{a}} pagine · B {{b}} pagine"
+      },
+      "transfer": {
+        "button": "Trasferisci i campi"
       }
     },
     "panel": {

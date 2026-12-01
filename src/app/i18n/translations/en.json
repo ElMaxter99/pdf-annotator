@@ -683,6 +683,9 @@
         "cancel": "Cancel",
         "apply": "Apply",
         "noticeMapped": "Pages matched with the table · A {{a}} pages · B {{b}} pages"
+      },
+      "transfer": {
+        "button": "Move fields"
       }
     },
     "panel": {

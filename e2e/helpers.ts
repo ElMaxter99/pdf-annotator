@@ -113,9 +113,7 @@ export async function renderedAnnotations(page: Page) {
   );
 }
 
-/** Opens the «Lote» menu of the single batch bar (P-143) unless it is already open. */
+/** Desde P-232 «Ver» y «Trasladar campos» están siempre en la barra del traslado (no hay menú «Lote ▾»): solo espera a verlos. */
 export async function openLote(page: Page) {
-  const menu = page.getByTestId('lote-menu');
-  if (!(await menu.isVisible())) await page.getByTestId('lote-open').click();
-  await expect(menu).toBeVisible();
+  await expect(page.getByTestId('mode-split')).toBeVisible();
 }

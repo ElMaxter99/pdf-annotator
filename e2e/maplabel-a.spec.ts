@@ -37,8 +37,6 @@ async function openSplit(page: Page) {
   await expect(page.getByTestId('panel-list')).toContainText('factura-0331-nuevo.pdf');
   await page.getByTestId('panel-item').filter({ hasText: 'factura-0331' }).getByRole('button', { name: 'Revisar' }).click();
   await page.waitForURL('**/workspace?lote=*');
-  const menu = page.getByTestId('lote-menu');
-  if (!(await menu.isVisible())) await page.getByTestId('lote-open').click();
   await page.getByTestId('mode-split').click();
   await expect(page.getByTestId('split-a').locator('.reference-field')).toHaveCount(4);
 }
