@@ -433,7 +433,9 @@
                 <div class="batch-more__menu batch-add__menu" role="menu" data-testid="add-menu-list">
                   <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openAddA()" data-testid="add-a-open">{{ 'batch.io.addA' | t }}</button>
                   <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); inputB.click()" data-testid="upload-versions">{{ 'batch.io.addB' | t }}</button>
-                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openTemplateUpdate()" [disabled]="total() === 0" data-testid="update-templates">{{ 'batch.upd.open' | t }}</button>
+                  <span class="batch-more__group" role="presentation">{{ 'batch.upd.menuGroup' | t }}</span>
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openTemplateUpdate()" [disabled]="total() === 0" data-testid="update-templates">{{ 'batch.upd.menuA' | t }}</button>
+                  <button type="button" role="menuitem" class="batch-more__item" (click)="addOpen.set(false); openTemplateUpdateB()" [disabled]="!hasAnyB()" [attr.title]="hasAnyB() ? null : ('batch.upd.target.noB' | t)" data-testid="load-templates-b">{{ 'batch.upd.menuB' | t }}</button>
                 </div>
               }
             </span>
@@ -816,7 +818,7 @@
         <div class="batch-dock" [class.batch-dock--over]="trayOpen()">
         @if (templatesUndo() > 0) {
           <div class="batch-undo" role="status" data-testid="templates-undo">
-            <span>{{ 'batch.upd.undoNotice' | t: { count: templatesUndo() } }}</span>
+            <span>{{ (templatesUndoB() ? 'batch.upd.undoNoticeB' : 'batch.upd.undoNotice') | t: { count: templatesUndo() } }}</span>
             <button type="button" class="btn btn--ghost" (click)="undoTemplates()" data-testid="templates-undo-btn">
               ↶ {{ 'batch.upd.undoAll' | t }}
             </button>

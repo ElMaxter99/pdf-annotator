@@ -1324,7 +1324,8 @@
         "new": "New",
         "same": "No changes",
         "none": "No document",
-        "noPages": "No pages"
+        "noPages": "No pages",
+        "noB": "No B"
       },
       "include": "Include the template of {{name}}",
       "exclude": "Skip the template of {{name}}",
@@ -1363,7 +1364,34 @@
       "undoNotice": "{{count}} templates updated.",
       "undoAll": "Undo all",
       "backupDone": "Backup downloaded: {{count}} templates.",
-      "noPagesWhy": "The document has {{pages}} pages, but none with valid fields ({{skippedPages}} pages and {{skippedFields}} fields discarded). Each field needs numeric x and y and a mapField."
+      "noPagesWhy": "The document has {{pages}} pages, but none with valid fields ({{skippedPages}} pages and {{skippedFields}} fields discarded). Each field needs numeric x and y and a mapField.",
+      "menuGroup": "Templates (JSON)",
+      "menuA": "Update templates of A",
+      "menuB": "Load templates of B",
+      "target": {
+        "label": "The templates are for",
+        "a": "For A",
+        "b": "For B",
+        "noB": "Upload B versions first"
+      },
+      "askVersion": "You dropped {{count}} templates. Are they for version A or B? Choose above.",
+      "titleB": "Load B templates from JSON",
+      "introB": "Upload the JSON of the B versions or paste the long file. The B annotations of matching PDFs will be replaced; you will see what changes first.",
+      "noBHint": "No B version · upload it with «B versions»",
+      "tileNoneB": "no B or no document",
+      "onlyB": "Only the annotations of B change. Not the PDFs or the A templates.",
+      "confirmTitleB": "Load B templates into {{count}} PDFs",
+      "confirmTextB": "The B annotations of {{count}} PDFs will be replaced by those in the file (+{{added}} new fields, −{{removed}} removed).",
+      "readyBack": "Go from «Ready» back to «To review»",
+      "aiDrop": "Unreviewed AI proposals that are discarded",
+      "keepA": "PDFs, A templates and page tables",
+      "noChange": "unchanged",
+      "backupB": "First download a ZIP with the current B annotations",
+      "goB": "Load {{count}} B templates",
+      "runningB": "Loading B templates…",
+      "doneTitleB": "B templates loaded",
+      "doneCountB": "{{count}} PDFs with a B template",
+      "undoNoticeB": "B templates loaded into {{count}} PDFs."
     },
     "format": {
       "title": "JSON format",
@@ -2131,7 +2159,8 @@
       "noVersionBInSelection": "None of the selected PDFs has a version B",
       "busy": "A task is running",
       "nothingToMark": "Nothing to mark as ready",
-      "pickOneRow": "Pick a single row first"
+      "pickOneRow": "Pick a single row first",
+      "noBForTemplates": "No PDF has a B version yet"
     },
     "cmd": {
       "fitPage": "Fit to page",
@@ -2191,7 +2220,8 @@
       "openMenu": "Search actions",
       "keyhint": "Actions",
       "addA": "Add A PDFs…",
-      "replaceA": "Replace A of the row…"
+      "replaceA": "Replace A of the row…",
+      "loadTemplatesB": "Load B templates…"
     }
   },
   "projects": {

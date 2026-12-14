@@ -11,8 +11,21 @@
       >
         @switch (phase) {
           @case ('edit') {
-            <h2 id="upd-title">{{ 'batch.upd.title' | t }}</h2>
-            <p class="upd-text">{{ 'batch.upd.intro' | t }}</p>
+            <h2 id="upd-title">{{ (target() === 'B' ? 'batch.upd.titleB' : 'batch.upd.title') | t }}</h2>
+            <div class="upd-tabs upd-target" role="tablist" [attr.aria-label]="'batch.upd.target.label' | t">
+              <button type="button" role="tab" [attr.aria-selected]="target() === 'A'" [class.on]="target() === 'A'" (click)="setTarget('A')" data-testid="tpl-target-a">
+                {{ 'batch.upd.target.a' | t }}
+              </button>
+              <button type="button" role="tab" [attr.aria-selected]="target() === 'B'" [class.on]="target() === 'B'" [disabled]="!hasAnyB()" [attr.title]="hasAnyB() ? null : ('batch.upd.target.noB' | t)" (click)="setTarget('B')" data-testid="tpl-target-b">
+                {{ 'batch.upd.target.b' | t }}
+              </button>
+            </div>
+            @if (askVersion()) {
+              <p class="upd-chip warn upd-ask" role="status" data-testid="tpl-ask">
+                {{ 'batch.upd.askVersion' | t: { count: docs().length } }}
+              </p>
+            }
+            <p class="upd-text">{{ (target() === 'B' ? 'batch.upd.introB' : 'batch.upd.intro') | t }}</p>
             <div class="upd-tabs" role="tablist" [attr.aria-label]="'batch.step2.tabsLabel' | t">
               <button
                 type="button"
@@ -125,11 +138,15 @@
             }
             <div class="upd-list" data-testid="tpl-rows">
               @for (row of sortedRows(); track row.item.id) {
-                <div class="upd-row upd-row--on" [class.upd-row--off]="isSkipped(row) || row.kind === 'same' || (row.kind === 'none' && unused().length === 0)">
+                <div class="upd-row upd-row--on" [class.upd-row--off]="isSkipped(row) || row.kind === 'same' || row.kind === 'noB' || (row.kind === 'none' && unused().length === 0)">
                   <button type="button" class="upd-name" (click)="toggleExpanded(row)" [attr.aria-expanded]="expanded() === row.item.id">
                     <span>{{ row.item.name }}</span>
                     <small>{{
-                      row.doc ? ('batch.upd.docOf' | t: { label: row.doc.label }) : ('batch.upd.noDoc' | t)
+                      row.kind === 'noB'
+                        ? ('batch.upd.noBHint' | t)
+                        : row.doc
+                          ? ('batch.upd.docOf' | t: { label: row.doc.label })
+                          : ('batch.upd.noDoc' | t)
                     }}</small>
                     @if (row.why; as why) {
                       <small class="upd-why" data-testid="tpl-why">{{
@@ -190,10 +207,10 @@
               <div class="upd-tile"><strong>{{ counts().total }}</strong>{{ 'batch.upd.tilePdfs' | t }}</div>
               <div class="upd-tile"><strong>{{ counts().update }}</strong>{{ 'batch.upd.tileUpdate' | t }}</div>
               <div class="upd-tile"><strong>{{ counts().same }}</strong>{{ 'batch.upd.tileSame' | t }}</div>
-              <div class="upd-tile"><strong>{{ counts().none }}</strong>{{ 'batch.upd.tileNone' | t }}</div>
+              <div class="upd-tile"><strong>{{ counts().none + counts().noB }}</strong>{{ (target() === 'B' ? 'batch.upd.tileNoneB' : 'batch.upd.tileNone') | t }}</div>
             </div>
             <div class="upd-actions">
-              <span class="upd-hint">{{ 'batch.upd.onlyA' | t }}</span>
+              <span class="upd-hint">{{ (target() === 'B' ? 'batch.upd.onlyB' : 'batch.upd.onlyA') | t }}</span>
               <button type="button" class="btn btn--ghost" (click)="close()">{{ 'batch.upd.back' | t }}</button>
               <button
                 type="button"
@@ -207,18 +224,35 @@
             </div>
           }
           @case ('confirm') {
-            <h2 id="upd-title">{{ 'batch.upd.confirmTitle' | t: { count: plan().length } }}</h2>
+            <h2 id="upd-title">{{ (target() === 'B' ? 'batch.upd.confirmTitleB' : 'batch.upd.confirmTitle') | t: { count: plan().length } }}</h2>
             <p class="upd-text">
-              {{ 'batch.upd.confirmText' | t: { count: plan().length, added: totals().added, removed: totals().removed } }}
+              {{ (target() === 'B' ? 'batch.upd.confirmTextB' : 'batch.upd.confirmText') | t: { count: plan().length, added: totals().added, removed: totals().removed } }}
             </p>
             <div class="upd-list">
-              @if (totals().withB > 0) {
+              @if (target() === 'B') {
+                @if (totals().ready > 0) {
+                  <div class="upd-row upd-row--on" data-testid="tpl-b-ready">
+                    <span class="upd-name">{{ 'batch.upd.readyBack' | t }}</span>
+                    <span class="upd-chip warn">{{ 'batch.tables.pdfCount' | t: { count: totals().ready } }}</span>
+                  </div>
+                }
+                @if (totals().withAi > 0) {
+                  <div class="upd-row upd-row--on">
+                    <span class="upd-name">{{ 'batch.upd.aiDrop' | t }}</span>
+                    <span class="upd-chip warn">{{ 'batch.tables.pdfCount' | t: { count: totals().withAi } }}</span>
+                  </div>
+                }
+                <div class="upd-row">
+                  <span class="upd-name">{{ 'batch.upd.keepA' | t }}</span>
+                  <span class="upd-chip">{{ 'batch.upd.noChange' | t }}</span>
+                </div>
+              } @else if (totals().withB > 0) {
                 <div class="upd-row upd-row--on">
                   <span class="upd-name">{{ 'batch.upd.withB' | t }}</span>
                   <span class="upd-chip warn">{{ 'batch.tables.pdfCount' | t: { count: totals().withB } }}</span>
                 </div>
               }
-              @if (totals().withMap > 0) {
+              @if (target() === 'A' && totals().withMap > 0) {
                 <div class="upd-row">
                   <span class="upd-name">{{ 'batch.upd.keepMap' | t }}</span>
                   <span class="upd-chip">{{ 'batch.tables.pdfCount' | t: { count: totals().withMap } }}</span>
@@ -227,17 +261,17 @@
             </div>
             <label class="upd-check">
               <input type="checkbox" [ngModel]="backup()" (ngModelChange)="backup.set($event)" data-testid="tpl-backup" />
-              {{ 'batch.upd.backup' | t }}
+              {{ (target() === 'B' ? 'batch.upd.backupB' : 'batch.upd.backup') | t }}
             </label>
             <div class="upd-actions">
               <button type="button" class="btn btn--ghost" (click)="backToEdit()">{{ 'batch.cancel' | t }}</button>
               <button type="button" class="btn btn--primary" (click)="apply()" data-testid="tpl-apply">
-                {{ 'batch.upd.go' | t: { count: plan().length } }}
+                {{ (target() === 'B' ? 'batch.upd.goB' : 'batch.upd.go') | t: { count: plan().length } }}
               </button>
             </div>
           }
           @case ('running') {
-            <h2 id="upd-title">{{ 'batch.upd.running' | t }}</h2>
+            <h2 id="upd-title">{{ (target() === 'B' ? 'batch.upd.runningB' : 'batch.upd.running') | t }}</h2>
             <div
               class="upd-bar"
               role="progressbar"
@@ -267,11 +301,11 @@
             </div>
           }
           @case ('done') {
-            <h2 id="upd-title">{{ 'batch.upd.doneTitle' | t }}</h2>
+            <h2 id="upd-title">{{ (target() === 'B' ? 'batch.upd.doneTitleB' : 'batch.upd.doneTitle') | t }}</h2>
             <div class="upd-done" role="status">
               <span class="upd-tick" aria-hidden="true">✓</span>
               <div>
-                <b>{{ 'batch.upd.doneCount' | t: { count: doneCount() } }}</b>
+                <b>{{ (target() === 'B' ? 'batch.upd.doneCountB' : 'batch.upd.doneCount') | t: { count: doneCount() } }}</b>
                 <p class="upd-text">
                   {{ 'batch.upd.doneText' | t: { added: doneTotals().added, removed: doneTotals().removed } }}
                   @if (untouchedCount() > 0) { {{ 'batch.upd.untouched' | t: { count: untouchedCount() } }} }

@@ -1324,7 +1324,8 @@
         "new": "Neu",
         "same": "Keine Änderung",
         "none": "Ohne Dokument",
-        "noPages": "Ohne Seiten"
+        "noPages": "Ohne Seiten",
+        "noB": "Ohne B"
       },
       "include": "Vorlage von {{name}} einschließen",
       "exclude": "Vorlage von {{name}} überspringen",
@@ -1363,7 +1364,34 @@
       "undoNotice": "{{count}} Vorlagen aktualisiert.",
       "undoAll": "Alles rückgängig",
       "backupDone": "Sicherung heruntergeladen: {{count}} Vorlagen.",
-      "noPagesWhy": "Das Dokument hat {{pages}} Seiten, aber keine mit gültigen Feldern ({{skippedPages}} Seiten und {{skippedFields}} Felder verworfen). Jedes Feld braucht numerische x und y und ein mapField."
+      "noPagesWhy": "Das Dokument hat {{pages}} Seiten, aber keine mit gültigen Feldern ({{skippedPages}} Seiten und {{skippedFields}} Felder verworfen). Jedes Feld braucht numerische x und y und ein mapField.",
+      "menuGroup": "Vorlagen (JSON)",
+      "menuA": "Vorlagen von A aktualisieren",
+      "menuB": "Vorlagen von B laden",
+      "target": {
+        "label": "Die Vorlagen sind von",
+        "a": "Von A",
+        "b": "Von B",
+        "noB": "Lade zuerst B-Versionen hoch"
+      },
+      "askVersion": "Du hast {{count}} Vorlagen abgelegt. Sind sie von Version A oder B? Wähle oben.",
+      "titleB": "Vorlagen von B aus JSON laden",
+      "introB": "Lade die JSON der B-Versionen hoch oder füge die lange Datei ein. Die B-Anmerkungen passender PDFs werden ersetzt; vorher siehst du, was sich ändert.",
+      "noBHint": "Keine B-Version · lade sie mit „B-Versionen“ hoch",
+      "tileNoneB": "ohne B oder ohne Dokument",
+      "onlyB": "Nur die Anmerkungen von B ändern sich. Weder die PDFs noch die Vorlagen von A.",
+      "confirmTitleB": "Vorlagen von B in {{count}} PDFs laden",
+      "confirmTextB": "Die B-Anmerkungen von {{count}} PDFs werden durch die der Datei ersetzt (+{{added}} neue Felder, −{{removed}} entfernt).",
+      "readyBack": "Wechseln von „Fertig“ zurück zu „Zu prüfen“",
+      "aiDrop": "Ungeprüfte KI-Vorschläge, die verworfen werden",
+      "keepA": "PDFs, Vorlagen von A und Seitentabellen",
+      "noChange": "unverändert",
+      "backupB": "Vorher ein ZIP mit den aktuellen B-Anmerkungen herunterladen",
+      "goB": "{{count}} Vorlagen von B laden",
+      "runningB": "Vorlagen von B werden geladen …",
+      "doneTitleB": "Vorlagen von B geladen",
+      "doneCountB": "{{count}} PDFs mit B-Vorlage",
+      "undoNoticeB": "Vorlagen von B in {{count}} PDFs geladen."
     },
     "format": {
       "title": "JSON-Format",
@@ -2131,7 +2159,8 @@
       "noVersionBInSelection": "Kein ausgewähltes PDF hat eine Version B",
       "busy": "Eine Aufgabe läuft",
       "nothingToMark": "Nichts als fertig zu markieren",
-      "pickOneRow": "Wähle zuerst eine einzelne Zeile"
+      "pickOneRow": "Wähle zuerst eine einzelne Zeile",
+      "noBForTemplates": "Noch kein PDF hat eine B-Version"
     },
     "cmd": {
       "fitPage": "An Seite anpassen",
@@ -2191,7 +2220,8 @@
       "openMenu": "Aktionen suchen",
       "keyhint": "Aktionen",
       "addA": "A-PDFs hinzufügen…",
-      "replaceA": "A der Zeile ersetzen…"
+      "replaceA": "A der Zeile ersetzen…",
+      "loadTemplatesB": "Vorlagen von B laden …"
     }
   },
   "projects": {

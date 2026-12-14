@@ -1324,7 +1324,8 @@
         "new": "Novo",
         "same": "Sem alterações",
         "none": "Sem documento",
-        "noPages": "Sem páginas"
+        "noPages": "Sem páginas",
+        "noB": "Sem B"
       },
       "include": "Incluir o modelo de {{name}}",
       "exclude": "Ignorar o modelo de {{name}}",
@@ -1363,7 +1364,34 @@
       "undoNotice": "{{count}} modelos atualizados.",
       "undoAll": "Desfazer tudo",
       "backupDone": "Cópia descarregada: {{count}} modelos.",
-      "noPagesWhy": "O documento tem {{pages}} páginas, mas nenhuma com campos válidos ({{skippedPages}} páginas e {{skippedFields}} campos descartados). Cada campo precisa de x e y numéricos e de um mapField."
+      "noPagesWhy": "O documento tem {{pages}} páginas, mas nenhuma com campos válidos ({{skippedPages}} páginas e {{skippedFields}} campos descartados). Cada campo precisa de x e y numéricos e de um mapField.",
+      "menuGroup": "Modelos (JSON)",
+      "menuA": "Atualizar modelos de A",
+      "menuB": "Carregar modelos de B",
+      "target": {
+        "label": "Os modelos são de",
+        "a": "De A",
+        "b": "De B",
+        "noB": "Primeiro carregue versões B"
+      },
+      "askVersion": "Soltou {{count}} modelos. São da versão A ou da B? Escolha acima.",
+      "titleB": "Carregar modelos de B a partir de JSON",
+      "introB": "Carregue os JSON das versões B ou cole o ficheiro longo. As anotações de B dos PDF correspondentes serão substituídas; antes verá o que muda.",
+      "noBHint": "Sem versão B · carregue-a com «Versões B»",
+      "tileNoneB": "sem B ou sem documento",
+      "onlyB": "Só mudam as anotações de B. Nem os PDF nem os modelos de A.",
+      "confirmTitleB": "Carregar modelos de B em {{count}} PDF",
+      "confirmTextB": "As anotações de B de {{count}} PDF serão substituídas pelas do ficheiro (+{{added}} campos novos, −{{removed}} removidos).",
+      "readyBack": "Passam de «Pronto» a «Por rever»",
+      "aiDrop": "Propostas de IA por rever que são descartadas",
+      "keepA": "PDF, modelos de A e tabelas de páginas",
+      "noChange": "não mudam",
+      "backupB": "Descarregar antes um ZIP com as anotações atuais de B",
+      "goB": "Carregar {{count}} modelos de B",
+      "runningB": "A carregar modelos de B…",
+      "doneTitleB": "Modelos de B carregados",
+      "doneCountB": "{{count}} PDF com modelo B",
+      "undoNoticeB": "Modelos de B carregados em {{count}} PDF."
     },
     "format": {
       "title": "Formato dos JSON",
@@ -2131,7 +2159,8 @@
       "noVersionBInSelection": "Nenhum PDF selecionado tem versão B",
       "busy": "Há uma tarefa em curso",
       "nothingToMark": "Nada para marcar como pronto",
-      "pickOneRow": "Escolha primeiro uma só linha"
+      "pickOneRow": "Escolha primeiro uma só linha",
+      "noBForTemplates": "Nenhum PDF tem versão B ainda"
     },
     "cmd": {
       "fitPage": "Ajustar à página",
@@ -2191,7 +2220,8 @@
       "openMenu": "Procurar ações",
       "keyhint": "Ações",
       "addA": "Adicionar PDFs A…",
-      "replaceA": "Substituir A da linha…"
+      "replaceA": "Substituir A da linha…",
+      "loadTemplatesB": "Carregar modelos de B…"
     }
   },
   "projects": {

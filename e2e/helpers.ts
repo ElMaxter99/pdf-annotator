@@ -127,7 +127,7 @@ export async function exportItem(page: Page, item: 'json' | 'copy' | 'pdf') {
 }
 
 /** «Añadir ▾» de la franja Entrada del panel del lote (P-234): abre el menú y devuelve la entrada pedida. */
-export async function addMenuItem(page: Page, testId: 'add-a-open' | 'upload-versions' | 'update-templates') {
+export async function addMenuItem(page: Page, testId: 'add-a-open' | 'upload-versions' | 'update-templates' | 'load-templates-b') {
   const list = page.getByTestId('add-menu-list');
   if (!(await list.isVisible())) await page.getByTestId('add-menu').click();
   await expect(list).toBeVisible();

@@ -39,6 +39,16 @@ export interface ReplacedA {
   readonly statusAt?: number;
 }
 
+/** State of B before «Cargar plantillas de B», kept to undo it. */
+export interface PreviousB {
+  readonly id: string;
+  readonly bPages: PageAnnotations[] | null;
+  readonly bJson: string | null;
+  readonly status: BatchItem['status'];
+  readonly statusAt?: number;
+  readonly aiProposal?: AiSavedProposal;
+}
+
 /** Where a batch that belongs to a desktop project is mirrored (the folder on disk) instead of IndexedDB. */
 export interface BatchSink {
   save(item: BatchItem): void;
@@ -163,6 +173,41 @@ export class BatchStoreService {
   /** Replaces the template of A (used when a JSON is attached after the fact). */
   setTemplate(id: string, pages: PageAnnotations[]): void {
     this.patch(id, { aPages: pages, aiProposal: undefined });
+  }
+
+  /**
+   * Loads the annotations of B from a JSON («Cargar plantillas de B», P-237 a P-239). It only writes B: the
+   * row goes back to review and an unreviewed AI proposal is dropped. Returns what it replaced for «Deshacer todo».
+   */
+  setBTemplate(id: string, pages: PageAnnotations[], json: string): PreviousB | null {
+    const item = this.find(id);
+    if (!item?.bPdf) {
+      return null;
+    }
+    const previous: PreviousB = {
+      id,
+      bPages: item.bPages,
+      bJson: item.bJson,
+      status: item.status,
+      statusAt: item.statusAt,
+      aiProposal: item.aiProposal,
+    };
+    this.patch(id, { bPages: pages, bJson: json, aiProposal: undefined, status: 'review' });
+    return previous;
+  }
+
+  /** Puts back what `setBTemplate` changed. */
+  restoreBTemplate(previous: PreviousB): void {
+    if (!this.find(previous.id)) {
+      return;
+    }
+    this.patch(previous.id, {
+      bPages: previous.bPages,
+      bJson: previous.bJson,
+      aiProposal: previous.aiProposal,
+      status: previous.status,
+      statusAt: previous.statusAt,
+    });
   }
 
   /** Keeps the AI proposal of a pair until it is reviewed. Changing B or A drops it (the ids would no longer match). */

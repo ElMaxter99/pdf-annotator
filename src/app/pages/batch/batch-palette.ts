@@ -69,6 +69,15 @@ export function buildBatchCommands(
     run: () => page.openTemplateUpdate(),
   });
   add({
+    id: 'load-templates-b',
+    icon: '↻',
+    label: t('palette.batch.loadTemplatesB'),
+    keywords: 'load templates b cargar plantillas versión b json',
+    hint: group('batch'),
+    disabledReason: page.hasAnyB() ? undefined : t('palette.why.noBForTemplates'),
+    run: () => page.openTemplateUpdateB(),
+  });
+  add({
     id: 'testdata',
     icon: '◐',
     label: t(
