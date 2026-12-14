@@ -119,8 +119,10 @@ export class TemplateUpdateDialogComponent {
     const rows: UpdateRow[] = [];
     for (const item of this.store.items()) {
       const chosen = manual.get(item.id) ?? null;
-      const ambiguous = !chosen && countMatches(item.name, docs, taken) > 1;
-      const doc = chosen ?? matchTemplate(item.name, docs, taken);
+      // B exports as «<nombre de B>.json», so B templates are matched by the name of B (A's name as fallback).
+      const matchName = isB ? (item.bName ?? item.name) : item.name;
+      const ambiguous = !chosen && countMatches(matchName, docs, taken) > 1;
+      const doc = chosen ?? matchTemplate(matchName, docs, taken);
       if (doc) {
         taken.add(doc);
       }

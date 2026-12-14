@@ -135,7 +135,7 @@ test('«Cargar plantillas de B» solo escribe B, omite los PDF sin B y se puede 
     .getByTestId('tpl-paste')
     .fill(
       [
-        JSON.stringify({ pdfName: 'factura-0331.pdf', ...JSON.parse(base) }),
+        JSON.stringify({ pdfName: 'factura-0331-nuevo.pdf', ...JSON.parse(base) }),
         JSON.stringify({ pdfName: 'factura-0332.pdf', ...JSON.parse(base) }),
       ].join('\n'),
     );
