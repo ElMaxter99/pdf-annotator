@@ -410,3 +410,71 @@
   align-self: flex-start;
   margin: 0;
 }
+
+// Resumen de consecuencias del paso «Confirmar»: solo lectura, no son opciones (sin borde por fila, ni chip, ni hover).
+.upd-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border-left: 3px solid var(--upd-warn);
+  background: color-mix(in srgb, var(--upd-line) 40%, transparent);
+  cursor: default;
+
+  &--calm {
+    border-left-color: var(--upd-line);
+  }
+
+  hr {
+    margin: 0;
+    border: 0;
+    border-top: 1px dashed var(--upd-line);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 0.9rem;
+    line-height: 1.45;
+
+    i {
+      flex: none;
+      width: 16px;
+      font-style: normal;
+      font-weight: 700;
+      text-align: center;
+    }
+  }
+
+  &__h {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  &__w i {
+    color: var(--upd-warn);
+  }
+
+  &__k {
+    color: var(--muted);
+
+    i {
+      color: var(--accent-text, var(--accent));
+    }
+  }
+}
