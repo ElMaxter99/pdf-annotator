@@ -112,3 +112,46 @@ test('«Actualizar plantillas» explica por qué un documento no sirve (sin camp
   await expect(dialog.getByTestId('tpl-why')).toContainText('1 campos descartados');
   await expect(dialog.getByTestId('tpl-review')).toBeDisabled();
 });
+
+test('«Cargar plantillas de B» solo escribe B, omite los PDF sin B y se puede deshacer', async ({
+  page,
+}) => {
+  await openPanel(page);
+  // Sin ninguna versión B la opción está desactivada.
+  await expect(await addMenuItem(page, 'load-templates-b')).toBeDisabled();
+  await page.keyboard.press('Escape');
+
+  await page
+    .getByTestId('input-b')
+    .setInputFiles({ name: 'factura-0331-nuevo.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await expect(page.getByText('factura-0331-nuevo.pdf').first()).toBeVisible();
+
+  await (await addMenuItem(page, 'load-templates-b')).click();
+  const dialog = page.getByTestId('tpl-update');
+  await expect(dialog.getByTestId('tpl-target-b')).toHaveAttribute('aria-selected', 'true');
+  await dialog.getByTestId('tpl-tab-paste').click();
+  const base = json.toString();
+  await dialog
+    .getByTestId('tpl-paste')
+    .fill(
+      [
+        JSON.stringify({ pdfName: 'factura-0331-nuevo.pdf', ...JSON.parse(base) }),
+        JSON.stringify({ pdfName: 'factura-0332.pdf', ...JSON.parse(base) }),
+      ].join('\n'),
+    );
+  await dialog.getByTestId('tpl-match').click();
+  const rows = dialog.getByTestId('tpl-rows');
+  await expect(rows.locator('[data-kind=new]')).toHaveCount(1);
+  await expect(rows.locator('[data-kind=noB]')).toHaveCount(1);
+
+  await dialog.getByTestId('tpl-review').click();
+  await expect(dialog).toContainText('Cargar plantillas de B en 1 PDF');
+  await dialog.getByTestId('tpl-backup').uncheck();
+  await dialog.getByTestId('tpl-apply').click();
+  await expect(dialog).toContainText('1 PDF con plantilla B');
+  await dialog.getByTestId('tpl-done').click();
+
+  await expect(page.getByTestId('templates-undo')).toContainText('Plantillas de B cargadas en 1 PDF');
+  await page.getByTestId('templates-undo-btn').click();
+  await expect(page.getByTestId('templates-undo')).toHaveCount(0);
+});

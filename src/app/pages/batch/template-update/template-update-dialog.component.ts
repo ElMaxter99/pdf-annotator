@@ -17,9 +17,10 @@ import { TranslationService } from '../../../i18n/translation.service';
 import type { PageAnnotations } from '../../../models/annotation.model';
 import type { BatchItem } from '../../../models/batch.model';
 import { AnnotationImportService, emptyImportReport } from '../../../services/annotation-import.service';
-import { BatchStoreService } from '../../../services/batch-store.service';
+import { BatchStoreService, type PreviousB } from '../../../services/batch-store.service';
 import { ToastService } from '../../../services/toast.service';
 import { downloadBlob } from '../../../utils/download.utils';
+import { buildJsonExportPayload, jsonExportText } from '../../../utils/json-export.utils';
 import {
   countMatches,
   matchTemplate,
@@ -38,7 +39,8 @@ function isJsonFile(file: File): boolean {
 }
 
 type Phase = 'closed' | 'edit' | 'confirm' | 'running' | 'done';
-type RowKind = 'update' | 'new' | 'same' | 'none' | 'noPages';
+type RowKind = 'update' | 'new' | 'same' | 'none' | 'noPages' | 'noB';
+export type UpdateTarget = 'A' | 'B';
 type RunState = 'pending' | 'running' | 'done' | 'error' | 'untouched';
 
 export interface UpdateRow {
@@ -54,6 +56,9 @@ export interface UpdateRow {
 
 export interface TemplateUpdateResult {
   readonly count: number;
+  readonly target: UpdateTarget;
+  /** B as it was before (target B only), to put it back with «Deshacer todo». */
+  readonly previousB?: readonly PreviousB[];
   /** Templates as they were before, one per PDF. */
   readonly previous: ReadonlyArray<{ readonly id: string; readonly pages: PageAnnotations[] }>;
 }
@@ -77,6 +82,11 @@ export class TemplateUpdateDialogComponent {
   readonly closed = output<TemplateUpdateResult | null>();
 
   readonly phase = signal<Phase>('closed');
+  /** Which version the JSON files are for: the template of A or the annotations of B (P-237 a P-239). */
+  readonly target = signal<UpdateTarget>('A');
+  /** Opened by dropping JSON on «Entrada»: the version was not chosen, so the dialog says so. */
+  readonly askVersion = signal(false);
+  readonly hasAnyB = computed(() => this.store.items().some((item) => !!item.bPdf));
   readonly tab = signal<'files' | 'paste'>('files');
   readonly dragActive = signal(false);
   readonly pasteText = signal('');
@@ -97,18 +107,22 @@ export class TemplateUpdateDialogComponent {
   readonly doneTotals = signal({ added: 0, removed: 0 });
   private cancelled = false;
   private undoList: Array<{ id: string; pages: PageAnnotations[] }> = [];
+  private undoListB: PreviousB[] = [];
 
   readonly docs = computed(() => [...this.fileDocs(), ...this.pasteDocs()]);
 
   private readonly matching = computed(() => {
     const docs = this.docs();
     const manual = this.manual();
+    const isB = this.target() === 'B';
     const taken = new Set<PastedTemplate>(manual.values());
     const rows: UpdateRow[] = [];
     for (const item of this.store.items()) {
       const chosen = manual.get(item.id) ?? null;
-      const ambiguous = !chosen && countMatches(item.name, docs, taken) > 1;
-      const doc = chosen ?? matchTemplate(item.name, docs, taken);
+      // B exports as «<nombre de B>.json», so B templates are matched by the name of B (A's name as fallback).
+      const matchName = isB ? (item.bName ?? item.name) : item.name;
+      const ambiguous = !chosen && countMatches(matchName, docs, taken) > 1;
+      const doc = chosen ?? matchTemplate(matchName, docs, taken);
       if (doc) {
         taken.add(doc);
       }
@@ -128,8 +142,13 @@ export class TemplateUpdateDialogComponent {
         rows.push({ item, doc, pages: null, diff: null, kind: 'noPages', ambiguous, why });
         continue;
       }
-      const diff = diffTemplates(item.aPages, pages);
-      const kind: RowKind = countFields(item.aPages) === 0 ? 'new' : diff.same ? 'same' : 'update';
+      if (isB && !item.bPdf) {
+        rows.push({ item, doc, pages, diff: null, kind: 'noB', ambiguous });
+        continue;
+      }
+      const current = isB ? (item.bPages ?? []) : item.aPages;
+      const diff = diffTemplates(current, pages);
+      const kind: RowKind = countFields(current) === 0 ? 'new' : diff.same ? 'same' : 'update';
       rows.push({ item, doc, pages, diff, kind, ambiguous });
     }
     return { rows, unused: docs.filter((doc) => !taken.has(doc)) };
@@ -144,7 +163,7 @@ export class TemplateUpdateDialogComponent {
   );
   /** The rows as shown: by name, by result (what changes first) or by number of fields. */
   readonly sortedRows = computed(() => {
-    const order: Record<RowKind, number> = { update: 4, new: 3, noPages: 2, same: 1, none: 0 };
+    const order: Record<RowKind, number> = { update: 5, new: 4, noPages: 3, same: 2, noB: 1, none: 0 };
     return sortByCriterion(this.rows(), this.sort(), this.collator(), {
       name: (row) => row.item.name,
       value: (row, key) =>
@@ -170,6 +189,7 @@ export class TemplateUpdateDialogComponent {
       update: this.plan().length,
       same: rows.filter((row) => row.kind === 'same').length,
       none: rows.filter((row) => row.kind === 'none').length,
+      noB: rows.filter((row) => row.kind === 'noB').length,
     };
   });
   readonly totals = computed(() =>
@@ -179,8 +199,11 @@ export class TemplateUpdateDialogComponent {
         removed: sum.removed + (row.kind === 'new' ? 0 : row.diff!.removed),
         withB: sum.withB + (row.item.bPdf ? 1 : 0),
         withMap: sum.withMap + (row.item.pageMap ? 1 : 0),
+        ready: sum.ready + (row.item.status === 'ready' ? 1 : 0),
+        withAi: sum.withAi + (row.item.aiProposal ? 1 : 0),
+        replaced: sum.replaced + ((row.item.bPages?.length ?? 0) > 0 && row.kind === 'update' ? 1 : 0),
       }),
-      { added: 0, removed: 0, withB: 0, withMap: 0 },
+      { added: 0, removed: 0, withB: 0, withMap: 0, ready: 0, withAi: 0, replaced: 0 },
     ),
   );
   readonly allSame = computed(
@@ -188,7 +211,9 @@ export class TemplateUpdateDialogComponent {
   );
   readonly hasInput = computed(() => this.docs().length > 0);
 
-  open(): void {
+  open(target: UpdateTarget = 'A'): void {
+    this.target.set(target);
+    this.askVersion.set(false);
     this.fileDocs.set([]);
     this.pasteDocs.set([]);
     this.manual.set(new Map());
@@ -207,6 +232,7 @@ export class TemplateUpdateDialogComponent {
   /** Se abre con unos JSON ya cargados (soltados en «Entrada» del panel). */
   async openWith(files: readonly File[]): Promise<void> {
     this.open();
+    this.askVersion.set(true);
     await this.addFiles([...files]);
   }
 
@@ -226,14 +252,30 @@ export class TemplateUpdateDialogComponent {
     }
   }
 
+  /** Switches between «De A» and «De B» keeping the files already read; what was skipped or assigned is reset. */
+  setTarget(target: UpdateTarget): void {
+    if (target === this.target() || (target === 'B' && !this.hasAnyB())) {
+      return;
+    }
+    this.target.set(target);
+    this.askVersion.set(false);
+    this.manual.set(new Map());
+    this.skipped.set(new Set());
+    this.expanded.set(null);
+  }
+
   close(): void {
-    const result = this.phase() === 'done' && this.undoList.length ? this.result() : null;
+    const done = this.phase() === 'done';
+    const result =
+      done && (this.undoList.length || this.undoListB.length) ? this.result() : null;
     this.phase.set('closed');
     this.closed.emit(result);
   }
 
   private result(): TemplateUpdateResult {
-    return { count: this.undoList.length, previous: [...this.undoList] };
+    return this.target() === 'B'
+      ? { count: this.undoListB.length, target: 'B', previous: [], previousB: [...this.undoListB] }
+      : { count: this.undoList.length, target: 'A', previous: [...this.undoList] };
   }
 
   // ---- input ------------------------------------------------------------------------------
@@ -347,6 +389,8 @@ export class TemplateUpdateDialogComponent {
         return 'ok';
       case 'noPages':
         return 'bad';
+      case 'noB':
+        return 'warn';
       default:
         return '';
     }
@@ -376,6 +420,7 @@ export class TemplateUpdateDialogComponent {
     }
     this.cancelled = false;
     this.undoList = [];
+    this.undoListB = [];
     this.progress.set({ done: 0, total: plan.length });
     this.runStates.set(new Map(plan.map((row) => [row.item.id, 'pending' as RunState])));
     this.phase.set('running');
@@ -388,9 +433,21 @@ export class TemplateUpdateDialogComponent {
       this.setRun(row.item.id, 'running');
       await new Promise<void>((resolve) => setTimeout(resolve, 0));
       try {
-        const previous = this.store.find(row.item.id)?.aPages ?? row.item.aPages;
-        this.store.setTemplate(row.item.id, row.pages as PageAnnotations[]);
-        this.undoList.push({ id: row.item.id, pages: previous });
+        if (this.target() === 'B') {
+          const pages = row.pages as PageAnnotations[];
+          const json = jsonExportText(
+            buildJsonExportPayload(pages, ({ aiId: _aiId, ...field }) => field),
+          );
+          const previousB = this.store.setBTemplate(row.item.id, pages, json);
+          if (!previousB) {
+            throw new Error('no B');
+          }
+          this.undoListB.push(previousB);
+        } else {
+          const previous = this.store.find(row.item.id)?.aPages ?? row.item.aPages;
+          this.store.setTemplate(row.item.id, row.pages as PageAnnotations[]);
+          this.undoList.push({ id: row.item.id, pages: previous });
+        }
         const t = this.doneTotals();
         this.doneTotals.set({
           added: t.added + (row.kind === 'new' ? row.diff!.after : row.diff!.added),
@@ -417,7 +474,9 @@ export class TemplateUpdateDialogComponent {
   }
 
   private downloadBackup(plan: readonly UpdateRow[]): void {
-    const withA = plan.filter((row) => row.item.aPages.length > 0);
+    const isB = this.target() === 'B';
+    const pagesOf = (row: UpdateRow) => (isB ? (row.item.bPages ?? []) : row.item.aPages);
+    const withA = plan.filter((row) => pagesOf(row).length > 0);
     if (!withA.length) {
       return;
     }
@@ -428,10 +487,10 @@ export class TemplateUpdateDialogComponent {
     const zip = createZip(
       withA.map((row, i) => ({
         name: names[i],
-        data: encoder.encode(JSON.stringify({ pages: row.item.aPages }, null, 2)),
+        data: encoder.encode(JSON.stringify({ pages: pagesOf(row) }, null, 2)),
       })),
     );
-    downloadBlob(new Blob([zip as BlobPart], { type: 'application/zip' }), 'plantillas-antes.zip');
+    downloadBlob(new Blob([zip as BlobPart], { type: 'application/zip' }), isB ? 'plantillas-b-antes.zip' : 'plantillas-antes.zip');
     this.toast.show(this.i18n.translate('batch.upd.backupDone', { count: withA.length }));
   }
 

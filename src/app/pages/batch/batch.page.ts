@@ -36,7 +36,7 @@ import {
 import { AddADialogComponent, type AddAResult } from './add-a/add-a-dialog.component';
 import { UnpairedTrayComponent } from './unpaired-tray/unpaired-tray.component';
 import { ReplaceAConfirmComponent } from '../../components/replace-a-confirm/replace-a-confirm.component';
-import type { ReplacedA } from '../../services/batch-store.service';
+import type { PreviousB, ReplacedA } from '../../services/batch-store.service';
 import { PdfTextService } from '../../services/pdf-text.service';
 import { PageMapBatchService } from '../../services/page-map-batch.service';
 import { AiHelperService } from '../../services/ai-helper.service';
@@ -774,12 +774,25 @@ export class BatchPageComponent implements OnInit {
     this.updateDialog?.open();
   }
 
+  /** «Cargar plantillas de B»: the same dialog, opened on the annotations of B (P-237 a P-239). */
+  openTemplateUpdateB(): void {
+    this.updateDialog?.open('B');
+  }
+
+  /** True when at least one PDF of the batch has a B to load annotations into. */
+  readonly hasAnyB = computed(() => this.store.items().some((item) => !!item.bPdf));
+
   /**
    * Replaced templates (P-136). Their «Deshacer todo» is kept apart from the transient bulk undo and
    * stays while the panel is open; a later update keeps the templates as they were before the first.
    */
   readonly templatesUndo = signal<number>(0);
   private readonly templatesOriginal = new Map<string, PageAnnotations[]>();
+  private readonly templatesOriginalB = new Map<string, PreviousB>();
+  /** What «Deshacer todo» of the templates covers: only B loads, or A (alone or mixed). */
+  readonly templatesUndoB = computed(
+    () => this.templatesUndo() > 0 && this.templatesOriginal.size === 0 && this.templatesOriginalB.size > 0,
+  );
 
   onTemplatesUpdated(result: TemplateUpdateResult | null): void {
     if (!result) {
@@ -790,7 +803,12 @@ export class BatchPageComponent implements OnInit {
         this.templatesOriginal.set(entry.id, entry.pages);
       }
     }
-    this.templatesUndo.set(this.templatesOriginal.size);
+    for (const entry of result.previousB ?? []) {
+      if (!this.templatesOriginalB.has(entry.id)) {
+        this.templatesOriginalB.set(entry.id, entry);
+      }
+    }
+    this.templatesUndo.set(this.templatesOriginal.size + this.templatesOriginalB.size);
   }
 
   undoTemplates(): void {
@@ -800,6 +818,8 @@ export class BatchPageComponent implements OnInit {
       }
     });
     this.templatesOriginal.clear();
+    this.templatesOriginalB.forEach((previous) => this.store.restoreBTemplate(previous));
+    this.templatesOriginalB.clear();
     this.templatesUndo.set(0);
   }
 

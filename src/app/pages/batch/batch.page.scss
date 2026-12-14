@@ -1466,3 +1466,11 @@ app-ai-batch-chip {
   right: auto;
   left: 0;
 }
+
+.batch-more__group {
+  padding: 8px 12px 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

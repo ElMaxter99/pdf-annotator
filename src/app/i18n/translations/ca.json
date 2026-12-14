@@ -1324,7 +1324,8 @@
         "new": "Nova",
         "same": "Sense canvis",
         "none": "Sense document",
-        "noPages": "Sense pàgines"
+        "noPages": "Sense pàgines",
+        "noB": "Sense B"
       },
       "include": "Inclou la plantilla de {{name}}",
       "exclude": "Omet la plantilla de {{name}}",
@@ -1363,7 +1364,34 @@
       "undoNotice": "{{count}} plantilles actualitzades.",
       "undoAll": "Desfés-ho tot",
       "backupDone": "Còpia descarregada: {{count}} plantilles.",
-      "noPagesWhy": "El document té {{pages}} pàgines, però cap amb camps vàlids ({{skippedPages}} pàgines i {{skippedFields}} camps descartats). Cada camp necessita x i y numèriques i un mapField."
+      "noPagesWhy": "El document té {{pages}} pàgines, però cap amb camps vàlids ({{skippedPages}} pàgines i {{skippedFields}} camps descartats). Cada camp necessita x i y numèriques i un mapField.",
+      "menuGroup": "Plantilles (JSON)",
+      "menuA": "Actualitzar plantilles d’A",
+      "menuB": "Carregar plantilles de B",
+      "target": {
+        "label": "Les plantilles són de",
+        "a": "D’A",
+        "b": "De B",
+        "noB": "Primer puja versions B"
+      },
+      "askVersion": "Has deixat {{count}} plantilles. Són de la versió A o de la B? Tria-ho a dalt.",
+      "titleB": "Carregar plantilles de B des de JSON",
+      "introB": "Puja els JSON de les versions B o enganxa el fitxer llarg. Se substituiran les anotacions de B dels PDF que coincideixin; abans veuràs què canvia.",
+      "noBHint": "Sense versió B · puja-la amb «Versions B»",
+      "tileNoneB": "sense B o sense document",
+      "onlyB": "Només canvien les anotacions de B. Ni els PDF ni les plantilles d’A.",
+      "confirmTitleB": "Carregar plantilles de B en {{count}} PDF",
+      "confirmTextB": "Se substituiran les anotacions de B de {{count}} PDF per les del fitxer (+{{added}} camps nous, −{{removed}} eliminats).",
+      "readyBack": "Passen de «Llest» a «Per revisar»",
+      "aiDrop": "Propostes d’IA sense revisar que es descarten",
+      "keepA": "PDF, plantilles d’A i taules de pàgines",
+      "noChange": "no canvien",
+      "backupB": "Descarregar abans un ZIP amb les anotacions actuals de B",
+      "goB": "Carregar {{count}} plantilles de B",
+      "runningB": "Carregant plantilles de B…",
+      "doneTitleB": "Plantilles de B carregades",
+      "doneCountB": "{{count}} PDF amb plantilla B",
+      "undoNoticeB": "Plantilles de B carregades en {{count}} PDF."
     },
     "format": {
       "title": "Format dels JSON",
@@ -2131,7 +2159,8 @@
       "noVersionBInSelection": "Cap dels seleccionats té versió B",
       "busy": "Hi ha una tasca en curs",
       "nothingToMark": "Res per marcar com a llest",
-      "pickOneRow": "Tria una sola fila primer"
+      "pickOneRow": "Tria una sola fila primer",
+      "noBForTemplates": "Cap PDF té versió B encara"
     },
     "cmd": {
       "fitPage": "Ajustar a la pàgina",
@@ -2191,7 +2220,8 @@
       "openMenu": "Cerca accions",
       "keyhint": "Accions",
       "addA": "Afegeix PDF A…",
-      "replaceA": "Reemplaça A de la fila…"
+      "replaceA": "Reemplaça A de la fila…",
+      "loadTemplatesB": "Carregar plantilles de B…"
     }
   },
   "projects": {

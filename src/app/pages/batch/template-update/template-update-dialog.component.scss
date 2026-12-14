@@ -400,3 +400,13 @@
   justify-content: flex-end;
   margin-bottom: 8px;
 }
+
+.upd-target button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upd-ask {
+  align-self: flex-start;
+  margin: 0;
+}

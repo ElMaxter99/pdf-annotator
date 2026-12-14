@@ -1324,7 +1324,8 @@
         "new": "Nueva",
         "same": "Sin cambios",
         "none": "Sin documento",
-        "noPages": "Sin páginas"
+        "noPages": "Sin páginas",
+        "noB": "Sin B"
       },
       "include": "Incluir la plantilla de {{name}}",
       "exclude": "Omitir la plantilla de {{name}}",
@@ -1363,7 +1364,34 @@
       "undoNotice": "{{count}} plantillas actualizadas.",
       "undoAll": "Deshacer todo",
       "backupDone": "Copia descargada: {{count}} plantillas.",
-      "noPagesWhy": "El documento tiene {{pages}} páginas, pero ninguna con campos válidos ({{skippedPages}} páginas y {{skippedFields}} campos descartados). Cada campo necesita x e y numéricas y un mapField."
+      "noPagesWhy": "El documento tiene {{pages}} páginas, pero ninguna con campos válidos ({{skippedPages}} páginas y {{skippedFields}} campos descartados). Cada campo necesita x e y numéricas y un mapField.",
+      "menuGroup": "Plantillas (JSON)",
+      "menuA": "Actualizar plantillas de A",
+      "menuB": "Cargar plantillas de B",
+      "target": {
+        "label": "Las plantillas son de",
+        "a": "De A",
+        "b": "De B",
+        "noB": "Primero sube versiones B"
+      },
+      "askVersion": "Has soltado {{count}} plantillas. ¿Son de la versión A o de la B? Elígelo arriba.",
+      "titleB": "Cargar plantillas de B desde JSON",
+      "introB": "Sube los JSON de las versiones B o pega el fichero largo. Las anotaciones de B de los PDF que coincidan se sustituirán; antes verás qué cambia.",
+      "noBHint": "Sin versión B · súbela con «Versiones B»",
+      "tileNoneB": "sin B o sin documento",
+      "onlyB": "Solo cambian las anotaciones de B. Ni los PDF ni las plantillas de A.",
+      "confirmTitleB": "Cargar plantillas de B en {{count}} PDF",
+      "confirmTextB": "Se reemplazarán las anotaciones de B de {{count}} PDF por las del fichero (+{{added}} campos nuevos, −{{removed}} quitados).",
+      "readyBack": "Pasan de «Listo» a «Por revisar»",
+      "aiDrop": "Propuestas de IA sin revisar que se descartan",
+      "keepA": "PDF, plantillas de A y tablas de páginas",
+      "noChange": "no cambian",
+      "backupB": "Descargar antes un ZIP con las anotaciones actuales de B",
+      "goB": "Cargar {{count}} plantillas de B",
+      "runningB": "Cargando plantillas de B…",
+      "doneTitleB": "Plantillas de B cargadas",
+      "doneCountB": "{{count}} PDF con plantilla B",
+      "undoNoticeB": "Plantillas de B cargadas en {{count}} PDF."
     },
     "format": {
       "title": "Formato de los JSON",
@@ -2131,7 +2159,8 @@
       "noVersionBInSelection": "Ningún seleccionado tiene versión B",
       "busy": "Hay una tarea en curso",
       "nothingToMark": "Nada que marcar como listo",
-      "pickOneRow": "Elige una sola fila primero"
+      "pickOneRow": "Elige una sola fila primero",
+      "noBForTemplates": "Ningún PDF tiene versión B todavía"
     },
     "cmd": {
       "fitPage": "Ajustar a la página",
@@ -2191,7 +2220,8 @@
       "openMenu": "Buscar acciones",
       "keyhint": "Acciones",
       "addA": "Añadir PDFs A…",
-      "replaceA": "Reemplazar A de la fila…"
+      "replaceA": "Reemplazar A de la fila…",
+      "loadTemplatesB": "Cargar plantillas de B…"
     }
   },
   "projects": {
