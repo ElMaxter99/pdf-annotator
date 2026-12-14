@@ -1,5 +1,9 @@
 ## Unreleased
 
+## [v1.23.0](https://github.com/ElMaxter99/pdf-annotator/tree/v.1.23.0) - 2026-12-14
+### Added
+- **Cargar plantillas de B en masa (mesas P-237 a P-239):** el menú «+ Añadir» del panel del lote gana «Cargar plantillas de B» (y «Actualizar plantillas de A» pasa al grupo «Plantillas (JSON)»). Es el mismo diálogo de «Actualizar plantillas» con un selector «De A | De B»: empareja los JSON por nombre, enseña «B ahora → JSON», omite los PDF sin versión B, avisa de los «Listo» que vuelven a «Por revisar» y de las propuestas de IA que se descartan, ofrece copia ZIP previa y «Deshacer todo». Solo escribe las anotaciones de B. También está en la paleta Ctrl+K.
+
 ## [v1.22.0](https://github.com/ElMaxter99/pdf-annotator/tree/v.1.22.0) - 2026-12-01
 ### Added
 - **«Añadir versión nueva…» y primeros pasos del traslado (mesas P-231 y P-235, 1.22):** en el editor de un solo PDF, el botón «Añadir versión nueva…» (pestaña Archivos y Ctrl+K) convierte el PDF abierto en el original, con los campos ya colocados, y abre el editor de pareja sin volver a empezar. El editor de pareja vacío enseña tres pasos propios (traer los campos, revisar, «Listo»), que se cierran con ✕ o «No volver a mostrar».
