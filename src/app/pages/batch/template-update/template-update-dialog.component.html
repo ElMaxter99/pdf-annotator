@@ -228,36 +228,50 @@
             <p class="upd-text">
               {{ (target() === 'B' ? 'batch.upd.confirmTextB' : 'batch.upd.confirmText') | t: { count: plan().length, added: totals().added, removed: totals().removed } }}
             </p>
-            <div class="upd-list">
-              @if (target() === 'B') {
-                @if (totals().ready > 0) {
-                  <div class="upd-row upd-row--on" data-testid="tpl-b-ready">
-                    <span class="upd-name">{{ 'batch.upd.readyBack' | t }}</span>
-                    <span class="upd-chip warn">{{ 'batch.tables.pdfCount' | t: { count: totals().ready } }}</span>
-                  </div>
-                }
-                @if (totals().withAi > 0) {
-                  <div class="upd-row upd-row--on">
-                    <span class="upd-name">{{ 'batch.upd.aiDrop' | t }}</span>
-                    <span class="upd-chip warn">{{ 'batch.tables.pdfCount' | t: { count: totals().withAi } }}</span>
-                  </div>
-                }
-                <div class="upd-row">
-                  <span class="upd-name">{{ 'batch.upd.keepA' | t }}</span>
-                  <span class="upd-chip">{{ 'batch.upd.noChange' | t }}</span>
-                </div>
-              } @else if (totals().withB > 0) {
-                <div class="upd-row upd-row--on">
-                  <span class="upd-name">{{ 'batch.upd.withB' | t }}</span>
-                  <span class="upd-chip warn">{{ 'batch.tables.pdfCount' | t: { count: totals().withB } }}</span>
-                </div>
+            @let hasChanges = target() === 'B' ? totals().ready > 0 || totals().withAi > 0 : totals().withB > 0;
+            <div class="upd-effects" [class.upd-effects--calm]="!hasChanges" role="group" [attr.aria-label]="'batch.upd.summaryLabel' | t" data-testid="tpl-effects">
+              @if (hasChanges) {
+              <div>
+                <h3 class="upd-effects__h">{{ 'batch.upd.changesH' | t }}</h3>
+                <ul>
+                  @if (target() === 'B') {
+                    @if (totals().ready > 0) {
+                      <li class="upd-effects__w" data-testid="tpl-b-ready">
+                        <i aria-hidden="true">▲</i>
+                        <span><b>{{ 'batch.tables.pdfCount' | t: { count: totals().ready } }}</b> {{ 'batch.upd.readyBack' | t }}.</span>
+                      </li>
+                    }
+                    @if (totals().withAi > 0) {
+                      <li class="upd-effects__w">
+                        <i aria-hidden="true">▲</i>
+                        <span><b>{{ 'batch.tables.pdfCount' | t: { count: totals().withAi } }}</b> {{ 'batch.upd.aiDrop' | t }}.</span>
+                      </li>
+                    }
+                  } @else if (totals().withB > 0) {
+                    <li class="upd-effects__w">
+                      <i aria-hidden="true">▲</i>
+                      <span><b>{{ 'batch.tables.pdfCount' | t: { count: totals().withB } }}</b> {{ 'batch.upd.withB' | t }}.</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+              <hr />
               }
-              @if (target() === 'A' && totals().withMap > 0) {
-                <div class="upd-row">
-                  <span class="upd-name">{{ 'batch.upd.keepMap' | t }}</span>
-                  <span class="upd-chip">{{ 'batch.tables.pdfCount' | t: { count: totals().withMap } }}</span>
-                </div>
-              }
+              <div>
+                <h3 class="upd-effects__h">{{ 'batch.upd.staysH' | t }}</h3>
+                <ul>
+                  <li class="upd-effects__k">
+                    <i aria-hidden="true">=</i>
+                    <span>{{ (target() === 'B' ? 'batch.upd.keepA' : 'batch.upd.keepB') | t }}</span>
+                  </li>
+                  @if (target() === 'A' && totals().withMap > 0) {
+                    <li class="upd-effects__k">
+                      <i aria-hidden="true">=</i>
+                      <span><b>{{ 'batch.tables.pdfCount' | t: { count: totals().withMap } }}</b> {{ 'batch.upd.keepMap' | t }}.</span>
+                    </li>
+                  }
+                </ul>
+              </div>
             </div>
             <label class="upd-check">
               <input type="checkbox" [ngModel]="backup()" (ngModelChange)="backup.set($event)" data-testid="tpl-backup" />
