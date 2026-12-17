@@ -594,7 +594,14 @@
 
 .batch-card__meta {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
+}
+
+.batch-card__meta > * {
+  flex: none;
+  white-space: nowrap;
 }
 
 .batch-confirm {
@@ -1526,8 +1533,14 @@ app-ai-batch-chip {
 .batch-fam-chip {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+.batch-chip.batch-fam-chip {
+  padding: 5px 10px;
 }
 
 .batch-seg-solo {
