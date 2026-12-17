@@ -19,7 +19,7 @@ import { readPageTexts } from '../../services/pdf-text.service';
 import type { AiRow } from '../../utils/ai-proposal.utils';
 import { PairTarget } from './workspace.types';
 import { normalizeFieldType } from '../../utils/annotation-fields.utils';
-import { cloneForCopy } from '../../utils/equal-pdf.utils';
+import { cloneForCopy, workPages } from '../../utils/equal-pdf.utils';
 import type { WorkspacePageComponent } from './workspace.page';
 
 /** The field of A behind a reference box, to paint it like B does. */
@@ -697,7 +697,7 @@ export class WorkspaceBatch {
     if (!offer || !donor) {
       return;
     }
-    const source = donor.bPdf ? (donor.bPages ?? []) : donor.aPages;
+    const source = workPages(donor);
     this.replaceCoords(cloneForCopy(source));
     this.toast.show(
       this.translationService.translate('batch.editor.equal.done', {

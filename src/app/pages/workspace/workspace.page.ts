@@ -101,6 +101,7 @@ import {
 import { SessionStoreService } from '../../services/session-store.service';
 import { BatchStoreService } from '../../services/batch-store.service';
 import { EqualPdfService } from '../../services/equal-pdf.service';
+import { workPages } from '../../utils/equal-pdf.utils';
 import { countFields } from '../../utils/template-update.utils';
 import { computeFieldStates, summarizeStates } from '../../utils/migration.utils';
 import { PendingFileService, PendingRestore } from '../../services/pending-file.service';
@@ -350,8 +351,7 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
     if (!donor) {
       return null;
     }
-    const pages = donor.bPdf ? donor.bPages : donor.aPages;
-    return { donorId: donor.id, name: donor.name, count: countFields(pages ?? []) };
+    return { donorId: donor.id, name: donor.name, count: countFields(workPages(donor)) };
   });
   /** Informative notices of the batch bar that apply now; `sig` says what they are about. */
   readonly notices = computed(() => {

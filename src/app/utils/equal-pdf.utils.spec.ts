@@ -1,4 +1,11 @@
-import { buildFamilies, cloneForCopy, equalKey, planEqualCopy, workSide } from './equal-pdf.utils';
+import {
+  buildFamilies,
+  cloneForCopy,
+  equalKey,
+  planEqualCopy,
+  workPages,
+  workSide,
+} from './equal-pdf.utils';
 import { sha256Hex } from './pdf-hash.utils';
 
 describe('equal-pdf.utils', () => {
@@ -80,5 +87,13 @@ describe('equal-pdf.utils', () => {
     expect(one).toBe(two);
     expect(one).not.toBe(other);
     expect(one).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('works on what the editor saved when there is no B', () => {
+    const saved = [{ num: 1, fields: [] }];
+    const template = [{ num: 2, fields: [] }];
+    expect(workPages({ bPdf: null, bPages: saved, aPages: template })).toBe(saved);
+    expect(workPages({ bPdf: null, bPages: null, aPages: template })).toBe(template);
+    expect(workPages({ bPdf: new Blob(), bPages: null, aPages: template })).toEqual([]);
   });
 });

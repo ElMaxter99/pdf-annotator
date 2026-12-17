@@ -621,7 +621,7 @@
 
       @if (grouped() && families().length > 0) {
         <div class="batch-fams" data-testid="panel-families">
-          @for (fam of families(); track fam.key) {
+          @for (fam of shownFamilies(); track fam.key) {
             <section class="batch-fam" [attr.data-fam]="fam.index % 6" data-testid="family">
               <header class="batch-fam__head">
                 <strong>{{

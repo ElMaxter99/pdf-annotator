@@ -76,3 +76,17 @@ test('the editor offers to copy the annotations of the identical PDF', async ({ 
   await expect(page.locator('.annotation').first()).toBeVisible();
   await expect(page.locator('.toast')).toContainText('copiados de factura-0331.pdf');
 });
+
+test('«Por iguales» follows the search and the copy only touches what is shown', async ({
+  page,
+}) => {
+  await openPanel(page);
+  await page.getByTestId('view-families').click();
+  await page.getByPlaceholder('Buscar por nombre').fill('0332');
+  await expect(page.getByTestId('family-member')).toHaveCount(1);
+  await expect(page.getByTestId('family-copy')).toContainText('Copiar a los 1 que faltan');
+  await page.getByTestId('family-copy').click();
+  await expect(page.getByTestId('bulk-undo')).toContainText('1 PDF');
+  await page.getByPlaceholder('Buscar por nombre').fill('');
+  await expect(page.getByTestId('family-copy')).toContainText('Copiar a los 1 que faltan');
+});

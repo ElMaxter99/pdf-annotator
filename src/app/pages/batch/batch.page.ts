@@ -403,7 +403,25 @@ export class BatchPageComponent implements OnInit {
   // ---- multiple selection ------------------------------------------------------------------------
   readonly selected = signal<ReadonlySet<string>>(new Set());
   private anchor: string | null = null;
-  readonly visibleIds = computed(() => this.rows().map((row) => row.item.id));
+  /** Ids that pass the filters (search and funnel). */
+  private readonly passingIds = computed(() => new Set(this.rows().map((row) => row.item.id)));
+  /** Ids shown in «Por iguales»: only what passes the filters; the singles only while they are open. */
+  private readonly groupedIds = computed(() => {
+    const pass = this.passingIds();
+    const ids: string[] = [];
+    for (const family of this.shownFamilies()) {
+      ids.push(...family.ids);
+    }
+    if (this.showSingles()) {
+      ids.push(...this.singles().map((item) => item.id));
+    }
+    return ids.filter((id) => pass.has(id));
+  });
+  readonly visibleIds = computed(() =>
+    this.grouped() && this.families().length > 0
+      ? this.groupedIds()
+      : this.rows().map((row) => row.item.id),
+  );
   /** Marked PDFs that are visible, in the order of the panel. */
   readonly selectedItems = computed(() => {
     const marked = this.selected();
@@ -437,9 +455,21 @@ export class BatchPageComponent implements OnInit {
   /** Lo que se copiaría al pulsar «Copiar del igual» con la selección actual. */
   readonly equalPlan = computed(() => planEqualCopy(this.families(), this.selectedIds()));
   /** PDFs que no tienen ningún igual. */
+  /** Families with only the members that pass the filters (the ones without any are left out). */
+  readonly shownFamilies = computed<EqualFamily[]>(() => {
+    const pass = this.passingIds();
+    return this.families()
+      .map((family) => ({
+        ...family,
+        ids: family.ids.filter((id) => pass.has(id)),
+        missingIds: family.missingIds.filter((id) => pass.has(id)),
+      }))
+      .filter((family) => family.ids.length > 0);
+  });
   readonly singles = computed(() => {
     const inFamily = this.equal.familyById();
-    return this.store.items().filter((item) => !inFamily.has(item.id));
+    const pass = this.passingIds();
+    return this.store.items().filter((item) => !inFamily.has(item.id) && pass.has(item.id));
   });
 
   familyOf(id: string): EqualFamily | null {
@@ -479,30 +509,21 @@ export class BatchPageComponent implements OnInit {
       this.toast.show(this.i18n.translate('batch.equal.noneToCopy'), 'info');
       return;
     }
-    const undoA: Array<{ id: string; pages: PageAnnotations[] }> = [];
-    const undoB: PreviousB[] = [];
+    const undo: PreviousB[] = [];
     for (const { targetId, donorId } of plan.copies) {
       const donor = this.store.find(donorId);
-      const target = this.store.find(targetId);
-      if (!donor || !target) {
+      if (!donor || !this.store.find(targetId)) {
         continue;
       }
       const pages = cloneForCopy(workPages(donor));
-      if (target.bPdf) {
-        const json = jsonExportText(buildJsonExportPayload(pages, (field) => ({ ...field })));
-        const previous = this.store.setBTemplate(targetId, pages, json);
-        if (previous) {
-          undoB.push(previous);
-        }
-      } else {
-        undoA.push({ id: targetId, pages: target.aPages });
-        this.store.setTemplate(targetId, pages);
+      const json = jsonExportText(buildJsonExportPayload(pages, (field) => ({ ...field })));
+      const previous = this.store.setWorkPages(targetId, pages, json);
+      if (previous) {
+        undo.push(previous);
       }
     }
-    const count = undoA.length + undoB.length;
-    this.offerUndo('equal', count, () => {
-      undoB.forEach((previous) => this.store.restoreBTemplate(previous));
-      undoA.forEach(({ id, pages }) => this.store.find(id) && this.store.setTemplate(id, pages));
+    this.offerUndo('equal', undo.length, () => {
+      undo.forEach((previous) => this.store.restoreBTemplate(previous));
     });
   }
   private undoTimer: number | null = null;

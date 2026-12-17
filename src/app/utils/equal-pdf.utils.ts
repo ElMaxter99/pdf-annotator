@@ -10,9 +10,12 @@ export function workSide(item: Pick<BatchItem, 'bPdf'>): EqualSide {
   return item.bPdf ? 'b' : 'a';
 }
 
-/** Anotaciones del PDF con el que se trabaja (las de B, o las de la plantilla de A si no hay B). */
+/**
+ * Anotaciones del PDF con el que se trabaja: las de B si hay B y, si no, lo último que guardó el editor
+ * (`bPages`) o, en su defecto, la plantilla de A. Es lo mismo que abre el editor.
+ */
 export function workPages(item: Pick<BatchItem, 'bPdf' | 'bPages' | 'aPages'>): PageAnnotations[] {
-  return item.bPdf ? (item.bPages ?? []) : item.aPages;
+  return item.bPdf ? (item.bPages ?? []) : (item.bPages ?? item.aPages);
 }
 
 /** Clave de igualdad: el mismo lado y la misma huella. Un A nunca es «igual» a un B. */
