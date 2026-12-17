@@ -535,6 +535,18 @@
             ☰ {{ 'batch.view.list' | t }}
           </button>
         </div>
+        @if (families().length > 0) {
+          <button
+            type="button"
+            class="batch-seg-solo"
+            [class.batch-seg-solo--on]="grouped()"
+            [attr.aria-pressed]="grouped()"
+            (click)="toggleGrouped()"
+            data-testid="view-families"
+          >
+            ⧉ {{ 'batch.equal.view' | t }}
+          </button>
+        }
       </div>
 
       @if (total() > 0) {
@@ -607,7 +619,95 @@
         </div>
       }
 
-      @if (view() === 'grid') {
+      @if (grouped() && families().length > 0) {
+        <div class="batch-fams" data-testid="panel-families">
+          @for (fam of families(); track fam.key) {
+            <section class="batch-fam" [attr.data-fam]="fam.index % 6" data-testid="family">
+              <header class="batch-fam__head">
+                <strong>{{
+                  'batch.equal.family'
+                    | t: { n: $index + 1, name: itemName(fam.donorId ?? fam.ids[0]) }
+                }}</strong>
+                <span class="batch-chip">{{
+                  'batch.equal.identical' | t: { count: fam.ids.length }
+                }}</span>
+                @if (fam.missingIds.length > 0) {
+                  <button
+                    type="button"
+                    class="btn btn--primary batch-fam__copy"
+                    (click)="copyEqual(fam.missingIds)"
+                    data-testid="family-copy"
+                  >
+                    {{ 'batch.equal.copyMissing' | t: { count: fam.missingIds.length } }}
+                  </button>
+                } @else if (fam.donorId) {
+                  <span class="batch-chip batch-chip--on" data-testid="family-done">{{
+                    'batch.equal.allDone' | t
+                  }}</span>
+                } @else {
+                  <small class="batch-fam__hint">{{ 'batch.equal.noDonor' | t }}</small>
+                }
+              </header>
+              <ul class="batch-fam__list">
+                @for (id of fam.ids; track id) {
+                  @if (itemOf(id); as member) {
+                    <li>
+                      <button
+                        type="button"
+                        class="batch-fam__row"
+                        (click)="open(member)"
+                        data-testid="family-member"
+                      >
+                        <i class="batch-fam__dot" aria-hidden="true"></i>
+                        <span class="batch-fam__name">{{ member.name }}</span>
+                        @if (member.bPdf) {
+                          <span class="batch-chip batch-chip--on">B</span>
+                        }
+                        <span class="batch-chip" [class.batch-chip--on]="workFields(member) > 0">{{
+                          'batch.step2.fields' | t: { count: workFields(member) }
+                        }}</span>
+                      </button>
+                    </li>
+                  }
+                }
+              </ul>
+            </section>
+          }
+          <section class="batch-fam batch-fam--single" data-testid="family-singles">
+            <header class="batch-fam__head">
+              <strong>{{ 'batch.equal.singles' | t }}</strong>
+              <span class="batch-chip">{{
+                'batch.equal.singlesCount' | t: { count: singles().length }
+              }}</span>
+              @if (singles().length > 0) {
+                <button
+                  type="button"
+                  class="btn btn--ghost batch-fam__copy"
+                  (click)="showSingles.set(!showSingles())"
+                  [attr.aria-expanded]="showSingles()"
+                  data-testid="family-singles-toggle"
+                >
+                  {{ (showSingles() ? 'batch.equal.hide' : 'batch.equal.show') | t }}
+                </button>
+              }
+            </header>
+            @if (showSingles()) {
+              <ul class="batch-fam__list">
+                @for (single of singles(); track single.id) {
+                  <li>
+                    <button type="button" class="batch-fam__row" (click)="open(single)">
+                      <span class="batch-fam__name">{{ single.name }}</span>
+                      <span class="batch-chip" [class.batch-chip--on]="workFields(single) > 0">{{
+                        'batch.step2.fields' | t: { count: workFields(single) }
+                      }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        </div>
+      } @else if (view() === 'grid') {
         <div class="batch-grid" data-testid="panel-grid">
           @for (row of rows(); track row.item.id) {
             <div
@@ -649,6 +749,16 @@
                 @if (row.item.pageMap) {
                   <span class="batch-chip batch-chip--on" data-testid="row-page-map">⇄ {{ 'batch.pageMap.chip' | t }}</span>
                 }
+                  @if (familyOf(row.item.id); as fam) {
+                    <span
+                      class="batch-chip batch-fam-chip"
+                      [attr.data-fam]="fam.index % 6"
+                      [attr.title]="'batch.equal.chip' | t: { name: equalName(row.item.id) }"
+                      data-testid="row-equal"
+                      ><i class="batch-fam__dot" aria-hidden="true"></i
+                      >{{ 'batch.equal.chipShort' | t: { n: fam.index + 1 } }}</span
+                    >
+                  }
               </span>
               @if (stampOf(row.item); as stamp) {
                 <span class="batch-stamp" [class.batch-stamp--last]="row.item.id === latestId()">
@@ -724,6 +834,16 @@
                     'batch.step2.fields'
                       | t: { count: fieldCount(row.item.bPages ?? row.item.aPages) }
                   }}</small>
+                  @if (familyOf(row.item.id); as fam) {
+                    <small
+                      class="batch-fam-chip"
+                      [attr.data-fam]="fam.index % 6"
+                      [attr.title]="'batch.equal.chip' | t: { name: equalName(row.item.id) }"
+                      data-testid="row-equal"
+                      ><i class="batch-fam__dot" aria-hidden="true"></i
+                      >{{ 'batch.equal.chipShort' | t: { n: fam.index + 1 } }}</small
+                    >
+                  }
                 </span>
               </span>
               <span class="batch-row__new" role="cell">{{ row.item.bName ?? '—' }}</span>
@@ -826,7 +946,7 @@
         }
         @if (undoNotice(); as notice) {
           <div class="batch-undo" role="status" data-testid="bulk-undo">
-            <span>{{ (notice.kind === 'removed' ? 'batch.bulk.removed' : notice.kind === 'tables' ? 'batch.bulk.tablesDone' : notice.kind === 'added' ? 'batch.addA.undoNotice' : notice.kind === 'replacedA' ? 'batch.replaceA.undoNotice' : notice.kind === 'paired' ? 'batch.tray.pairedNotice' : notice.kind === 'discarded' ? 'batch.tray.discardedNotice' : 'batch.bulk.readyDone') | t: { count: notice.count } }}</span>
+            <span>{{ (notice.kind === 'removed' ? 'batch.bulk.removed' : notice.kind === 'tables' ? 'batch.bulk.tablesDone' : notice.kind === 'added' ? 'batch.addA.undoNotice' : notice.kind === 'replacedA' ? 'batch.replaceA.undoNotice' : notice.kind === 'paired' ? 'batch.tray.pairedNotice' : notice.kind === 'discarded' ? 'batch.tray.discardedNotice' : notice.kind === 'equal' ? 'batch.equal.undoNotice' : 'batch.bulk.readyDone') | t: { count: notice.count } }}</span>
             <button type="button" class="btn btn--ghost" (click)="undo()" data-testid="bulk-undo-btn">
               ↶ {{ 'batch.bulk.undo' | t }}
             </button>
@@ -852,6 +972,23 @@
             @if (aiHelper.available) {
               <app-ai-batch-button [ids]="selectedIds()" [up]="true" />
             }
+              @if (families().length > 0) {
+                <button
+                  type="button"
+                  class="btn btn--ghost"
+                  [disabled]="equalPlan().copies.length === 0 || bulkBusy()"
+                  [attr.title]="
+                    equalPlan().copies.length === 0 ? ('batch.equal.noneSelected' | t) : null
+                  "
+                  (click)="copyEqual(selectedIds())"
+                  data-testid="bulk-equal"
+                >
+                  ⧉ {{ 'batch.equal.copyFromEqual' | t }}
+                  <span class="batch-sub"
+                    >{{ equalPlan().copies.length }} / {{ plan().total }}</span
+                  >
+                </button>
+              }
             <button
               type="button"
               class="btn btn--ghost"

@@ -612,7 +612,8 @@
           "pagesDiffer": "Número de páginas diferente",
           "fit": "Tamanho de página diferente",
           "adjust": "Ajuste por textos",
-          "ai": "Adaptação com IA"
+          "ai": "Adaptação com IA",
+          "equal": "PDF igual"
         },
         "adjust": "{{count}} campos propostos · B sem modificar"
       },
@@ -691,6 +692,11 @@
       },
       "transfer": {
         "button": "Transferir campos"
+      },
+      "equal": {
+        "text": "Este PDF é igual a {{name}}, que já tem {{count}} campos.",
+        "copy": "Copiar as suas anotações",
+        "done": "{{count}} campos copiados de {{name}}."
       }
     },
     "panel": {
@@ -1528,7 +1534,25 @@
         "downloadReady": "Descarregar {{count}} prontos"
       }
     },
-    "moreShort": "Mais"
+    "moreShort": "Mais",
+    "equal": {
+      "view": "Por iguais",
+      "chip": "Igual a {{name}}",
+      "chipShort": "Família {{n}}",
+      "family": "Família {{n}} · {{name}}",
+      "identical": "{{count}} idênticos",
+      "copyMissing": "Copiar para os {{count}} em falta",
+      "allDone": "Todos com campos",
+      "noDonor": "Faça o layout de um e copie para os outros",
+      "singles": "Sem igual",
+      "singlesCount": "{{count}} PDF",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "copyFromEqual": "Copiar do igual",
+      "noneSelected": "Escolha PDFs sem campos que tenham um igual com campos.",
+      "noneToCopy": "Nada para copiar: os PDFs escolhidos já têm campos ou o seu igual ainda não tem layout.",
+      "undoNotice": "Anotações copiadas em {{count}} PDF."
+    }
   },
   "preview": {
     "mode": {

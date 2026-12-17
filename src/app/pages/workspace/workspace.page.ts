@@ -100,6 +100,8 @@ import {
 } from '../../utils/preview-values.utils';
 import { SessionStoreService } from '../../services/session-store.service';
 import { BatchStoreService } from '../../services/batch-store.service';
+import { EqualPdfService } from '../../services/equal-pdf.service';
+import { countFields } from '../../utils/template-update.utils';
 import { computeFieldStates, summarizeStates } from '../../utils/migration.utils';
 import { PendingFileService, PendingRestore } from '../../services/pending-file.service';
 import { TransferStartService } from '../../services/transfer-start.service';
@@ -301,6 +303,7 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
   readonly store = inject(AnnotationStore);
   readonly router = inject(Router);
   readonly batch = inject(BatchStoreService);
+  private readonly equalPdfs = inject(EqualPdfService);
   readonly annotationImport = inject(AnnotationImportService);
   readonly aiHelper = inject(AiHelperService);
   readonly fontCatalog = inject(FontCatalogService);
@@ -332,12 +335,34 @@ export class WorkspacePageComponent implements OnInit, AfterViewChecked, OnDestr
   readonly fitUndecided = computed(
     () => this.sizeMismatch() && this.batch.activeItem()?.fitA === undefined,
   );
+  /**
+   * P-244: este PDF no tiene campos y hay otro idéntico del lote que sí. Ofrece copiar sus anotaciones
+   * (solo si el editor está vacío: nunca pisa nada).
+   */
+  readonly equalOffer = computed(() => {
+    const item = this.batch.activeItem();
+    // Con el PDF ya cargado: abrirlo reemplaza las anotaciones y borraría una copia hecha antes.
+    if (!item || !this.pdfDoc() || countFields(this.store.coords()) > 0) {
+      return null;
+    }
+    const donorId = this.equalPdfs.familyById().get(item.id)?.donorId;
+    const donor = donorId && donorId !== item.id ? this.batch.find(donorId) : null;
+    if (!donor) {
+      return null;
+    }
+    const pages = donor.bPdf ? donor.bPages : donor.aPages;
+    return { donorId: donor.id, name: donor.name, count: countFields(pages ?? []) };
+  });
   /** Informative notices of the batch bar that apply now; `sig` says what they are about. */
   readonly notices = computed(() => {
-    if (!this.migration()) {
-      return [];
-    }
     const list: { id: NoticeId; sig: string }[] = [];
+    const equal = this.equalOffer();
+    if (equal) {
+      list.push({ id: 'equal', sig: equal.donorId });
+    }
+    if (!this.migration()) {
+      return list;
+    }
     if (this.templateFieldsA() === 0) {
       list.push({ id: 'noTemplate', sig: '' });
     }

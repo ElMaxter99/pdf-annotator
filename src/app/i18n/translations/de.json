@@ -612,7 +612,8 @@
           "pagesDiffer": "Unterschiedliche Seitenzahl",
           "fit": "Unterschiedliche Seitengröße",
           "adjust": "Anpassung nach Texten",
-          "ai": "KI-Anpassung"
+          "ai": "KI-Anpassung",
+          "equal": "Gleiches PDF"
         },
         "adjust": "{{count}} Felder vorgeschlagen · B unverändert"
       },
@@ -691,6 +692,11 @@
       },
       "transfer": {
         "button": "Felder übertragen"
+      },
+      "equal": {
+        "text": "Dieses PDF ist gleich wie {{name}}, das schon {{count}} Felder hat.",
+        "copy": "Ihre Anmerkungen kopieren",
+        "done": "{{count}} Felder aus {{name}} kopiert."
       }
     },
     "panel": {
@@ -1528,7 +1534,25 @@
         "downloadReady": "{{count}} fertige herunterladen"
       }
     },
-    "moreShort": "Mehr"
+    "moreShort": "Mehr",
+    "equal": {
+      "view": "Nach Gleichen",
+      "chip": "Gleich wie {{name}}",
+      "chipShort": "Familie {{n}}",
+      "family": "Gruppe {{n}} · {{name}}",
+      "identical": "{{count}} identisch",
+      "copyMissing": "In die {{count}} fehlenden kopieren",
+      "allDone": "Alle haben Felder",
+      "noDonor": "Eines gestalten und in die anderen kopieren",
+      "singles": "Ohne Gleiches",
+      "singlesCount": "{{count}} PDF",
+      "show": "Anzeigen",
+      "hide": "Ausblenden",
+      "copyFromEqual": "Vom Gleichen kopieren",
+      "noneSelected": "Wähle PDFs ohne Felder, die ein gleiches mit Feldern haben.",
+      "noneToCopy": "Nichts zu kopieren: Die gewählten PDFs haben schon Felder oder ihr Gleiches ist noch nicht gestaltet.",
+      "undoNotice": "Anmerkungen in {{count}} PDF kopiert."
+    }
   },
   "preview": {
     "mode": {

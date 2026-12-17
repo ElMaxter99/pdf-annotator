@@ -87,7 +87,7 @@ export const ADJUST_UI = {
 } as const;
 
 /** Informative notices of the batch bar that can be closed (and found again in the bell). */
-export type NoticeId = 'noTemplate' | 'pagesDiffer' | 'fit' | 'adjust' | 'ai';
+export type NoticeId = 'noTemplate' | 'pagesDiffer' | 'fit' | 'adjust' | 'ai' | 'equal';
 
 /** Campo de B de una pareja: fila de la propuesta de la IA o campo ya puesto. */
 export type PairRefB =

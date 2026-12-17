@@ -23,6 +23,13 @@ import { AiBatchButtonComponent } from './ai-batch/ai-batch-button.component';
 import { CommandPaletteComponent } from '../workspace/components/command-palette/command-palette.component';
 import { ShortcutsDialogComponent } from '../workspace/components/shortcuts-dialog/shortcuts-dialog.component';
 import { BATCH_DEFAULT_IDS, buildBatchCommands } from './batch-palette';
+import { EqualPdfService } from '../../services/equal-pdf.service';
+import {
+  cloneForCopy,
+  planEqualCopy,
+  workPages,
+  type EqualFamily,
+} from '../../utils/equal-pdf.utils';
 import { AiBatchChipComponent } from './ai-batch/ai-batch-chip.component';
 import { AiDraftBannerComponent } from './ai-batch/ai-draft-banner.component';
 import { AiBatchPanelComponent } from './ai-batch/ai-batch-panel.component';
@@ -46,6 +53,7 @@ import { TranslationPipe } from '../../i18n/translation.pipe';
 import { VersionChipComponent } from '../../components/version-chip/version-chip.component';
 import { TranslationService } from '../../i18n/translation.service';
 import type { PageAnnotations } from '../../models/annotation.model';
+import { buildJsonExportPayload, jsonExportText } from '../../utils/json-export.utils';
 import type { BatchItem } from '../../models/batch.model';
 import { AnnotationImportService } from '../../services/annotation-import.service';
 import { AppMetadataService } from '../../services/app-metadata.service';
@@ -164,6 +172,7 @@ async function sha256(blob: Blob): Promise<string | null> {
 })
 export class BatchPageComponent implements OnInit {
   private readonly store = inject(BatchStoreService);
+  private readonly equal = inject(EqualPdfService);
   readonly aiQueue = inject(AiBatchService);
   readonly options = inject(OptionsService);
   readonly pageMaps = inject(PageMapBatchService);
@@ -412,12 +421,90 @@ export class BatchPageComponent implements OnInit {
   );
   readonly dialog = signal<'ready' | 'remove' | null>(null);
   readonly undoNotice = signal<{
-    kind: 'removed' | 'ready' | 'tables' | 'added' | 'replacedA' | 'paired' | 'discarded';
+    kind: 'removed' | 'ready' | 'tables' | 'added' | 'replacedA' | 'paired' | 'discarded' | 'equal';
     count: number;
   } | null>(
     null,
   );
   private undoFn: (() => void) | null = null;
+
+  // ---- PDFs idénticos (P-244) ---------------------------------------------------------------------
+  /** Familias de PDFs idénticos del lote. */
+  readonly families = this.equal.families;
+  /** Vista «Por iguales»: una franja por familia en lugar de la cuadrícula o la lista. */
+  readonly grouped = signal(false);
+  readonly showSingles = signal(false);
+  /** Lo que se copiaría al pulsar «Copiar del igual» con la selección actual. */
+  readonly equalPlan = computed(() => planEqualCopy(this.families(), this.selectedIds()));
+  /** PDFs que no tienen ningún igual. */
+  readonly singles = computed(() => {
+    const inFamily = this.equal.familyById();
+    return this.store.items().filter((item) => !inFamily.has(item.id));
+  });
+
+  familyOf(id: string): EqualFamily | null {
+    return this.equal.familyById().get(id) ?? null;
+  }
+
+  /** Nombre del igual que se muestra en el chip: el donante, o el primero de los demás. */
+  equalName(id: string): string {
+    const family = this.familyOf(id);
+    const otherId =
+      family && family.donorId && family.donorId !== id
+        ? family.donorId
+        : family?.ids.find((other) => other !== id);
+    return this.store.find(otherId ?? '')?.name ?? '';
+  }
+
+  itemName(id: string): string {
+    return this.store.find(id)?.name ?? '';
+  }
+
+  itemOf(id: string): BatchItem | null {
+    return this.store.find(id) ?? null;
+  }
+
+  workFields(item: BatchItem): number {
+    return this.fieldCount(workPages(item));
+  }
+
+  toggleGrouped(): void {
+    this.grouped.update((on) => !on);
+  }
+
+  /** Copia las anotaciones del PDF igual que ya las tiene a los elegidos que no tienen ninguna. */
+  copyEqual(ids: readonly string[]): void {
+    const plan = planEqualCopy(this.families(), ids);
+    if (plan.copies.length === 0) {
+      this.toast.show(this.i18n.translate('batch.equal.noneToCopy'), 'info');
+      return;
+    }
+    const undoA: Array<{ id: string; pages: PageAnnotations[] }> = [];
+    const undoB: PreviousB[] = [];
+    for (const { targetId, donorId } of plan.copies) {
+      const donor = this.store.find(donorId);
+      const target = this.store.find(targetId);
+      if (!donor || !target) {
+        continue;
+      }
+      const pages = cloneForCopy(workPages(donor));
+      if (target.bPdf) {
+        const json = jsonExportText(buildJsonExportPayload(pages, (field) => ({ ...field })));
+        const previous = this.store.setBTemplate(targetId, pages, json);
+        if (previous) {
+          undoB.push(previous);
+        }
+      } else {
+        undoA.push({ id: targetId, pages: target.aPages });
+        this.store.setTemplate(targetId, pages);
+      }
+    }
+    const count = undoA.length + undoB.length;
+    this.offerUndo('equal', count, () => {
+      undoB.forEach((previous) => this.store.restoreBTemplate(previous));
+      undoA.forEach(({ id, pages }) => this.store.find(id) && this.store.setTemplate(id, pages));
+    });
+  }
   private undoTimer: number | null = null;
 
   /** «Ver cuáles» of the AI popover: shows the PDFs that stay out for that reason. */
@@ -824,7 +911,7 @@ export class BatchPageComponent implements OnInit {
   }
 
   private offerUndo(
-    kind: 'removed' | 'ready' | 'tables' | 'added' | 'replacedA' | 'paired' | 'discarded',
+    kind: 'removed' | 'ready' | 'tables' | 'added' | 'replacedA' | 'paired' | 'discarded' | 'equal',
     count: number,
     restore: () => void,
   ): void {

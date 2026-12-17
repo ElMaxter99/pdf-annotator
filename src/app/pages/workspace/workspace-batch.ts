@@ -19,6 +19,7 @@ import { readPageTexts } from '../../services/pdf-text.service';
 import type { AiRow } from '../../utils/ai-proposal.utils';
 import { PairTarget } from './workspace.types';
 import { normalizeFieldType } from '../../utils/annotation-fields.utils';
+import { cloneForCopy } from '../../utils/equal-pdf.utils';
 import type { WorkspacePageComponent } from './workspace.page';
 
 /** The field of A behind a reference box, to paint it like B does. */
@@ -687,6 +688,24 @@ export class WorkspaceBatch {
       this.batchSaveTimer = null;
       this.flushBatchSave();
     }, 300);
+  }
+
+  /** P-244: copia al editor (vacío) las anotaciones del PDF idéntico que ya las tiene; un paso de historial. */
+  copyEqualFields(this: WorkspacePageComponent) {
+    const offer = this.equalOffer();
+    const donor = offer ? this.batch.find(offer.donorId) : null;
+    if (!offer || !donor) {
+      return;
+    }
+    const source = donor.bPdf ? (donor.bPages ?? []) : donor.aPages;
+    this.replaceCoords(cloneForCopy(source));
+    this.toast.show(
+      this.translationService.translate('batch.editor.equal.done', {
+        count: offer.count,
+        name: offer.name,
+      }),
+      'success',
+    );
   }
 
   /** Stores B in the batch. Skips the write when nothing changed so opening never un-validates. */

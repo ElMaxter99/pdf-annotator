@@ -612,7 +612,8 @@
           "pagesDiffer": "Diferent nombre de pàgines",
           "fit": "Mida de pàgina diferent",
           "adjust": "Ajust per textos",
-          "ai": "Adaptació amb IA"
+          "ai": "Adaptació amb IA",
+          "equal": "PDF igual"
         },
         "adjust": "{{count}} camps proposats · B sense modificar"
       },
@@ -691,6 +692,11 @@
       },
       "transfer": {
         "button": "Traslladar camps"
+      },
+      "equal": {
+        "text": "Aquest PDF és igual a {{name}}, que ja té {{count}} camps.",
+        "copy": "Copia’n les anotacions",
+        "done": "{{count}} camps copiats de {{name}}."
       }
     },
     "panel": {
@@ -1528,7 +1534,25 @@
         "downloadReady": "Descarrega {{count}} acabats"
       }
     },
-    "moreShort": "Més"
+    "moreShort": "Més",
+    "equal": {
+      "view": "Per iguals",
+      "chip": "Igual a {{name}}",
+      "chipShort": "Família {{n}}",
+      "family": "Família {{n}} · {{name}}",
+      "identical": "{{count}} idèntics",
+      "copyMissing": "Copia als {{count}} que falten",
+      "allDone": "Tots amb camps",
+      "noDonor": "Maqueta’n un i copia als altres",
+      "singles": "Sense igual",
+      "singlesCount": "{{count}} PDF",
+      "show": "Mostra",
+      "hide": "Amaga",
+      "copyFromEqual": "Copia de l’igual",
+      "noneSelected": "Tria PDF sense camps que tinguin un igual amb camps.",
+      "noneToCopy": "No hi ha res per copiar: els PDF triats ja tenen camps o el seu igual encara no està maquetat.",
+      "undoNotice": "Anotacions copiades a {{count}} PDF."
+    }
   },
   "preview": {
     "mode": {
