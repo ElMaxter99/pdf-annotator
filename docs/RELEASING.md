@@ -21,7 +21,7 @@ Es un ensayo general. «Candidata a versión final». Tiene instaladores reales 
 ## Los pasos, de principio a fin
 1. **Decidir la versión.** Se sube de versión cuando hay cosas nuevas que enseñar. Si solo hay arreglos, se sube el último número (1.9.0 → 1.9.1); si hay funcionalidad nueva, el del medio (1.9.0 → 1.10.0).
 2. **Preparar la versión.** Se hace una *pull request* a `develop` que cambia el número de versión y pasa lo que había en «Unreleased» del CHANGELOG a una sección con el número y la fecha. Se fusiona cuando las comprobaciones salen en verde.
-3. **Crear la release candidate.** En GitHub → *Actions* → «Release candidate» → *Run workflow* (rama `develop`) y se escribe la versión (`1.9.0`). GitHub, por su cuenta:
+3. **Crear la release candidate.** En GitHub → *Actions* → «Release candidate» → *Run workflow* (rama `develop`; si quieres probar un cambio **sin fusionarlo**, elige su rama: la etiqueta `-rc.N` cae en el último commit de esa rama y no toca `develop`) y se escribe la versión (`1.9.0`). GitHub, por su cuenta:
    - comprueba que esa versión final no exista ya,
    - elige el número de RC (`rc.1` la primera vez, `rc.2` la siguiente…),
    - pasa los tests, compila los instaladores de Windows, macOS y Linux,

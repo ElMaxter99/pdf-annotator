@@ -196,6 +196,27 @@ export class BatchStoreService {
     return previous;
   }
 
+  /**
+   * Writes the working annotations of a row (P-244): B when it has one and, without B, what the editor saves
+   * (`bPages`), which is what it opens. Returns what it replaced for «Deshacer».
+   */
+  setWorkPages(id: string, pages: PageAnnotations[], json: string): PreviousB | null {
+    const item = this.find(id);
+    if (!item) {
+      return null;
+    }
+    const previous: PreviousB = {
+      id,
+      bPages: item.bPages,
+      bJson: item.bJson,
+      status: item.status,
+      statusAt: item.statusAt,
+      aiProposal: item.aiProposal,
+    };
+    this.patch(id, { bPages: pages, bJson: json, aiProposal: undefined, status: 'review' });
+    return previous;
+  }
+
   /** Puts back what `setBTemplate` changed. */
   restoreBTemplate(previous: PreviousB): void {
     if (!this.find(previous.id)) {

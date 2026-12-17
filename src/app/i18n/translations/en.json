@@ -612,7 +612,8 @@
           "pagesDiffer": "Different number of pages",
           "fit": "Different page size",
           "adjust": "Adjust by texts",
-          "ai": "AI adaptation"
+          "ai": "AI adaptation",
+          "equal": "Identical PDF"
         },
         "adjust": "{{count}} fields proposed · B unchanged"
       },
@@ -691,6 +692,11 @@
       },
       "transfer": {
         "button": "Move fields"
+      },
+      "equal": {
+        "text": "This PDF is the same as {{name}}, which already has {{count}} fields.",
+        "copy": "Copy its annotations",
+        "done": "{{count}} fields copied from {{name}}."
       }
     },
     "panel": {
@@ -1528,7 +1534,25 @@
         "downloadReady": "Download {{count}} ready"
       }
     },
-    "moreShort": "More"
+    "moreShort": "More",
+    "equal": {
+      "view": "By identical",
+      "chip": "Same as {{name}}",
+      "chipShort": "Family {{n}}",
+      "family": "Family {{n}} · {{name}}",
+      "identical": "{{count}} identical",
+      "copyMissing": "Copy to the {{count}} missing",
+      "allDone": "All have fields",
+      "noDonor": "Lay out one and copy to the others",
+      "singles": "No match",
+      "singlesCount": "{{count}} PDF",
+      "show": "Show",
+      "hide": "Hide",
+      "copyFromEqual": "Copy from the same PDF",
+      "noneSelected": "Choose PDFs without fields that have an identical one with fields.",
+      "noneToCopy": "Nothing to copy: the chosen PDFs already have fields or their identical one is not laid out yet.",
+      "undoNotice": "Annotations copied to {{count}} PDF."
+    }
   },
   "preview": {
     "mode": {
@@ -2152,6 +2176,7 @@
       "firstPdf": "You are on the first PDF",
       "lastPdf": "You are on the last PDF",
       "noSelection": "Select a PDF first",
+      "noEqualToCopy": "None of the selected has an identical PDF already annotated",
       "noReady": "No PDFs are ready yet",
       "nothingToReview": "No PDFs left to review",
       "noFilters": "No filters are active",
@@ -2216,6 +2241,8 @@
       "clearSelection": "Clear the selection",
       "downloadSelected": "Download the selected ones",
       "suggestTables": "Suggest page tables…",
+      "copyEqual": "Copy from the identical PDF",
+      "viewFamilies": "Group identical PDFs",
       "translateAi": "Move with AI…",
       "markReady": "Mark the selected ones as ready",
       "removeSelected": "Remove the selected ones from the batch",

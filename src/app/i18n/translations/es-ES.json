@@ -612,7 +612,8 @@
           "pagesDiffer": "Distinto número de páginas",
           "fit": "Tamaño de página distinto",
           "adjust": "Ajuste por textos",
-          "ai": "Adaptación con IA"
+          "ai": "Adaptación con IA",
+          "equal": "PDF igual"
         },
         "adjust": "{{count}} campos propuestos · B sin modificar"
       },
@@ -691,6 +692,11 @@
       },
       "transfer": {
         "button": "Trasladar campos"
+      },
+      "equal": {
+        "text": "Este PDF es igual a {{name}}, que ya tiene {{count}} campos.",
+        "copy": "Copiar sus anotaciones",
+        "done": "{{count}} campos copiados de {{name}}."
       }
     },
     "panel": {
@@ -1528,7 +1534,25 @@
         "downloadReady": "Descargar {{count}} listos"
       }
     },
-    "moreShort": "Más"
+    "moreShort": "Más",
+    "equal": {
+      "view": "Por iguales",
+      "chip": "Igual a {{name}}",
+      "chipShort": "Familia {{n}}",
+      "family": "Familia {{n}} · {{name}}",
+      "identical": "{{count}} idénticos",
+      "copyMissing": "Copiar a los {{count}} que faltan",
+      "allDone": "Todos con campos",
+      "noDonor": "Maqueta uno y copia a los demás",
+      "singles": "Sin igual",
+      "singlesCount": "{{count}} PDF",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "copyFromEqual": "Copiar del igual",
+      "noneSelected": "Elige PDFs sin campos que tengan un igual con campos.",
+      "noneToCopy": "No hay nada que copiar: los PDFs elegidos ya tienen campos o su igual aún no está maquetado.",
+      "undoNotice": "Anotaciones copiadas en {{count}} PDF."
+    }
   },
   "preview": {
     "mode": {
@@ -2152,6 +2176,7 @@
       "firstPdf": "Ya estás en el primer PDF",
       "lastPdf": "Ya estás en el último PDF",
       "noSelection": "Selecciona antes algún PDF",
+      "noEqualToCopy": "Ningún elegido tiene un igual ya anotado al que copiar",
       "noReady": "No hay PDFs listos todavía",
       "nothingToReview": "No hay PDFs por revisar",
       "noFilters": "No hay filtros activos",
@@ -2216,6 +2241,8 @@
       "clearSelection": "Quitar la selección",
       "downloadSelected": "Descargar los seleccionados",
       "suggestTables": "Sugerir tablas de páginas…",
+      "copyEqual": "Copiar del PDF igual",
+      "viewFamilies": "Ver agrupados por iguales",
       "translateAi": "Trasladar con IA…",
       "markReady": "Marcar los seleccionados como listos",
       "removeSelected": "Quitar los seleccionados del lote",

@@ -1,6 +1,7 @@
 name: Release candidate
 
-# «Run workflow» (Actions → Release candidate → rama develop) publica la siguiente versión de prueba
+# «Run workflow» (Actions → Release candidate → rama develop, o cualquier otra rama para probar un cambio sin
+# fusionarlo) publica la siguiente versión de prueba
 # vX.Y.Z-rc.N como PRE-RELEASE de GitHub, con los instaladores de Windows, macOS y Linux, para probarlos de
 # verdad antes de la versión final. N sube solo (rc.1, rc.2…). No toca master ni package.json: la versión de
 # los instaladores sale de la etiqueta. La versión final sigue siendo «Release» (release.yml).
@@ -21,7 +22,7 @@ permissions:
 
 jobs:
   tag:
-    if: github.ref == 'refs/heads/develop'
+    # Corre sobre la rama elegida en «Run workflow» (develop o una rama de trabajo): la etiqueta cae en su HEAD.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -29,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: develop
+          ref: ${{ github.ref }}
           fetch-depth: 0
       - name: Identidad de git (la etiqueta es anotada)
         run: |

@@ -612,7 +612,8 @@
           "pagesDiffer": "Nombre de pages différent",
           "fit": "Taille de page différente",
           "adjust": "Ajustement par textes",
-          "ai": "Adaptation par IA"
+          "ai": "Adaptation par IA",
+          "equal": "PDF identique"
         },
         "adjust": "{{count}} champs proposés · B inchangée"
       },
@@ -691,6 +692,11 @@
       },
       "transfer": {
         "button": "Transférer les champs"
+      },
+      "equal": {
+        "text": "Ce PDF est identique à {{name}}, qui a déjà {{count}} champs.",
+        "copy": "Copier ses annotations",
+        "done": "{{count}} champs copiés depuis {{name}}."
       }
     },
     "panel": {
@@ -1528,7 +1534,25 @@
         "downloadReady": "Télécharger {{count}} terminés"
       }
     },
-    "moreShort": "Plus"
+    "moreShort": "Plus",
+    "equal": {
+      "view": "Par identiques",
+      "chip": "Identique à {{name}}",
+      "chipShort": "Famille {{n}}",
+      "family": "Famille {{n}} · {{name}}",
+      "identical": "{{count}} identiques",
+      "copyMissing": "Copier vers les {{count}} manquants",
+      "allDone": "Tous ont des champs",
+      "noDonor": "Mettez-en un en page et copiez vers les autres",
+      "singles": "Sans identique",
+      "singlesCount": "{{count}} PDF",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "copyFromEqual": "Copier depuis l’identique",
+      "noneSelected": "Choisissez des PDF sans champs ayant un identique avec des champs.",
+      "noneToCopy": "Rien à copier : les PDF choisis ont déjà des champs ou leur identique n’est pas encore mis en page.",
+      "undoNotice": "Annotations copiées dans {{count}} PDF."
+    }
   },
   "preview": {
     "mode": {
@@ -2152,6 +2176,7 @@
       "firstPdf": "Vous êtes sur le premier PDF",
       "lastPdf": "Vous êtes sur le dernier PDF",
       "noSelection": "Sélectionnez d’abord un PDF",
+      "noEqualToCopy": "Aucun PDF choisi n'a d'identique déjà annoté",
       "noReady": "Aucun PDF n’est encore prêt",
       "nothingToReview": "Aucun PDF à vérifier",
       "noFilters": "Aucun filtre actif",
@@ -2216,6 +2241,8 @@
       "clearSelection": "Retirer la sélection",
       "downloadSelected": "Télécharger les PDF sélectionnés",
       "suggestTables": "Suggérer des tables de pages…",
+      "copyEqual": "Copier depuis le PDF identique",
+      "viewFamilies": "Grouper les PDF identiques",
       "translateAi": "Transférer avec l’IA…",
       "markReady": "Marquer les PDF sélectionnés comme prêts",
       "removeSelected": "Retirer les PDF sélectionnés du lot",

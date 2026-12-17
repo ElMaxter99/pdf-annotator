@@ -109,6 +109,16 @@ export function buildBatchCommands(
     hint: view === 'grid' ? t('palette.hint.current') : group('view'),
     run: () => page.setView('grid'),
   });
+  if (page.families().length > 0) {
+    add({
+      id: 'view-families',
+      icon: '⧉',
+      label: t('palette.batch.viewFamilies'),
+      keywords: 'view group families equal identical agrupar iguales identicos familias',
+      hint: page.grouped() ? t('palette.hint.current') : group('view'),
+      run: () => page.toggleGrouped(),
+    });
+  }
   add({
     id: 'view-list',
     icon: '☰',
@@ -244,6 +254,23 @@ export function buildBatchCommands(
           : t('palette.why.noVersionBInSelection')),
     run: () => page.openPageMaps(),
   });
+  if (page.families().length > 0) {
+    add({
+      id: 'sel-equal',
+      icon: '⧉',
+      label: t('palette.batch.copyEqual'),
+      keywords: 'copy equal identical same copiar igual identico mismo',
+      hint: selected ? selHint(false) : group('selection'),
+      disabledReason:
+        noSelection ??
+        (page.bulkBusy()
+          ? t('palette.why.busy')
+          : page.equalPlan().copies.length
+            ? undefined
+            : t('palette.why.noEqualToCopy')),
+      run: () => page.copyEqual(page.selectedIds()),
+    });
+  }
   if (page.aiHelper.available) {
     add({
       id: 'sel-ai',

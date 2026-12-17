@@ -612,7 +612,8 @@
           "pagesDiffer": "Numero di pagine diverso",
           "fit": "Dimensione di pagina diversa",
           "adjust": "Regolazione per testi",
-          "ai": "Adattamento con IA"
+          "ai": "Adattamento con IA",
+          "equal": "PDF uguale"
         },
         "adjust": "{{count}} campi proposti · B non modificata"
       },
@@ -691,6 +692,11 @@
       },
       "transfer": {
         "button": "Trasferisci i campi"
+      },
+      "equal": {
+        "text": "Questo PDF è uguale a {{name}}, che ha già {{count}} campi.",
+        "copy": "Copia le sue annotazioni",
+        "done": "{{count}} campi copiati da {{name}}."
       }
     },
     "panel": {
@@ -1528,7 +1534,25 @@
         "downloadReady": "Scarica {{count}} pronti"
       }
     },
-    "moreShort": "Altro"
+    "moreShort": "Altro",
+    "equal": {
+      "view": "Per identici",
+      "chip": "Uguale a {{name}}",
+      "chipShort": "Famiglia {{n}}",
+      "family": "Famiglia {{n}} · {{name}}",
+      "identical": "{{count}} identici",
+      "copyMissing": "Copia nei {{count}} mancanti",
+      "allDone": "Tutti hanno campi",
+      "noDonor": "Imposta uno e copia negli altri",
+      "singles": "Senza uguale",
+      "singlesCount": "{{count}} PDF",
+      "show": "Mostra",
+      "hide": "Nascondi",
+      "copyFromEqual": "Copia dall’uguale",
+      "noneSelected": "Scegli PDF senza campi che abbiano un uguale con campi.",
+      "noneToCopy": "Niente da copiare: i PDF scelti hanno già campi o il loro uguale non è ancora impostato.",
+      "undoNotice": "Annotazioni copiate in {{count}} PDF."
+    }
   },
   "preview": {
     "mode": {
@@ -2152,6 +2176,7 @@
       "firstPdf": "Sei già sul primo PDF",
       "lastPdf": "Sei già sull'ultimo PDF",
       "noSelection": "Seleziona prima un PDF",
+      "noEqualToCopy": "Nessun PDF scelto ha un identico già annotato",
       "noReady": "Nessun PDF è ancora pronto",
       "nothingToReview": "Nessun PDF da rivedere",
       "noFilters": "Nessun filtro attivo",
@@ -2216,6 +2241,8 @@
       "clearSelection": "Annulla la selezione",
       "downloadSelected": "Scarica i selezionati",
       "suggestTables": "Suggerisci tabelle di pagine…",
+      "copyEqual": "Copia dal PDF identico",
+      "viewFamilies": "Raggruppa i PDF identici",
       "translateAi": "Trasferisci con IA…",
       "markReady": "Segna i selezionati come pronti",
       "removeSelected": "Rimuovi i selezionati dal lotto",
