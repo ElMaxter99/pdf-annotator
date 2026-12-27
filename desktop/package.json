@@ -11,6 +11,6 @@
   "main": "main.mjs",
   "dependencies": {
     "electron-updater": "6.8.11",
-    "ssh2": "1.17.0"
+    "ssh2": "2.0.0"
   }
 }
